@@ -2,7 +2,7 @@
 
 **English** | [Հայերեն](README.hy.md) | [Русский](README.ru.md)
 
-A reproducible collector, source archive and trilingual [DuckDB](https://duckdb.org/) database of nine international rankings with an open licence. It keeps the scores and places of all countries, not of Armenia alone, so that a place can be checked and compared.
+A reproducible collector, source archive and trilingual [DuckDB](https://duckdb.org/) database of sixteen international rankings. Ten of them have an open licence and are in the releases; six allow non-commercial use only, and the collector gets them for a database of your own. It keeps the scores and places of all countries, not of Armenia alone, so that a place can be checked and compared.
 
 | Ranking | Publisher | Based on | Years of the data | Licence of the publisher |
 |---|---|---|---|---|
@@ -15,16 +15,25 @@ A reproducible collector, source archive and trilingual [DuckDB](https://duckdb.
 | Logistics Performance Index | World Bank | survey of logistics professionals | 2007–2023, seven editions | CC BY 4.0 |
 | Statistical Performance Indicators | World Bank | statistics | 2016–2024 | CC BY 4.0 |
 | Business Ready (B-READY), ten topics | World Bank | laws, services, survey of firms | 2025 | CC BY 4.0 |
+| E-Government Development Index | United Nations | statistics and assessment of sites | 2003–2024, twelve editions | CC BY 4.0 |
+| Open Budget Index | International Budget Partnership | experts | 2006–2023, nine editions | non-commercial, educational* |
+| Freedom in the World, score and status | Freedom House | experts | 2012–2025 | non-commercial* |
+| World Press Freedom Index | Reporters Without Borders | count of abuses, survey of specialists | 2013–2026 | non-commercial, no changes* |
+| SDG Index | UN SDSN | statistics | 2000–2025 | CC BY-NC-ND 4.0* |
+| Environmental Performance Index | Yale and Columbia universities | statistics | 2026 | CC BY-NC-SA 4.0* |
+| Travel and Tourism Development Index | World Economic Forum | statistics and survey | 2019, 2021, 2024 | CC BY-NC-ND 4.0* |
+
+\* Neither in git nor in a release: `make catalog fetch build` downloads them from the publishers. The figures below are for the ten open rankings.
 
 <!-- stats:start -->
 | Figure | Value |
 |---|---|
-| Collected on | 2026-12-30 |
-| Source files | 9 |
-| Rankings | 9 |
-| Indicators | 25 |
+| Collected on | 2026-12-31 |
+| Source files | 10 |
+| Rankings | 10 |
+| Indicators | 26 |
 | Countries and territories | 221 |
-| Scores with places | 57,378 |
+| Scores with places | 59,694 |
 | Years of the data | 1990–2026 |
 | Quality checks | 13 OK, 5 WARN |
 <!-- stats:end -->
@@ -37,7 +46,8 @@ The database, the Parquet files and the source archive are attached to every [re
 git clone https://github.com/opendataam/arm-rankings.git
 cd arm-rankings
 make install     # Python 3.12 environment, needs uv
-make build       # the whole database from the files in data/raw, without the network
+make build       # the ten open rankings from the files in data/raw, without the network
+make catalog fetch build    # all sixteen, the files are downloaded from the publishers
 make download    # or the database of the latest release, without V-Dem
 ```
 
@@ -76,7 +86,7 @@ make build qc    # rebuild from the local sources and show the quality checks
 - `sql/`: schema, views and quality checks
 - `data/reference/`: rankings, indicators, countries and the names the sources use for them
 - `data/catalog/`: documents and files with addresses and SHA-256
-- `data/raw/`: the source files as downloaded
+- `data/raw/`: the source files as downloaded, those for non-commercial use in `local/`, outside git
 - `data/translations/`: translation memory, corrections and glossary
 - `docs/`: documentation and notebooks in three languages
 
@@ -85,5 +95,6 @@ make build qc    # rebuild from the local sources and show the quality checks
 - Code (`src/`, `scripts/`, `sql/`, `tests/`, `Makefile` and the code cells of the notebooks): [MIT](LICENSE).
 - The scores and places keep the licence of their publisher: it is in the table above and in `dim_ranking.licence`. Credit the publisher.
 - The rows of V-Dem are under CC BY-SA 4.0, which asks for the same licence of a database that contains them. A release therefore has them in a separate file, `arm_rankings-vdem-cc-by-sa.parquet`, and the released database is built without them. The database that `make build` creates contains them: if you publish it, publish it under CC BY-SA 4.0.
+- The rankings marked with an asterisk may be used for non-commercial purposes only, on the terms of their publishers (`dim_ranking.licence_url`). A database that contains them must not be published as open data.
 - What this project adds (computed places, names, structure, documentation): [CC BY 4.0](LICENSE-DATA). Credit: Armenia in international rankings, Open Data Armenia, <https://github.com/opendataam/arm-rankings>.
 - This project does not replace the publications of the authors of the rankings and is not endorsed by them.

@@ -12,10 +12,11 @@ SELECT i.ranking_code, r.name_hy AS ranking_hy, r.name_en AS ranking_en, r.name_
        o.indicator_code, i.name_hy AS indicator_hy, i.name_en AS indicator_en, i.name_ru AS indicator_ru,
        o.country_code, c.name_hy AS country_hy, c.name_en AS country_en, c.name_ru AS country_ru, c.is_comparison,
        o.data_year, o.edition_year, o.score, o.score_lower, o.score_upper, i.scale_min, i.scale_max, i.margin_level,
-       coalesce(o.rank_published, o.rank_computed) AS rank, if(o.rank_published IS NULL, 'computed', 'publisher') AS rank_source,
-       o.rank_lower, o.rank_upper, o.rank_published, o.rank_computed,
+       coalesce(o.rank_published, if(r.computes_place, o.rank_computed, NULL)) AS rank,
+       CASE WHEN o.rank_published IS NOT NULL THEN 'publisher' WHEN r.computes_place THEN 'computed' END AS rank_source,
+       o.rank_lower, o.rank_upper, o.rank_published, o.rank_computed, o.category, i.break_year,
        count(*) OVER (PARTITION BY o.file_id, o.indicator_code, o.data_year) AS n_countries,
-       r.licence, s.released, s.downloaded_at, s.is_latest, s.url AS source_url, o.file_id, o.source_ref
+       r.licence, r.release, s.released, s.downloaded_at, s.is_latest, s.url AS source_url, o.file_id, o.source_ref
 FROM observation o
 JOIN dim_indicator i USING (indicator_code)
 JOIN dim_ranking r USING (ranking_code)
@@ -34,7 +35,7 @@ COMMENT ON VIEW v_observation_latest IS 'One current value for each indicator, c
 
 CREATE VIEW v_armenia AS
 SELECT ranking_code, ranking_hy, ranking_en, ranking_ru, indicator_code, indicator_hy, indicator_en, indicator_ru, data_year, edition_year,
-       score, score_lower, score_upper, rank, n_countries, rank_source, rank_lower, rank_upper,
+       score, score_lower, score_upper, rank, n_countries, rank_source, rank_lower, rank_upper, category, break_year,
        round(100.0 * rank / n_countries, 1) AS rank_percent,
        data_year = max(data_year) OVER (PARTITION BY indicator_code) AS is_last_year,
        -- the list was much shorter then: places are not comparable with those of the last year

@@ -3,7 +3,6 @@
 The database is assembled in a temporary file and replaces the previous one only when no check reports an error.
 """
 
-import csv
 import logging
 from collections import Counter
 from itertools import islice
@@ -13,11 +12,11 @@ import duckdb
 
 from . import config
 from .parsers import PARSERS, LayoutError, Parsed
+from .reference import reference, released_as
 from .translations import translated, translation_map
 from .utils import read_json, sha256_file
 
 log = logging.getLogger(__name__)
-SHARE_ALIKE = ("vdem",)  # rankings whose licence asks for the same licence of everything that contains their data
 
 
 def insert(connection, table: str, records, batch_size: int = 2000) -> None:
@@ -28,12 +27,6 @@ def insert(connection, table: str, records, batch_size: int = 2000) -> None:
         row = "(" + ", ".join("?" for _ in columns) + ")"
         connection.execute(f"INSERT INTO {table} VALUES {', '.join(row for _ in batch)}",
                            [record.get(column) for record in batch for column in columns])
-
-
-def reference(name: str) -> list[dict]:
-    """A table of data/reference. Empty fields are NULL."""
-    with (config.REFERENCE_DIR / f"{name}.csv").open(encoding="utf-8", newline="") as stream:
-        return [{key: value or None for key, value in row.items()} for row in csv.DictReader(stream)]
 
 
 def trilingual(records: dict, text, prefix: str) -> dict:
@@ -82,8 +75,14 @@ def match_countries(parsed: Parsed, ranking: str, countries: set, aliases: dict)
 
 
 def edition_year(ranking: str, series_kind: str, data_year: int) -> int | None:
-    """The World Happiness Report of a year describes the years before it, the other editions have the year of their data."""
-    return None if series_kind == "revised" else data_year + 1 if ranking == "whr" else data_year
+    """The World Happiness Report and Freedom in the World describe the time before their year, the other editions have the year of their data."""
+    return None if series_kind == "revised" else data_year + 1 if ranking in ("whr", "fiw") else data_year
+
+
+def not_in_this_copy(documents: list[dict], files: dict) -> set:
+    """Rankings whose files are not published with the code and have not been downloaded here (see reference.released_as)."""
+    return {document["ranking"] for document in documents if document["ranking"] in released_as("local")
+            and not (document["file_ids"] and all((config.ROOT / files[file_id]["local_path"]).exists() for file_id in document["file_ids"]))}
 
 
 def load_file(connection, document: dict, file: dict, context: dict) -> int:
@@ -121,6 +120,10 @@ def build(destination: Path | None = None, without: tuple = ()) -> None:
     files = {record["file_id"]: record for record in read_json(config.CATALOG_DIR / "files.json", [])}
     if not (documents and files):
         raise RuntimeError("The catalogue is empty; run `make catalog` and `make fetch` first")
+    absent = not_in_this_copy(documents, files)
+    if absent:
+        log.warning("Without %s: their files are not published with the code, get them with `make catalog fetch`", ", ".join(sorted(absent)))
+        documents = [document for document in documents if document["ranking"] not in absent]
     temporary = destination.with_name(f"{destination.stem}.building.duckdb")
     temporary.unlink(missing_ok=True)
     translations = translation_map()

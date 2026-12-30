@@ -9,6 +9,7 @@ DOCS_DIR = ROOT / "docs"
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 FILES_DIR = RAW_DIR / "files"
+LOCAL_DIR = RAW_DIR / "local"  # files whose terms do not let this project publish them: not in git, not in a release
 CATALOG_DIR = DATA_DIR / "catalog"
 TRANSLATIONS_DIR = DATA_DIR / "translations"
 PARQUET_DIR = DATA_DIR / "parquet"
@@ -22,6 +23,8 @@ LANGS = ("en", "hy", "ru")
 SOURCE_URL = "https://github.com/opendataam/arm-rankings"
 REFERENCE_DIR = DATA_DIR / "reference"
 WORLD_BANK = "https://api.worldbank.org/v2/country/all/indicator"
+DATA360 = "https://data360api.worldbank.org/data360/data"
+RSF = "https://rsf.org/sites/default/files/import_classement"
 
 
 def world_bank(source: int, indicators: tuple, dates: str | None = None) -> dict:
@@ -29,6 +32,13 @@ def world_bank(source: int, indicators: tuple, dates: str | None = None) -> dict
     query = f"?format=json&source={source}&per_page=30000" + (f"&date={dates}" if dates else "")
     requests = tuple(f"{WORLD_BANK}/{';'.join(indicators[start:start + 3])}{query}" for start in range(0, len(indicators), 3))
     return {"ext": "json", "collector": "world_bank", "url": requests[0], "requests": requests}
+
+
+def data360(database: str, *indicators: str) -> dict:
+    """A document of the World Bank Data360 API, which republishes the indexes of other organisations."""
+    requests = tuple(f"{DATA360}?DATABASE_ID={database}&INDICATOR={indicator}" for indicator in indicators)
+    return {"ext": "json", "collector": "data360", "url": requests[0], "requests": requests,
+            "page_url": f"https://data360.worldbank.org/en/dataset/{database}"}
 
 
 WGI = tuple(f"GOV_WGI_{code}.SC{bound}" for code in ("CC", "GE", "PV", "RL", "RQ", "VA") for bound in ("", "_LB", "_UB"))
@@ -67,6 +77,22 @@ DOCUMENTS = (
     {"ranking": "bready", "released": None, **world_bank(2, B_READY, "2000:2035"),
      "page_url": "https://www.worldbank.org/en/businessready",
      "title": "Business Ready 2025: scores of the ten topics"},
+    {"ranking": "egdi", "released": None, **data360("UN_EGDI", "UN_EGDI_EGDI"),
+     "title": "UN E-Government Survey: E-Government Development Index"},
+    {"ranking": "obs", "released": None, **data360("IBP_OBS", "IBP_OBS_OBI", "IBP_OBS_RANK"),
+     "title": "Open Budget Survey: budget transparency scores and ranks"},
+    {"ranking": "fiw", "released": None, **data360("FH_FIW", "FH_FIW_TOTAL", "FH_FIW_STATUS"),
+     "title": "Freedom in the World: total scores and status"},
+    *({"ranking": "rsf", "ext": "csv", "released": None, "url": f"{RSF}/{year}.csv", "page_url": f"https://rsf.org/en/index?year={year}",
+       "title": f"World Press Freedom Index {year}"} for year in range(2013, 2027)),
+    {"ranking": "sdg", "ext": "xlsx", "released": None,
+     "url": "https://dashboards.sdgindex.org/static/downloads/database_2026.xlsx", "page_url": "https://dashboards.sdgindex.org/downloads",
+     "title": "Sustainable Development Report 2026: database of the SDG Index"},
+    {"ranking": "epi", "ext": "xlsx", "released": "2026-07-09",
+     "url": "https://epi.yale.edu/sites/default/files/2026-09/epi2026results2026-07-07.xlsx", "page_url": "https://epi.yale.edu/2026/downloads",
+     "title": "Environmental Performance Index 2026: results"},
+    {"ranking": "ttdi", "released": None, **data360("WEF_TTDI", "WEF_TTDI_TTDI"),
+     "title": "Travel and Tourism Development Index 2024: scores and ranks"},
 )
 
 USER_AGENT = "arm-rankings-collector/0.1 (open data research; python-requests)"

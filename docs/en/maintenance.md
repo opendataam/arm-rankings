@@ -20,12 +20,14 @@ make snapshot
 | When | What comes out |
 |---|---|
 | February | Corruption Perceptions Index |
-| March | World Happiness Report, a new version of V-Dem |
+| March | World Happiness Report, a new version of V-Dem, Freedom in the World |
+| May, June | World Press Freedom Index, SDG Index |
 | September | Worldwide Governance Indicators, Global Innovation Index |
 | Once a year, no fixed month | Human Development Index (4 December in 2026), Statistical Performance Indicators |
-| Irregularly | Logistics Performance Index, Business Ready |
+| Every two years | E-Government Development Index (even years), Open Budget Index (odd years), Environmental Performance Index (even years) |
+| Irregularly | Logistics Performance Index, Business Ready, Travel and Tourism Development Index |
 
-The files of V-Dem and of the World Bank keep their address: `make catalog fetch` finds the new version. Correct the version in `title` and the date in `released` then. The others get a new address with every edition:
+The files of V-Dem and of the World Bank, Data360 included, keep their address: `make catalog fetch` finds the new version. Correct the version in `title` and the date in `released` then. The others get a new address with every edition:
 
 1. Add a line to `DOCUMENTS` in `src/arm_rankings/config.py` with the new address and the date of release. Keep the old line: the previous edition stays in the database, and `v_observation_latest` takes every year from the newest one.
 2. Run `make catalog fetch build qc`. The header of the Human Development Index names the year of the place, and the sheets of the workbooks may be renamed; the parser stops if so.
@@ -33,7 +35,7 @@ The files of V-Dem and of the World Bank keep their address: `make catalog fetch
 
 ## A new ranking
 
-Check the licence first: the release is public. Then add a row to `data/reference/rankings.csv` and `indicators.csv`, a line to `DOCUMENTS`, a parser to `src/arm_rankings/parsers/` and the names of its countries to `aliases.csv`. A ranking under a share-alike licence goes to `SHARE_ALIKE` in `build.py`, so that the release keeps it in a file of its own.
+Check the licence first: the release is public. The column `release` of `data/reference/rankings.csv` says what may be published: `open`, `separate` for a share-alike licence, which gets a file of its own in the release, or `local` for terms that allow non-commercial use only. The files of a `local` ranking go to `data/raw/local/` and are neither in git nor in a release. Put 0 in `computes_place` if the terms do not allow changes or the publisher gives no places on purpose, and the first year of the present method in `break_year` of `indicators.csv` if the publisher warns against comparing earlier years. Then add a row to `data/reference/rankings.csv` and `indicators.csv`, a line to `DOCUMENTS`, a parser to `src/arm_rankings/parsers/` and the names of its countries to `aliases.csv`.
 
 ## Translations
 
@@ -50,7 +52,7 @@ Tables are in `sql/schema.sql`, views in `sql/views.sql`, checks in `sql/qc.sql`
 ## Releases
 
 ```bash
-make snapshot            # Parquet files, the database without V-Dem and the file of V-Dem, all verified
+make snapshot            # Parquet files, the database of the open rankings and the file of V-Dem, all verified
 make release             # files, checksums and notes in data/release/
 ```
 

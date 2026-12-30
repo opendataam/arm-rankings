@@ -13,3 +13,23 @@ Generated from the database by `make docs`; do not edit.
 | [Logistics Performance Index: overall scores and ranks](https://api.worldbank.org/v2/country/all/indicator/LP.LPI.OVRL.XQ;LP.LPI.OVRL.XQ.LB;LP.LPI.OVRL.XQ.UB?format=json&source=66&per_page=30000) | 24827fd10b44eb9e | json | 174 | 1079 |  | 1 | yes |
 | [Statistical Performance Indicators: overall scores](https://api.worldbank.org/v2/country/all/indicator/IQ.SPI.OVRL?format=json&source=2&per_page=30000&date=2000:2035) | 008653a794df3043 | json | 100 | 1613 |  | 1 | yes |
 | [Business Ready 2025: scores of the ten topics](https://api.worldbank.org/v2/country/all/indicator/IC.BRE.BE.OS;IC.BRE.BI.OS;IC.BRE.BL.OS?format=json&source=2&per_page=30000&date=2000:2035) | a8bdeba28700a92b | json | 37 | 1000 |  | 1 | yes |
+| [UN E-Government Survey: E-Government Development Index](https://data360api.worldbank.org/data360/data?DATABASE_ID=UN_EGDI&INDICATOR=UN_EGDI_EGDI) | 6f5af9b5969b86b7 | json | 118 | 2316 |  | 1 | yes |
+| [Open Budget Survey: budget transparency scores and ranks](https://data360api.worldbank.org/data360/data?DATABASE_ID=IBP_OBS&INDICATOR=IBP_OBS_OBI) | 83d3b5f3c85b3c68 | json | 74 | 917 |  | 1 | yes |
+| [Freedom in the World: total scores and status](https://data360api.worldbank.org/data360/data?DATABASE_ID=FH_FIW&INDICATOR=FH_FIW_TOTAL) | 77a4ea547ab68342 | json | 205 | 2748 |  | 1 | yes |
+| [World Press Freedom Index 2021](https://rsf.org/sites/default/files/import_classement/2021.csv) | 6fd895cf7520f28d | csv | 21 | 180 |  | 1 | yes |
+| [World Press Freedom Index 2024](https://rsf.org/sites/default/files/import_classement/2024.csv) | 17d20eb94199b2bc | csv | 33 | 180 |  | 1 | yes |
+| [World Press Freedom Index 2014](https://rsf.org/sites/default/files/import_classement/2014.csv) | 5d00d4fbb09e99f2 | csv | 19 | 180 |  | 1 | yes |
+| [World Press Freedom Index 2023](https://rsf.org/sites/default/files/import_classement/2023.csv) | 674a51778641a92d | csv | 29 | 180 |  | 1 | yes |
+| [World Press Freedom Index 2026](https://rsf.org/sites/default/files/import_classement/2026.csv) | 65ec7bd9b9740e0f | csv | 26 | 180 |  | 1 | yes |
+| [World Press Freedom Index 2017](https://rsf.org/sites/default/files/import_classement/2017.csv) | 261f789103358189 | csv | 21 | 180 |  | 1 | yes |
+| [World Press Freedom Index 2016](https://rsf.org/sites/default/files/import_classement/2016.csv) | 126158f7315a0eb0 | csv | 20 | 180 |  | 1 | yes |
+| [World Press Freedom Index 2025](https://rsf.org/sites/default/files/import_classement/2025.csv) | 22c147218f321dff | csv | 26 | 180 |  | 1 | yes |
+| [World Press Freedom Index 2013](https://rsf.org/sites/default/files/import_classement/2013.csv) | 044c0ba0bc21f28b | csv | 18 | 179 |  | 1 | yes |
+| [World Press Freedom Index 2019](https://rsf.org/sites/default/files/import_classement/2019.csv) | 66743dc69f9695e7 | csv | 22 | 180 |  | 1 | yes |
+| [World Press Freedom Index 2022](https://rsf.org/sites/default/files/import_classement/2022.csv) | 9c8200ea1027e67f | csv | 26 | 180 |  | 1 | yes |
+| [World Press Freedom Index 2018](https://rsf.org/sites/default/files/import_classement/2018.csv) | 6cb7f30d4eb56d59 | csv | 21 | 180 |  | 1 | yes |
+| [World Press Freedom Index 2015](https://rsf.org/sites/default/files/import_classement/2015.csv) | cddf973cc7a04ce9 | csv | 20 | 180 |  | 1 | yes |
+| [World Press Freedom Index 2020](https://rsf.org/sites/default/files/import_classement/2020.csv) | e89ebb3d577af2c3 | csv | 21 | 180 |  | 1 | yes |
+| [Sustainable Development Report 2026: database of the SDG Index](https://dashboards.sdgindex.org/static/downloads/database_2026.xlsx) | ac34ef41945cf3cb | xlsx | 9224 | 4394 |  | 1 | yes |
+| [Environmental Performance Index 2026: results](https://epi.yale.edu/sites/default/files/2026-09/epi2026results2026-07-07.xlsx) | 1f8dcceb4f7dc381 | xlsx | 450 | 354 | 2026-07-09 | 1 | yes |
+| [Travel and Tourism Development Index 2024: scores and ranks](https://data360api.worldbank.org/data360/data?DATABASE_ID=WEF_TTDI&INDICATOR=WEF_TTDI_TTDI) | edca84d7b8627282 | json | 40 | 357 |  | 1 | yes |

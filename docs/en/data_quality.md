@@ -25,11 +25,13 @@ A country name that is not in `data/reference/aliases.csv`, a country that occur
 
 ## Warnings of the current build
 
-- `computed_places`, 45 cases. The published place stays in `rank`. Of them 44 differ by one: 36 in the World Happiness Report and 8 at the end of the Logistics Performance Index of 2023. The remaining one is Sri Lanka in the World Happiness Report, year 2018: the file gives place 120, between places 129 and 131, so it is probably a misprint for 130. Armenia is not affected.
+The counts are those of a database with all rankings. Without the ones for non-commercial use, as in a release, there are fewer.
+
+- `computed_places`, 109 cases, 45 of them in the open rankings. The published place stays in `rank`. Nearly all differ by one: 36 in the World Happiness Report, 8 at the end of the Logistics Performance Index of 2023, 39 in the World Press Freedom Index, where countries with equal rounded scores get different places, among them Armenia in 2019 (published 61, computed 60), and 25 in the Open Budget Index up to 2015, some by two. The remaining one is Sri Lanka in the World Happiness Report, year 2018: the file gives place 120, between places 129 and 131, so it is probably a misprint for 130.
 - `place_outside_bounds`, 2 cases of the Global Innovation Index 2026: inputs of Nigeria (place 128, bounds 123–127) and outputs of Sri Lanka (place 87, bounds 83–86). WIPO prints them so. The bounds show how the place moves under other weights and data, so do not read them as a range that always contains the place.
-- `comparison_countries`, 3 gaps: Azerbaijan is not in the Logistics Performance Index of 2023, Iran and Russia are not in Business Ready 2025. Write "no data", not the last place.
-- `length_of_list`, 8 cases. The list of the Human Development Index grew in 2000 and 2005, those of four governance indicators in 2003 or 2004. It became shorter in the World Happiness Report in 2022 and in the Logistics Performance Index in 2023. Compare places across such a year only as a share of the list, `v_armenia.rank_percent`, and look at the score first.
-- `missing_years`, 10 gaps. The Logistics Performance Index comes out irregularly, the governance indicators have no 1997, 1999 and 2001, the World Happiness Report has no value for 2013. Do not draw a line through a gap as if the years were there.
+- `comparison_countries`, 6 gaps: Azerbaijan is not in the Logistics Performance Index of 2023, Iran and Russia are not in Business Ready 2025, Estonia and Iran are not in the Open Budget Index, Russia is not in the Travel and Tourism Development Index. Write "no data", not the last place.
+- `length_of_list`, 12 cases. The list of the Human Development Index grew in 2000 and 2005, those of four governance indicators in 2003 or 2004. It became shorter in the World Happiness Report in 2022 and in the Logistics Performance Index in 2023. The Open Budget Index grew from 59 countries in 2006 to 125 in 2023, with four large steps. Compare places across such a year only as a share of the list, `v_armenia.rank_percent`, and look at the score first.
+- `missing_years`, 29 gaps. The Logistics Performance Index comes out irregularly, the governance indicators have no 1997, 1999 and 2001, the World Happiness Report has no value for 2013. E-government and the Open Budget Index come out every two or three years, and Travel and Tourism has three years only. Do not draw a line through a gap as if the years were there.
 
 ## How to read the figures
 
@@ -49,7 +51,14 @@ A country name that is not in `data/reference/aliases.csv`, a country that occur
 - **Liberal Democracy Index**: scores are rounded to three decimals, and countries with equal rounded scores share a place.
 - **Business Ready**: 100 economies, one edition, no overall score and no published places. Nothing can be said about change yet.
 - **Statistical Performance Indicators**: the list of 2016 was more than 10 % shorter than the present one.
+- **E-Government Development Index**: Data360 has the scores without the places. The places computed here agree with the printed ones of Armenia for 2022 and 2024.
+- **Open Budget Index**: Armenia has been in the survey since 2021 only.
+- **Freedom in the World**: no places, only a score and a status in `category`. The source dates a value by the edition, here `data_year` is the year before it. The score can be below zero, Syria had -1 for 2014–2017.
+- **World Press Freedom Index**: the method was replaced in 2022 (`break_year`), so do not compare scores and places across that year. The states of the Eastern Caribbean are one entry, `X_OECS`.
+- **SDG Index**: scores since 2000, places since 2015. Ukraine has a score but no place.
+- **Environmental Performance Index**: one edition. `epi_change` is the change of the score over ten years as calculated by the publisher.
+- **Travel and Tourism Development Index**: three years of one release for the same 119 economies.
 
 ## Checking a value by hand
 
-Find the value in `v_observation`: `file_id` names the file in `data/raw/files/`, `source_ref` the place in it: a sheet and cell (`CPI Historical!E83`), a line of a CSV file, or a country and year in a file of the World Bank API. `source_url` is the address it was downloaded from.
+Find the value in `v_observation`: `file_id` names the file in `data/raw/files/` or `data/raw/local/`, `source_ref` the place in it: a sheet and cell (`CPI Historical!E83`), a line of a CSV file, or a country and year in a file of the World Bank API. `source_url` is the address it was downloaded from.

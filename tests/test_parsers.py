@@ -4,8 +4,9 @@ import zipfile
 
 import pytest
 from conftest import GII, VDEM, WHR, api_answer, workbook
+from openpyxl import Workbook
 
-from arm_rankings.collectors import collect_world_bank
+from arm_rankings.collectors import collect_data360, collect_world_bank
 from arm_rankings.parsers import PARSERS, LayoutError
 from arm_rankings.parsers.common import STRICT, number, open_workbook, whole
 from arm_rankings.parsers.cpi import HEADER, SHEET
@@ -111,3 +112,99 @@ def test_a_place_is_a_whole_number():
     assert whole("76", "cell") == 76
     with pytest.raises(LayoutError, match="whole"):
         whole(76.5, "cell")
+
+
+def data360(*rows):
+    return json.dumps({"rows": rows}).encode()
+
+
+def test_freedom_in_the_world_is_dated_by_the_year_it_describes():
+    parsed = PARSERS["fiw"](data360(["ARM", "2026", {"FH_FIW_TOTAL 0_TO_100": "54", "FH_FIW_STATUS CAT": "PF"}]))
+    assert parsed.values == [{"indicator_code": "fiw", "source_code": "ARM", "source_name": "", "data_year": 2025, "source_ref": "ARM, 2026",
+                              "score": 54.0, "category": "PF"}]
+
+
+@pytest.mark.parametrize("ranking, values, message", [
+    ("fiw", {"FH_FIW_TOTAL 0_TO_100": "54", "FH_FIW_STATUS CAT": "?"}, "unknown group"), ("fiw", {"FH_FIW_TOTAL 0_TO_100": "54"}, "has only"),
+    ("obs", {"IBP_OBS_OBI 0_TO_100": "60", "IBP_OBS_RANK RANK": "41.5"}, "not a whole number"), ("egdi", {"UN_EGDI_OSI 0_TO_1": "0.8"}, "unknown value")])
+def test_unexpected_answers_of_data360_are_errors(ranking, values, message):
+    with pytest.raises(LayoutError, match=message):
+        PARSERS[ranking](data360(["ARM", "2023", values]))
+
+
+def test_tourism_repeats_its_score_under_another_unit():
+    parsed = PARSERS["ttdi"](data360(["ARM", "2024", {"WEF_TTDI_TTDI IX": "3.73", "WEF_TTDI_TTDI RANK": "72", "WEF_TTDI_TTDI SCORE": "3.73"}]))
+    assert [(value["score"], value["rank_published"]) for value in parsed.values] == [(3.73, 72)]
+
+
+class Pages:
+    """Data360 answers in pages."""
+
+    def __init__(self, records, size=2):
+        self.records, self.size, self.urls = records, size, []
+
+    def get(self, url):
+        self.urls.append(url)
+        start = int(url.rsplit("skip=", 1)[1])
+        content = {"count": len(self.records), "value": self.records[start:start + self.size]}
+        return type("Answer", (), {"json": lambda _: content})()
+
+
+def record(area, year, value, **other):
+    return {"REF_AREA": area, "TIME_PERIOD": year, "INDICATOR": "UN_EGDI_EGDI", "UNIT_MEASURE": "0_TO_1", "OBS_VALUE": value, "SEX": "_Z", **other}
+
+
+def test_data360_is_read_to_the_last_page():
+    site = Pages([record("GEO", "2024", "0.77923"), record("ARM", "2024", "0.84217"), record("ARM", "2022", "0.7364")])
+    raw = collect_data360(site, {"requests": ("https://example.test/data?INDICATOR=UN_EGDI_EGDI",)})
+    assert [url[-6:] for url in site.urls] == ["skip=0", "skip=2"]
+    assert [(value["source_code"], value["data_year"], value["score"]) for value in PARSERS["egdi"](raw).values] == [
+        ("ARM", 2022, 0.7364), ("ARM", 2024, 0.84217), ("GEO", 2024, 0.77923)]
+
+
+def test_a_breakdown_or_a_second_value_of_data360_is_an_error():
+    document = {"requests": ("https://example.test/data?INDICATOR=UN_EGDI_EGDI",)}
+    with pytest.raises(ValueError, match="breakdown"):
+        collect_data360(Pages([record("ARM", "2024", "0.8", SEX="F")]), document)
+    with pytest.raises(ValueError, match="two values"):
+        collect_data360(Pages([record("ARM", "2024", "0.8"), record("ARM", "2024", "0.9")]), document)
+
+
+RSF_OLD = "\ufeffYear (N);ISO;Rank N;Score N;Rank N-1;FR_country;EN_country\r\n2021;ARM;63;71,17;61;Arménie;Armenia\r\n"
+RSF_NEW = "ISO;Score 2026;Rank;Country_FR;Country_EN;Year (N);Rank N-1\r\r\nARM;67,02;50;Arménie;Armenia;2026;34\r\r\n"
+
+
+def test_press_freedom_in_both_layouts():
+    values = PARSERS["rsf"](RSF_OLD.encode("utf-8")).values + PARSERS["rsf"](RSF_NEW.encode("cp1252")).values
+    assert [(value["source_code"], value["source_name"], value["data_year"], value["score"], value["rank_published"]) for value in values] == [
+        ("ARM", "Armenia", 2021, 71.17, 63), ("ARM", "Armenia", 2026, 67.02, 50)]
+    with pytest.raises(LayoutError, match="Unknown columns"):
+        PARSERS["rsf"](RSF_NEW.replace("Rank;", "Place;").encode("cp1252"))
+
+
+def sdg(places):
+    book = Workbook()
+    book.active.title = "Backdated SDG Index"
+    for row in (["id", "country", "year", "indexreg_", "sdgi_s", "n_sdg1_wpc"], ["ARM", "Armenia", 2014, "E", 71.1, 9], ["ARM", "Armenia", 2015, "E", 71.2, 9]):
+        book.active.append(row)
+    sheet = book.create_sheet("Backdated - Ranks over time")
+    for row in places:
+        sheet.append(row)
+    stream = io.BytesIO()
+    book.save(stream)
+    return stream.getvalue()
+
+
+def test_sdg_joins_scores_and_places():
+    parsed = PARSERS["sdg"](sdg([["country Code ISO3", "country", "2015 sdgi_r"], ["ARM", "Armenia", 55]]))
+    assert [(value["data_year"], value["score"], value["rank_published"]) for value in parsed.values] == [(2014, 71.1, None), (2015, 71.2, 55)]
+    with pytest.raises(LayoutError, match="places without a score"):
+        PARSERS["sdg"](sdg([["country Code ISO3", "country", "2016 sdgi_r"], ["ARM", "Armenia", 58]]))
+    with pytest.raises(LayoutError, match="header has changed"):
+        PARSERS["sdg"](sdg([["country Code ISO3", "country", "Rank"], ["ARM", "Armenia", 55]]))
+
+
+def test_epi_has_the_change_as_an_indicator_of_its_own():
+    parsed = PARSERS["epi"](workbook([["iso", "country", "EPI.new", "HLT.new", "EPI.chg", "EPI.rank"], ["ARM", "Armenia", 43.05, 43.63, 3.01, 75]], "data"))
+    assert [(value["indicator_code"], value["data_year"], value["score"], value.get("rank_published")) for value in parsed.values] == [
+        ("epi", 2026, 43.05, 75), ("epi_change", 2026, 3.01, None)]

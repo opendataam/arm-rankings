@@ -1,3 +1,5 @@
+import zipfile
+
 import pytest
 import requests
 from conftest import API_URL, GII, GII_URL, VDEM, VDEM_URL, api_answer
@@ -66,6 +68,37 @@ def test_from_the_sites_to_the_release(project, site, monkeypatch):
     snapshot.clean()
     release.download(get=lambda url, **kwargs: Asset((config.RELEASE_DIR / url.rsplit("/", 1)[1]).read_bytes()))
     assert build.sha256_file(config.DUCKDB_PATH) == manifest["database"]["sha256"]
+
+
+def test_a_ranking_with_non_commercial_terms_stays_on_this_computer(project, site, monkeypatch):
+    url = "https://example.test/2026.csv"
+    site.files[url] = b"ISO;Score 2026;Rank;Country_EN;Year (N)\nARM;67,02;;Armenia;2026\nGEO;40,77;2;Georgia;2026\n"
+    monkeypatch.setattr(config, "DOCUMENTS", (*config.DOCUMENTS, {**config.DOCUMENTS[0], "ranking": "rsf", "url": url}))
+    collect(site)
+    assert [path.suffix for path in config.LOCAL_DIR.iterdir()] == [".csv"] and len(list(config.FILES_DIR.iterdir())) == 4
+    build.build()
+    # the publisher gives no place, and the terms do not let us compute one
+    assert rows("SELECT country_code, rank, rank_source, rank_computed FROM v_observation WHERE indicator_code = 'rsf' ORDER BY 1") == [
+        ("ARM", None, None, 1), ("GEO", 2, "publisher", 2)]
+    connection = build.open_database()
+    assert docs.counts(connection)["rankings"] == 4
+    connection.close()
+
+    snapshot.create_snapshot()
+    monkeypatch.setattr(release, "git", lambda *arguments: "" if arguments[0] == "status" else "0" * 40)
+    with zipfile.ZipFile(release.release() / release.RAW_ZIP) as archive:
+        assert [name for name in archive.namelist() if "/local/" in name] == []
+    snapshot.clean()
+    snapshot.decompress_database()
+    assert rows("SELECT count(*) FROM v_observation WHERE ranking_code = 'rsf'") == [(0,)]
+    snapshot.clean()
+
+    # a clone of the repository has the catalogue but not the file
+    for path in config.LOCAL_DIR.iterdir():
+        path.unlink()
+    build.build()
+    assert rows("SELECT count(*) FROM meta_document WHERE ranking_code = 'rsf'") == [(0,)]
+    assert rows("SELECT count(*) FROM v_observation WHERE ranking_code = 'vdem'") == [(2,)]
 
 
 def test_unchanged_files_are_not_downloaded_again(project, site):

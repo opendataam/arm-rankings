@@ -42,11 +42,12 @@ def markdown_table(header, rows) -> str:
 
 
 def counts(connection) -> dict:
-    """Figures quoted in the README files and in the release notes."""
+    """Figures quoted in the README files and in the release notes: of the rankings this project publishes, the same in every copy."""
     row = connection.execute("""
-        SELECT (SELECT max(last_seen_at)::DATE FROM meta_document), (SELECT count(*) FROM meta_file), count(DISTINCT ranking_code),
+        SELECT (SELECT max(last_seen_at)::DATE FROM meta_document), (SELECT count(*) FROM v_sources JOIN dim_ranking USING (ranking_code) WHERE release <> 'local'),
+               count(DISTINCT ranking_code),
                count(DISTINCT indicator_code), count(DISTINCT country_code), count(*), min(data_year), max(data_year),
-               count(*) FILTER (WHERE licence LIKE '%BY-SA%') FROM v_observation""").fetchone()
+               count(*) FILTER (WHERE release = 'separate') FROM v_observation WHERE release <> 'local'""").fetchone()
     result = dict(zip(("collected", "files", "rankings", "indicators", "countries", "observations", "first", "last", "share_alike"), row))
     result["checks"] = dict(connection.execute("SELECT status, count(*) FROM qc_summary GROUP BY status ORDER BY status").fetchall())
     return result

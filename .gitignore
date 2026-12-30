@@ -25,6 +25,9 @@ data/release/
 data/release.building/
 data/cache/
 
+# Source files whose terms do not let this project publish them (docs/en/sources.md)
+data/raw/local/
+
 # Logs and unfinished downloads
 data/logs/
 *.log

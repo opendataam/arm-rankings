@@ -1,7 +1,8 @@
 """Portable snapshot: every table and view as Parquet, and the database compressed with ZStandard.
 
 V-Dem is published under CC BY-SA, which asks for the same licence of a database with its data. The snapshot is therefore a copy
-of the database built without it, and the rows of V-Dem are one more Parquet file with its own licence.
+of the database built without it, and the rows of V-Dem are one more Parquet file with its own licence. Rankings whose terms allow
+only non-commercial use are not in the snapshot at all.
 
 Every Parquet file is compared with its source in both directions, and the compressed database is unpacked and
 compared by checksum, before the previous snapshot is replaced.
@@ -16,7 +17,8 @@ import duckdb
 import zstandard
 
 from . import config
-from .build import SHARE_ALIKE, build, open_database
+from .build import build, open_database
+from .reference import released_as
 from .utils import read_json, sha256_file, utc_now, write_json
 
 log = logging.getLogger(__name__)
@@ -84,7 +86,7 @@ def unpack(source: Path, destination: Path, expected_sha256: str | None) -> None
 
 def export_share_alike(destination: Path) -> None:
     connection = open_database()
-    rows = f"SELECT * FROM v_observation WHERE ranking_code IN ({', '.join(repr(code) for code in SHARE_ALIKE)}) ORDER BY country_code, data_year"
+    rows = "SELECT * FROM v_observation WHERE release = 'separate' ORDER BY country_code, data_year"
     target = "'" + str(destination).replace("'", "''") + "'"
     try:
         connection.execute(f"COPY ({rows}) TO {target} (FORMAT parquet, COMPRESSION zstd)")
@@ -98,7 +100,7 @@ def create_snapshot() -> dict:
     building = new_directory(config.PARQUET_DIR.with_name("parquet.building"))
     source = sha256_file(config.DUCKDB_PATH)
     public = building / config.DUCKDB_PATH.name
-    build(public, without=SHARE_ALIKE)
+    build(public, without=released_as("separate") + released_as("local"))
     connection = duckdb.connect(str(public), read_only=True)
     try:
         records = export_parquet(connection, building)

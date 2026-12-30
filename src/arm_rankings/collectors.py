@@ -1,4 +1,4 @@
-"""Sources that are not one file: the World Bank API.
+"""Sources that are not one file: the two APIs of the World Bank.
 
 A collector returns the bytes of one JSON file with the published values as they are. What changes without a change of the data (the date
 of the last update of a database with thousands of other indicators) is left out, so an unchanged source gives an identical file.
@@ -35,4 +35,29 @@ def collect_world_bank(client: Client, document: dict) -> bytes:
             + ',\n"rows": [\n' + ",\n".join(lines) + "\n]}\n").encode("utf-8")
 
 
-COLLECTORS = {"world_bank": collect_world_bank}
+def collect_data360(client: Client, document: dict) -> bytes:
+    """All pages of all requests. One line for each country and period: code, period, values by indicator and unit, as printed."""
+    rows = {}
+    for request in document["requests"]:
+        read, total = 0, None
+        while total is None or read < total:
+            answer = client.get(f"{request}&skip={read}").json()
+            total, page = answer["count"], answer["value"]
+            if not page:
+                raise ValueError(f"Data360 gives {read} records of {total}: {request}")
+            read += len(page)
+            for item in page:
+                # an index has one value for a country and a year; a breakdown by sex, age or anything else is another table
+                if any(item.get(name) not in (None, "_T", "_Z") for name in ("SEX", "AGE", "URBANISATION", "COMP_BREAKDOWN_1", "COMP_BREAKDOWN_2", "COMP_BREAKDOWN_3")):
+                    raise ValueError(f"Data360 gives a breakdown: {json.dumps(item)[:300]}")
+                values = rows.setdefault((item["REF_AREA"], item["TIME_PERIOD"]), {})
+                name = f"{item['INDICATOR']} {item['UNIT_MEASURE']}"
+                if values.setdefault(name, item["OBS_VALUE"]) != item["OBS_VALUE"]:
+                    raise ValueError(f"Data360 gives two values: {item['REF_AREA']}, {item['TIME_PERIOD']}, {name}")
+    if not rows:
+        raise ValueError("Data360 has no values for this request")
+    lines = [json.dumps([*key, dict(sorted(rows[key].items()))], ensure_ascii=False) for key in sorted(rows)]
+    return ('{"rows": [\n' + ",\n".join(lines) + "\n]}\n").encode("utf-8")
+
+
+COLLECTORS = {"world_bank": collect_world_bank, "data360": collect_data360}

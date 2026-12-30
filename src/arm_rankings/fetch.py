@@ -14,6 +14,7 @@ import requests
 from . import config
 from .collectors import COLLECTORS
 from .http import Client
+from .reference import released_as
 from .utils import read_json, sha256_bytes, utc_now, write_json
 
 log = logging.getLogger(__name__)
@@ -54,7 +55,9 @@ def download(client: Client, document: dict, files: dict) -> int | None:
         raw, validators = response.content, response.headers
     sha256 = sha256_bytes(raw)
     file_id = sha256[:16]
-    path = config.FILES_DIR / f"{file_id}.{document['ext']}"
+    folder = config.LOCAL_DIR if document["ranking"] in released_as("local") else config.FILES_DIR
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{file_id}.{document['ext']}"
     if file_id not in files or not (config.ROOT / files[file_id]["local_path"]).exists():
         temporary = path.with_name(path.name + ".part")
         temporary.write_bytes(raw)
@@ -77,7 +80,6 @@ def download_all(client: Client | None = None) -> list[dict]:
     if not documents:
         raise RuntimeError("The catalogue is empty; run `make catalog` first")
     files = {record["file_id"]: record for record in read_json(config.CATALOG_DIR / "files.json", [])}
-    config.FILES_DIR.mkdir(parents=True, exist_ok=True)
     listed, failures = [document for document in documents if document["is_listed"]], []
     with ThreadPoolExecutor(config.FETCH_WORKERS) as pool:
         # A session of requests belongs to one thread: every document gets its own client.

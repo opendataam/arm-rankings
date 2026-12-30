@@ -22,14 +22,14 @@ Countries have ISO 3166-1 alpha-3 codes. Kosovo is `XKX`. Territories without a 
 
 ## Year of the data and year of the edition
 
-`data_year` is the year the source gives to the value. `edition_year` is the year of the report that printed it: the World Happiness Report 2026 describes the three years that end with 2025. `dim_ranking.series_kind` says how the past years should be read:
+`data_year` is the year the source gives to the value. `edition_year` is the year of the report that printed it: the World Happiness Report 2026 describes the three years that end with 2025, and Freedom in the World 2026 describes 2025. `dim_indicator.break_year` is the first year of the present method when the publisher warns that earlier years are not comparable. `dim_ranking.series_kind` says how the past years should be read:
 
-- `editions`: each year is as printed in its own edition (corruption, innovation, happiness, logistics, B-READY);
-- `revised`: the publisher recalculates the whole series in every release (human development, governance, democracy, statistics). `edition_year` is `NULL`, and the places of past years differ from those in old reports.
+- `editions`: each year is as printed in its own edition (corruption, innovation, happiness, logistics, B-READY, e-government, open budget, freedom, press freedom, environment);
+- `revised`: the publisher recalculates the whole series in every release (human development, governance, democracy, statistics, sustainable development, tourism). `edition_year` is `NULL`, and the places of past years differ from those in old reports.
 
 ## Places
 
-`rank_published` is the place given by the publisher. `rank_computed` is counted here from the published scores over all countries and territories of the file; equal scores share the best place. `rank` in the views is the first one when it exists, otherwise the second, and `rank_source` tells which. `rank_lower` and `rank_upper` are the bounds of the place, `score_lower` and `score_upper` those of the score, both as published; `dim_indicator.margin_level` is their confidence level when the source states it.
+`rank_published` is the place given by the publisher. `rank_computed` is counted here from the published scores over all countries and territories of the file; equal scores share the best place. `rank` in the views is the first one when it exists, otherwise the second, and `rank_source` tells which. Where `dim_ranking.computes_place` is false the second one is not used, and `rank` may be empty; Freedom in the World has a group in `category` instead. `rank_lower` and `rank_upper` are the bounds of the place, `score_lower` and `score_upper` those of the score, both as published; `dim_indicator.margin_level` is their confidence level when the source states it.
 
 `v_armenia.is_rank_comparable` is false when the list of that year was more than 10 % shorter than the last one: the score is still comparable, the place is not.
 

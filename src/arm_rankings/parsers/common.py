@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 import openpyxl
 
 NUMBER = re.compile(r"-?\d+(\.\d+)?([eE]-?\d+)?")
-FIELDS = ("score", "score_lower", "score_upper", "rank_published", "rank_lower", "rank_upper")
+FIELDS = ("score", "score_lower", "score_upper", "rank_published", "rank_lower", "rank_upper", "category")
 STRICT = {b"http://purl.oclc.org/ooxml/spreadsheetml/main": b"http://schemas.openxmlformats.org/spreadsheetml/2006/main",
           b"http://purl.oclc.org/ooxml/officeDocument/relationships": b"http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
 

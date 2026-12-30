@@ -22,10 +22,10 @@ PARQUET_ZIP = f"{config.NAME}-parquet.zip"
 RAW_ZIP = f"{config.NAME}-raw.zip"
 SUMS = "SHA256SUMS"
 TITLE = "Armenia in international rankings"
-CONTENTS = {config.ZSTD_PATH.name: "The DuckDB database compressed with ZStandard, without V-Dem",
-            PARQUET_ZIP: "Every table and view as Parquet, with `manifest.json`, without V-Dem",
+CONTENTS = {config.ZSTD_PATH.name: "The DuckDB database compressed with ZStandard: the rankings with an open licence, without V-Dem",
+            PARQUET_ZIP: "Every table and view as Parquet, with `manifest.json`, of the same database",
             config.SHARE_ALIKE_PATH.name: "Liberal democracy index of V-Dem, CC BY-SA 4.0",
-            RAW_ZIP: "The source files as downloaded, with their catalogue"}
+            RAW_ZIP: "The source files with an open licence as downloaded, and the catalogue"}
 STORED = {".xlsx", ".docx", ".zip", ".parquet", ".rar", ".7z"}
 
 
@@ -67,7 +67,9 @@ Snapshot of the sources collected on {figures['collected']}, built from commit `
 
 The scores keep the licence of their publisher, named in `dim_ranking.licence`: CC BY 4.0, CC BY 3.0 IGO for the Human Development Index, CC BY-SA 4.0 for V-Dem. Names, computed places and structure are CC BY 4.0.
 
-Check the downloads with `sha256sum -c {SUMS}`. In a clone of the repository `make download` restores the database without V-Dem, and `make build` builds the whole one from the source files.
+Rankings whose terms allow only non-commercial use are not in these files. `make catalog fetch build` in a clone of the repository adds them to a database of your own.
+
+Check the downloads with `sha256sum -c {SUMS}`. In a clone of the repository `make download` restores the database without V-Dem, and `make build` builds it with V-Dem from the source files.
 """
 
 
@@ -90,7 +92,7 @@ def release(tag: str | None = None) -> Path:
     write_zip(building / PARQUET_ZIP, [(path, f"parquet/{path.name}") for path in config.PARQUET_DIR.iterdir()])
     write_zip(building / RAW_ZIP, [(path, "data/" + path.relative_to(config.DATA_DIR).as_posix())
                                    for base in (config.RAW_DIR, config.CATALOG_DIR) for path in base.rglob("*")
-                                   if path.is_file() and path.name != ".gitkeep"])
+                                   if path.is_file() and path.name != ".gitkeep" and config.LOCAL_DIR not in path.parents])
     files = [building / name for name in CONTENTS]
     write_text(building / SUMS, "".join(f"{sha256_file(path)}  {path.name}\n" for path in files))
     write_text(building / "RELEASE_NOTES.md", notes(tag, commit, figures, files))

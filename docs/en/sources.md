@@ -4,7 +4,7 @@
 
 ## Publishers and files
 
-One file is taken for each ranking, from its publisher where the publisher gives a file. The addresses are in `DOCUMENTS` of `src/arm_rankings/config.py`; the project pages of the rankings are not collected.
+Each ranking is taken from its publisher where the publisher gives a file, otherwise from the World Bank, which republishes indexes of other organisations in Data360. One file holds all years, except for press freedom, which has a file for each edition. The addresses are in `DOCUMENTS` of `src/arm_rankings/config.py`; the project pages of the rankings are not collected.
 
 | Ranking | Taken from | Format | What is read |
 |---|---|---|---|
@@ -17,6 +17,19 @@ One file is taken for each ranking, from its publisher where the publisher gives
 | [Logistics Performance Index](https://datacatalog.worldbank.org/search/dataset/0038649) | World Bank API, source 66 | JSON | overall score, place, bounds of both |
 | [Statistical Performance Indicators](https://www.worldbank.org/en/programs/statistical-performance-indicators) | World Bank API, source 2 | JSON | overall score |
 | [Business Ready](https://www.worldbank.org/en/businessready) | World Bank API, source 2 | JSON | scores of the ten topics |
+| [E-Government Development Index](https://data360.worldbank.org/en/dataset/UN_EGDI) | Data360 of the World Bank, from the UN | JSON | score from 0 to 1 |
+| [Open Budget Index](https://data360.worldbank.org/en/dataset/IBP_OBS) | Data360, from the International Budget Partnership | JSON | score and place |
+| [Freedom in the World](https://data360.worldbank.org/en/dataset/FH_FIW) | Data360, from Freedom House | JSON | total score and status |
+| [World Press Freedom Index](https://rsf.org/en/index) | RSF, editions 2013–2026 | CSV | score, place |
+| [SDG Index](https://dashboards.sdgindex.org/downloads) | SDSN, database of the 2026 report | XLSX | sheets `Backdated SDG Index` and `Backdated - Ranks over time`: score, place |
+| [Environmental Performance Index](https://epi.yale.edu/2026/downloads) | Yale University, results of 2026 | XLSX | sheet `data`: score, place, change of the score over ten years |
+| [Travel and Tourism Development Index](https://data360.worldbank.org/en/dataset/WEF_TTDI) | Data360, from the World Economic Forum | JSON | score and place |
+
+## Rankings for non-commercial use
+
+The terms of six rankings allow non-commercial use only: open budget, Freedom in the World, press freedom, the SDG Index, the environmental index, and travel and tourism. `release` in `data/reference/rankings.csv` is `local` for them. Their files go to `data/raw/local/`, which is not in git, and neither the files nor the values are in a release. `make catalog fetch build` adds them to a database of your own; `make build` in a fresh clone goes on without them and says so in the log. Read the terms at `dim_ranking.licence_url` before you use the values, and name the publisher.
+
+Three of the publishers do not allow changes or give no places on purpose. `computes_place` is false for all six, and a place missing in the source stays empty in `rank`.
 
 The names of rankings, countries and documents exist in the sources in English only. Armenian and Russian names are added here.
 
@@ -24,7 +37,12 @@ The names of rankings, countries and documents exist in the sources in English o
 
 - Averages of regions and groups, and V-Dem years before 1991: counted in `skipped_value`.
 - Other columns of the same files: components of human development, sources of the corruption index, factors that explain happiness, and the components of logistics.
-- Rankings whose terms restrict reuse or were not found: press freedom (RSF), Freedom in the World (Freedom House), peace (IEP), sustainable development (SDSN), economic freedom (Fraser, Heritage), budget openness (IBP), e-government (UN). They can be added after the terms are clear or the publisher agrees.
+- Editions the source does not have yet: Data360 ends with 2023 for the Open Budget Index and with 2024 for e-government, although the publishers have newer ones.
+- Global Peace Index (IEP): the data are given only after a form with a name and an e-mail address.
+- Economic freedom (Fraser, Heritage), the gender gap of the World Economic Forum: the sites refuse automated requests, and Fraser reserves all rights.
+- Rule of Law Index of the World Justice Project: no terms of reuse were found, and Data360 has no values of Armenia.
+- Global Cybersecurity Index (ITU): the publisher gives groups of countries, not places.
+- Earlier editions of the Environmental Performance Index: every edition has its own method.
 - Henley Passport Index: its terms allow copies for personal use only.
 - Doing Business: closed by the World Bank, which now publishes Business Ready.
 - Collections of other publishers' rankings and ratings made from the votes of site visitors.
@@ -34,6 +52,8 @@ The names of rankings, countries and documents exist in the sources in English o
 `make catalog` writes the list of documents to `data/catalog/documents.json`, and `make fetch` downloads them to `data/raw/files/`, four at a time. The collector names itself in the User-Agent, pauses between requests to one site, repeats only transient errors and asks for a file again only if it has changed.
 
 The World Bank API answers with one record for each value. The collector asks for three indicators at a time and stores the answers as one compact file, one line for each country and year; empty values and the date of the answer are dropped, so an unchanged source gives an unchanged file. The catalogue holds the address of the first request, the others are in `config.py`.
+
+Data360 answers in pages. The collector reads them to the last one and stores one line for each country and year with the values as printed. It stops if the answer has a breakdown or two different values for one country and year.
 
 ## Provenance and integrity
 

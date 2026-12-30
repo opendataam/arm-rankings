@@ -1,4 +1,5 @@
 source_lang,source_text,hy,en,ru,method,reviewed
+en,"47 indicators of environmental health, ecosystems and climate change in one number from 0 to 100. The method changes from edition to edition, so only the last one is taken. The publisher itself calculates how the score has changed over ten years.","Շրջակա միջավայրի առողջության, էկոհամակարգերի և կլիմայի փոփոխության 47 ցուցանիշ՝ 0-ից 100 մեկ թվով։ Մեթոդաբանությունը թողարկումից թողարկում փոխվում է, ուստի վերցված է միայն վերջինը։ Թե ինչպես է միավորը փոխվել տասը տարում, հաշվարկում է հենց հրատարակիչը։","47 indicators of environmental health, ecosystems and climate change in one number from 0 to 100. The method changes from edition to edition, so only the last one is taken. The publisher itself calculates how the score has changed over ten years.","47 показателей экологического здоровья, экосистем и изменения климата в одном числе от 0 до 100. Методика меняется от выпуска к выпуску, поэтому взят только последний. Как балл изменился за десять лет, считает сам издатель.",assistant,false
 en,"About 80 indicators of the conditions for innovation and of its results. The set of indicators and the data behind them change every year, and WIPO warns that this influences comparisons between years.","Շուրջ 80 ցուցանիշ նորարարության պայմանների և արդյունքների մասին։ Ցուցանիշների կազմը և դրանց հիմքում ընկած տվյալները փոխվում են ամեն տարի, և ՄՍՀԿ-ն զգուշացնում է, որ դա ազդում է տարիների համեմատության վրա։","About 80 indicators of the conditions for innovation and of its results. The set of indicators and the data behind them change every year, and WIPO warns that this influences comparisons between years.","Около 80 показателей об условиях для инноваций и об их результатах. Набор показателей и данные под ними меняются каждый год, и ВОИС предупреждает, что это влияет на сравнение лет.",assistant,false
 en,Afghanistan,Աֆղանստան,Afghanistan,Афганистан,cldr-47,false
 en,Albania,Ալբանիա,Albania,Албания,cldr-47,false
@@ -46,10 +47,13 @@ en,Cape Verde,Կաբո Վերդե,Cape Verde,Кабо-Верде,cldr-47,false
 en,Cayman Islands,Կայմանյան կղզիներ,Cayman Islands,Каймановы острова,assistant,false
 en,Central African Republic,Կենտրոնական Աֆրիկյան Հանրապետություն,Central African Republic,Центрально-Африканская Республика,cldr-47,false
 en,Chad,Չադ,Chad,Чад,cldr-47,false
+en,Change of the environmental score over ten years,Բնապահպանական միավորի փոփոխությունը տասը տարում,Change of the environmental score over ten years,Изменение экологического балла за десять лет,assistant,false
 en,Chile,Չիլի,Chile,Чили,cldr-47,false
 en,China,Չինաստան,China,Китай,cldr-47,false
 en,Colombia,Կոլումբիա,Colombia,Колумбия,cldr-47,false
 en,Comoros,Կոմորյան կղզիներ,Comoros,Коморы,cldr-47,false
+en,"Conditions for the work of journalists: a count of abuses and a questionnaire for specialists. The method was replaced in 2022, so the scores and places before that year cannot be compared with the later ones.","Լրագրողների աշխատանքի պայմանները՝ խախտումների հաշվառում և մասնագետների հարցաթերթ։ 2022 թվականին մեթոդաբանությունը փոխարինվել է նորով, ուստի մինչև այդ տարին եղած միավորներն ու տեղերը հետագաների հետ չեն համեմատվում։","Conditions for the work of journalists: a count of abuses and a questionnaire for specialists. The method was replaced in 2022, so the scores and places before that year cannot be compared with the later ones.","Условия работы журналистов: учёт нарушений и анкета для специалистов. В 2022 году методику заменили, поэтому баллы и места до этого года с более поздними сравнивать нельзя.",assistant,false
+en,"Conditions for travel and tourism on a scale from 1 to 7: policy, infrastructure, natural and cultural resources, sustainability. The release of 2024 gives three years for the same 119 economies.","Ճամփորդությունների և զբոսաշրջության պայմանները՝ 1-ից 7 սանդղակով. քաղաքականություն, ենթակառուցվածք, բնական և մշակութային ռեսուրսներ, կայունություն։ 2024 թվականի թողարկումը տալիս է երեք տարի նույն 119 տնտեսությունների համար։","Conditions for travel and tourism on a scale from 1 to 7: policy, infrastructure, natural and cultural resources, sustainability. The release of 2024 gives three years for the same 119 economies.","Условия для путешествий и туризма по шкале от 1 до 7: политика, инфраструктура, природные и культурные ресурсы, устойчивость. Выпуск 2024 года даёт три года для одних и тех же 119 экономик.",assistant,false
 en,Control of corruption,Կոռուպցիայի վերահսկում,Control of corruption,Контроль коррупции,assistant,false
 en,Cook Islands,Կուկի կղզիներ,Cook Islands,Острова Кука,assistant,false
 en,Corruption Perceptions Index,Կոռուպցիայի ընկալման ինդեքս,Corruption Perceptions Index,Индекс восприятия коррупции,assistant,false
@@ -66,10 +70,14 @@ en,Dispute resolution,Վեճերի լուծում,Dispute resolution,Разре�
 en,Djibouti,Ջիբութի,Djibouti,Джибути,cldr-47,false
 en,Dominica,Դոմինիկա,Dominica,Доминика,cldr-47,false
 en,Dominican Republic,Դոմինիկյան Հանրապետություն,Dominican Republic,Доминиканская Республика,cldr-47,false
+en,E-Government Development Index,Էլեկտրոնային կառավարման զարգացման ինդեքս,E-Government Development Index,Индекс развития электронного правительства,assistant,false
+en,Eastern Caribbean States,Արևելակարիբյան պետություններ,Eastern Caribbean States,Восточно-карибские государства,assistant,false
 en,Ecuador,Էկվադոր,Ecuador,Эквадор,cldr-47,false
 en,Egypt,Եգիպտոս,Egypt,Египет,cldr-47,false
 en,El Salvador,Սալվադոր,El Salvador,Сальвадор,cldr-47,false
 en,"Elections, civil liberties and limits on the executive as assessed by country experts. V-Dem recalculates the whole series in every version of the dataset. The places are computed here.","Ընտրությունները, քաղաքացիական ազատությունները և գործադիրի սահմանափակումները՝ երկրի փորձագետների գնահատմամբ։ V-Dem-ը տվյալների յուրաքանչյուր տարբերակում վերահաշվարկում է ամբողջ շարքը։ Տեղերը հաշվարկված են այստեղ։","Elections, civil liberties and limits on the executive as assessed by country experts. V-Dem recalculates the whole series in every version of the dataset. The places are computed here.","Выборы, гражданские свободы и ограничения исполнительной власти по оценкам экспертов по стране. V-Dem пересчитывает весь ряд в каждой версии данных. Места посчитаны здесь.",assistant,false
+en,Environmental Performance Index,Բնապահպանական արդյունավետության ինդեքս,Environmental Performance Index,Индекс экологической эффективности,assistant,false
+en,Environmental Performance Index 2026: results,Բնապահպանական արդյունավետության ինդեքս 2026․ արդյունքներ,Environmental Performance Index 2026: results,Индекс экологической эффективности 2026: результаты,assistant,false
 en,Equatorial Guinea,Հասարակածային Գվինեա,Equatorial Guinea,Экваториальная Гвинея,cldr-47,false
 en,Eritrea,Էրիթրեա,Eritrea,Эритрея,cldr-47,false
 en,Estonia,Էստոնիա,Estonia,Эстония,cldr-47,false
@@ -79,6 +87,9 @@ en,Fiji,Ֆիջի,Fiji,Фиджи,cldr-47,false
 en,Financial services,Ֆինանսական ծառայություններ,Financial services,Финансовые услуги,assistant,false
 en,Finland,Ֆինլանդիա,Finland,Финляндия,cldr-47,false
 en,France,Ֆրանսիա,France,Франция,cldr-47,false
+en,Freedom House,Freedom House,Freedom House,Freedom House,assistant,false
+en,Freedom in the World,Ազատությունն աշխարհում,Freedom in the World,Свобода в мире,assistant,false
+en,Freedom in the World: total scores and status,Ազատությունն աշխարհում․ ընդհանուր միավորներ և կարգավիճակ,Freedom in the World: total scores and status,Свобода в мире: общие баллы и статус,assistant,false
 en,French Guiana,Ֆրանսիական Գվիանա,French Guiana,Французская Гвиана,cldr-47,false
 en,French Polynesia,Ֆրանսիական Պոլինեզիա,French Polynesia,Французская Полинезия,cldr-47,false
 en,Gabon,Գաբոն,Gabon,Габон,cldr-47,false
@@ -102,6 +113,7 @@ en,Haiti,Հայիթի,Haiti,Гаити,cldr-47,false
 en,"Health, education and income in one number, built on official statistics and estimates. UNDP recalculates the whole series in every report and prints the place of the last year only, so the places of past years are computed here from the current series.","Առողջությունը, կրթությունը և եկամուտը՝ մեկ թվով՝ պաշտոնական վիճակագրության և գնահատականների հիման վրա։ ՄԱԶԾ-ն յուրաքանչյուր զեկույցում վերահաշվարկում է ամբողջ շարքը և տալիս է միայն վերջին տարվա տեղը, ուստի անցած տարիների տեղերն այստեղ հաշվարկված են ընթացիկ շարքով։","Health, education and income in one number, built on official statistics and estimates. UNDP recalculates the whole series in every report and prints the place of the last year only, so the places of past years are computed here from the current series.","Здоровье, образование и доход в одном числе, на основе официальной статистики и оценок. ПРООН пересчитывает весь ряд в каждом докладе и приводит место только за последний год, поэтому места прошлых лет посчитаны здесь по текущему ряду.",assistant,false
 en,Honduras,Հոնդուրաս,Honduras,Гондурас,cldr-47,false
 en,Hong Kong,Հոնկոնգ,Hong Kong,Гонконг,assistant,false
+en,How close a country is to the 17 Sustainable Development Goals: 100 means that all of them are achieved. The authors recalculate all years with the present method in every report and give places since 2015.,"Որքան մոտ է երկիրը Կայուն զարգացման 17 նպատակներին. 100-ը նշանակում է, որ բոլորն իրագործված են։ Հեղինակներն ամեն զեկույցում բոլոր տարիները վերահաշվարկում են գործող մեթոդաբանությամբ, իսկ տեղերը տալիս են 2015 թվականից։",How close a country is to the 17 Sustainable Development Goals: 100 means that all of them are achieved. The authors recalculate all years with the present method in every report and give places since 2015.,"Насколько страна близка к 17 целям устойчивого развития: 100 значит, что все они достигнуты. Авторы в каждом докладе пересчитывают все годы по нынешней методике, а места приводят с 2015 года.",assistant,false
 en,"How complete, open and used the official statistics of a country are. The places are computed here.","Որքան ամբողջական, բաց և օգտագործվող է երկրի պաշտոնական վիճակագրությունը։ Տեղերը հաշվարկված են այստեղ։","How complete, open and used the official statistics of a country are. The places are computed here.","Насколько полна, открыта и востребована официальная статистика страны. Места посчитаны здесь.",assistant,false
 en,"How corrupt the public sector seems to experts and business people: an average of external assessments, at least three for each country. It measures perceptions, not the number of offences. The scale is comparable since 2012, and a higher score means less corruption.","Որքան կոռումպացված է թվում հանրային հատվածը փորձագետներին և գործարարներին՝ արտաքին գնահատականների միջինը, առնվազն երեքը յուրաքանչյուր երկրի համար։ Չափում է ընկալումը, ոչ թե հանցագործությունների թիվը։ Սանդղակը համադրելի է 2012 թվականից, և ավելի բարձր միավորը նշանակում է ավելի քիչ կոռուպցիա։","How corrupt the public sector seems to experts and business people: an average of external assessments, at least three for each country. It measures perceptions, not the number of offences. The scale is comparable since 2012, and a higher score means less corruption.","Насколько коррумпированным кажется государственный сектор экспертам и предпринимателям: среднее внешних оценок, не меньше трёх на страну. Измеряет восприятие, а не число преступлений. Шкала сопоставима с 2012 года, более высокий балл означает меньше коррупции.",assistant,false
 en,Human Development Index,Մարդկային զարգացման ինդեքս,Human Development Index,Индекс человеческого развития,assistant,false
@@ -112,6 +124,7 @@ en,India,Հնդկաստան,India,Индия,cldr-47,false
 en,Indonesia,Ինդոնեզիա,Indonesia,Индонезия,cldr-47,false
 en,Innovation inputs,Նորարարության պայմաններ,Innovation inputs,Условия для инноваций,assistant,false
 en,Innovation outputs,Նորարարության արդյունքներ,Innovation outputs,Результаты инноваций,assistant,false
+en,International Budget Partnership (IBP),International Budget Partnership (Միջազգային բյուջետային գործընկերություն),International Budget Partnership (IBP),International Budget Partnership (Международное бюджетное партнёрство),assistant,false
 en,International trade,Միջազգային առևտուր,International trade,Международная торговля,assistant,false
 en,Iran,Իրան,Iran,Иран,cldr-47,false
 en,Iraq,Իրաք,Iraq,Ирак,cldr-47,false
@@ -180,6 +193,9 @@ en,North Macedonia,Հյուսիսային Մակեդոնիա,North Macedonia,С�
 en,Northern Cyprus,Հյուսիսային Կիպրոս,Northern Cyprus,Северный Кипр,assistant,false
 en,Norway,Նորվեգիա,Norway,Норвегия,cldr-47,false
 en,Oman,Օման,Oman,Оман,cldr-47,false
+en,"Online public services, telecommunications and human capital in one number from 0 to 1. The survey comes out every two years. The source gives the scores only, so the places are computed here.","Առցանց պետական ծառայությունները, հեռահաղորդակցությունը և մարդկային կապիտալը՝ 0-ից 1 մեկ թվով։ Հետազոտությունը հրապարակվում է երկու տարին մեկ։ Աղբյուրը տալիս է միայն միավորները, ուստի տեղերը հաշվարկված են այստեղ։","Online public services, telecommunications and human capital in one number from 0 to 1. The survey comes out every two years. The source gives the scores only, so the places are computed here.","Государственные услуги онлайн, связь и человеческий капитал в одном числе от 0 до 1. Обзор выходит раз в два года. Источник даёт только баллы, поэтому места посчитаны здесь.",assistant,false
+en,Open Budget Index,Բաց բյուջեի ինդեքս,Open Budget Index,Индекс открытости бюджета,assistant,false
+en,Open Budget Survey: budget transparency scores and ranks,Բաց բյուջեի հետազոտություն․ բյուջեի թափանցիկության միավորներ և տեղեր,Open Budget Survey: budget transparency scores and ranks,Обзор открытости бюджетов: баллы и места по прозрачности бюджета,assistant,false
 en,Pakistan,Պակիստան,Pakistan,Пакистан,cldr-47,false
 en,Palau,Պալաու,Palau,Палау,cldr-47,false
 en,Palestine,Պաղեստին,Palestine,Палестина,assistant,false
@@ -189,17 +205,20 @@ en,Paraguay,Պարագվայ,Paraguay,Парагвай,cldr-47,false
 en,Peru,Պերու,Peru,Перу,cldr-47,false
 en,Philippines,Ֆիլիպիններ,Philippines,Филиппины,cldr-47,false
 en,Poland,Լեհաստան,Poland,Польша,cldr-47,false
+en,"Political rights and civil liberties as assessed by analysts and advisers of Freedom House, from 0 to 100 points. A country is called free, partly free or not free. The publisher gives no places, and none are computed here. An edition describes the year before it.","Քաղաքական իրավունքներն ու քաղաքացիական ազատությունները՝ Freedom House-ի վերլուծաբանների և խորհրդատուների գնահատմամբ, 0-ից 100 միավոր։ Երկիրը կոչվում է ազատ, մասամբ ազատ կամ ոչ ազատ։ Հրատարակիչը տեղեր չի տալիս, և այստեղ դրանք չեն հաշվարկվում։ Թողարկումը նկարագրում է նախորդ տարին։","Political rights and civil liberties as assessed by analysts and advisers of Freedom House, from 0 to 100 points. A country is called free, partly free or not free. The publisher gives no places, and none are computed here. An edition describes the year before it.","Политические права и гражданские свободы по оценке аналитиков и советников Freedom House, от 0 до 100 баллов. Страну называют свободной, частично свободной или несвободной. Издатель не приводит мест, и здесь они не считаются. Выпуск описывает предыдущий год.",assistant,false
 en,Political stability and absence of violence,Քաղաքական կայունություն և բռնության բացակայություն,Political stability and absence of violence,Политическая стабильность и отсутствие насилия,assistant,false
 en,Portugal,Պորտուգալիա,Portugal,Португалия,cldr-47,false
 en,Puerto Rico,Պուերտո Ռիկո,Puerto Rico,Пуэрто-Рико,cldr-47,false
 en,Qatar,Կատար,Qatar,Катар,cldr-47,false
 en,Regulatory quality,Կարգավորման որակ,Regulatory quality,Качество регулирования,assistant,false
+en,Reporters Without Borders (RSF),Լրագրողներ առանց սահմանների (RSF),Reporters Without Borders (RSF),Репортёры без границ (RSF),assistant,false
 en,Republic of the Congo,Կոնգոյի Հանրապետություն,Republic of the Congo,Республика Конго,assistant,false
 en,Romania,Ռումինիա,Romania,Румыния,cldr-47,false
 en,Rule of law,Օրենքի գերակայություն,Rule of law,Верховенство права,assistant,false
 en,Russia,Ռուսաստան,Russia,Россия,cldr-47,false
 en,Rwanda,Ռուանդա,Rwanda,Руанда,cldr-47,false
 en,Réunion,Ռեյունիոն,Réunion,Реюньон,assistant,false
+en,SDG Index,Կայուն զարգացման նպատակների ինդեքս,SDG Index,Индекс целей устойчивого развития,assistant,false
 en,Saint Kitts and Nevis,Սենթ Քիտս և Նևիս,Saint Kitts and Nevis,Сент-Китс и Невис,cldr-47,false
 en,Saint Lucia,Սենթ Լյուսիա,Saint Lucia,Сент-Люсия,cldr-47,false
 en,Saint Vincent and the Grenadines,Սենթ Վինսենթ և Գրենադիններ,Saint Vincent and the Grenadines,Сент-Винсент и Гренадины,cldr-47,false
@@ -226,6 +245,7 @@ en,Statistical Performance Indicators,Վիճակագրության արդյու�
 en,Statistical Performance Indicators: overall scores,Վիճակագրության արդյունավետության ցուցանիշներ․ ընդհանուր միավորներ,Statistical Performance Indicators: overall scores,Показатели качества статистики: общие баллы,assistant,false
 en,Sudan,Սուդան,Sudan,Судан,cldr-47,false
 en,Suriname,Սուրինամ,Suriname,Суринам,cldr-47,false
+en,Sustainable Development Report 2026: database of the SDG Index,Կայուն զարգացման զեկույց 2026․ ԿԶՆ ինդեքսի տվյալների բազա,Sustainable Development Report 2026: database of the SDG Index,Доклад об устойчивом развитии 2026: база данных индекса ЦУР,assistant,false
 en,Sweden,Շվեդիա,Sweden,Швеция,cldr-47,false
 en,Switzerland,Շվեյցարիա,Switzerland,Швейцария,cldr-47,false
 en,Syria,Սիրիա,Syria,Сирия,cldr-47,false
@@ -239,16 +259,21 @@ en,Timor-Leste,Թիմոր Լեշտի,Timor-Leste,Восточный Тимор,c
 en,Togo,Տոգո,Togo,Того,cldr-47,false
 en,Tonga,Տոնգա,Tonga,Тонга,cldr-47,false
 en,Transparency International,Թրանսփարենսի Ինթերնեշնլ,Transparency International,Трансперенси Интернешнл,assistant,false
+en,Travel and Tourism Development Index,Ճամփորդությունների և զբոսաշրջության զարգացման ինդեքս,Travel and Tourism Development Index,Индекс развития путешествий и туризма,assistant,false
+en,Travel and Tourism Development Index 2024: scores and ranks,Ճամփորդությունների և զբոսաշրջության զարգացման ինդեքս 2024․ միավորներ և տեղեր,Travel and Tourism Development Index 2024: scores and ranks,Индекс развития путешествий и туризма 2024: баллы и места,assistant,false
 en,Trinidad and Tobago,Տրինիդադ և Տոբագո,Trinidad and Tobago,Тринидад и Тобаго,cldr-47,false
 en,Tunisia,Թունիս,Tunisia,Тунис,cldr-47,false
 en,Turkmenistan,Թուրքմենստան,Turkmenistan,Туркменистан,cldr-47,false
 en,Tuvalu,Տուվալու,Tuvalu,Тувалу,cldr-47,false
 en,Türkiye,Թուրքիա,Türkiye,Турция,cldr-47,false
 en,U.S. Virgin Islands,ԱՄՆ Վիրջինյան կղզիներ,U.S. Virgin Islands,Виргинские Острова (США),assistant,false
+en,UN E-Government Survey: E-Government Development Index,ՄԱԿ-ի էլեկտրոնային կառավարման հետազոտություն․ Էլեկտրոնային կառավարման զարգացման ինդեքս,UN E-Government Survey: E-Government Development Index,Обзор ООН по электронному правительству: индекс развития электронного правительства,assistant,false
+en,UN Sustainable Development Solutions Network (SDSN),ՄԱԿ-ի Կայուն զարգացման լուծումների ցանց (SDSN),UN Sustainable Development Solutions Network (SDSN),Сеть ООН по решениям для устойчивого развития (SDSN),assistant,false
 en,Uganda,Ուգանդա,Uganda,Уганда,cldr-47,false
 en,Ukraine,Ուկրաինա,Ukraine,Украина,cldr-47,false
 en,United Arab Emirates,Արաբական Միացյալ Էմիրություններ,United Arab Emirates,Объединённые Арабские Эмираты,assistant,false
 en,United Kingdom,Միացյալ Թագավորություն,United Kingdom,Великобритания,cldr-47,false
+en,United Nations Department of Economic and Social Affairs (UN DESA),ՄԱԿ-ի տնտեսական և սոցիալական հարցերի դեպարտամենտ,United Nations Department of Economic and Social Affairs (UN DESA),Департамент ООН по экономическим и социальным вопросам,assistant,false
 en,United Nations Development Programme (UNDP),ՄԱԿ-ի զարգացման ծրագիր (ՄԱԶԾ),United Nations Development Programme (UNDP),Программа развития ООН (ПРООН),assistant,false
 en,United States,ԱՄՆ,United States,США,assistant,false
 en,Uruguay,Ուրուգվայ,Uruguay,Уругвай,cldr-47,false
@@ -262,12 +287,30 @@ en,Vietnam,Վիետնամ,Vietnam,Вьетнам,cldr-47,false
 en,Voice and accountability,Ձայնի իրավունք և հաշվետվողականություն,Voice and accountability,Право голоса и подотчётность,assistant,false
 en,"Wellbeing Research Centre at the University of Oxford, Gallup and the UN Sustainable Development Solutions Network","Օքսֆորդի համալսարանի բարեկեցության հետազոտությունների կենտրոն, Gallup և ՄԱԿ-ի կայուն զարգացման լուծումների ցանց","Wellbeing Research Centre at the University of Oxford, Gallup and the UN Sustainable Development Solutions Network","Центр исследований благополучия Оксфордского университета, Gallup и Сеть ООН по решениям для устойчивого развития",assistant,false
 en,West Bank,Հորդանան գետի արևմտյան ափ,West Bank,Западный берег реки Иордан,assistant,false
+en,"Whether a government publishes the eight key budget documents online, on time and in enough detail. A score of 61 or more means that the public has enough material for an informed debate on the budget. The first value of Armenia is for 2021.","Արդյոք կառավարությունը բյուջեի ութ հիմնական փաստաթղթերը հրապարակում է առցանց, ժամանակին և բավարար մանրամասնությամբ։ 61 և ավելի միավորը նշանակում է, որ հանրությունը բավարար նյութ ունի բյուջեի շուրջ հիմնավոր քննարկման համար։ Հայաստանի առաջին արժեքը 2021 թվականինն է։","Whether a government publishes the eight key budget documents online, on time and in enough detail. A score of 61 or more means that the public has enough material for an informed debate on the budget. The first value of Armenia is for 2021.","Публикует ли правительство восемь главных бюджетных документов онлайн, вовремя и достаточно подробно. Балл 61 и выше значит, что у общества достаточно материала для обоснованного обсуждения бюджета. Первое значение Армении относится к 2021 году.",assistant,false
 en,World Bank,Համաշխարհային բանկ,World Bank,Всемирный банк,assistant,false
+en,World Economic Forum,Համաշխարհային տնտեսական ֆորում,World Economic Forum,Всемирный экономический форум,assistant,false
 en,World Happiness Report,Երջանկության համաշխարհային զեկույց,World Happiness Report,Всемирный доклад о счастье,assistant,false
 en,World Happiness Report 2026: data for figure 2.1,Երջանկության համաշխարհային զեկույց 2026․ 2.1 գծապատկերի տվյալները,World Happiness Report 2026: data for figure 2.1,Всемирный доклад о счастье 2026: данные к рисунку 2.1,assistant,false
 en,World Intellectual Property Organization (WIPO),Մտավոր սեփականության համաշխարհային կազմակերպություն (ՄՍՀԿ),World Intellectual Property Organization (WIPO),Всемирная организация интеллектуальной собственности (ВОИС),assistant,false
+en,World Press Freedom Index,Մամուլի ազատության համաշխարհային ինդեքս,World Press Freedom Index,Всемирный индекс свободы прессы,assistant,false
+en,World Press Freedom Index 2013,Մամուլի ազատության համաշխարհային ինդեքս 2013,World Press Freedom Index 2013,Всемирный индекс свободы прессы 2013,assistant,false
+en,World Press Freedom Index 2014,Մամուլի ազատության համաշխարհային ինդեքս 2014,World Press Freedom Index 2014,Всемирный индекс свободы прессы 2014,assistant,false
+en,World Press Freedom Index 2015,Մամուլի ազատության համաշխարհային ինդեքս 2015,World Press Freedom Index 2015,Всемирный индекс свободы прессы 2015,assistant,false
+en,World Press Freedom Index 2016,Մամուլի ազատության համաշխարհային ինդեքս 2016,World Press Freedom Index 2016,Всемирный индекс свободы прессы 2016,assistant,false
+en,World Press Freedom Index 2017,Մամուլի ազատության համաշխարհային ինդեքս 2017,World Press Freedom Index 2017,Всемирный индекс свободы прессы 2017,assistant,false
+en,World Press Freedom Index 2018,Մամուլի ազատության համաշխարհային ինդեքս 2018,World Press Freedom Index 2018,Всемирный индекс свободы прессы 2018,assistant,false
+en,World Press Freedom Index 2019,Մամուլի ազատության համաշխարհային ինդեքս 2019,World Press Freedom Index 2019,Всемирный индекс свободы прессы 2019,assistant,false
+en,World Press Freedom Index 2020,Մամուլի ազատության համաշխարհային ինդեքս 2020,World Press Freedom Index 2020,Всемирный индекс свободы прессы 2020,assistant,false
+en,World Press Freedom Index 2021,Մամուլի ազատության համաշխարհային ինդեքս 2021,World Press Freedom Index 2021,Всемирный индекс свободы прессы 2021,assistant,false
+en,World Press Freedom Index 2022,Մամուլի ազատության համաշխարհային ինդեքս 2022,World Press Freedom Index 2022,Всемирный индекс свободы прессы 2022,assistant,false
+en,World Press Freedom Index 2023,Մամուլի ազատության համաշխարհային ինդեքս 2023,World Press Freedom Index 2023,Всемирный индекс свободы прессы 2023,assistant,false
+en,World Press Freedom Index 2024,Մամուլի ազատության համաշխարհային ինդեքս 2024,World Press Freedom Index 2024,Всемирный индекс свободы прессы 2024,assistant,false
+en,World Press Freedom Index 2025,Մամուլի ազատության համաշխարհային ինդեքս 2025,World Press Freedom Index 2025,Всемирный индекс свободы прессы 2025,assistant,false
+en,World Press Freedom Index 2026,Մամուլի ազատության համաշխարհային ինդեքս 2026,World Press Freedom Index 2026,Всемирный индекс свободы прессы 2026,assistant,false
 en,Worldwide Governance Indicators,Կառավարման համաշխարհային ցուցանիշներ,Worldwide Governance Indicators,Всемирные показатели качества управления,assistant,false
 en,Worldwide Governance Indicators 2026: governance scores with their margins,Կառավարման համաշխարհային ցուցանիշներ 2026․ միավորները և դրանց սահմանները,Worldwide Governance Indicators 2026: governance scores with their margins,Всемирные показатели качества управления 2026: баллы и их границы,assistant,false
+en,Yale University and Columbia University,Յեյլի և Կոլումբիայի համալսարաններ,Yale University and Columbia University,Йельский и Колумбийский университеты,assistant,false
 en,Yemen,Եմեն,Yemen,Йемен,cldr-47,false
 en,Zambia,Զամբիա,Zambia,Замбия,cldr-47,false
 en,Zanzibar,Զանզիբար,Zanzibar,Занзибар,assistant,false

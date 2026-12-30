@@ -22,8 +22,9 @@ It was created from [arm-repo-template](https://github.com/opendataam/arm-repo-t
 - Never turn an `ERROR` of `sql/qc.sql` into a `WARN`. Describe every `WARN` in `docs/*/data_quality.md`.
 - Corrections of translations go to `data/translations/overrides.csv`. `reviewed = true` is written only by a person. Follow `data/translations/GLOSSARY.md`.
 - Scores and places of all countries are kept, not of Armenia alone: computed places depend on the whole list, also on territories without an ISO code. `rank_published` is what the publisher printed, `rank_computed` is ours; never write one into the other.
-- V-Dem is under CC BY-SA 4.0. Rankings in `SHARE_ALIKE` of `src/arm_rankings/build.py` never get into the released database, only into a file of their own.
-- A new ranking needs a licence that allows republishing. Do not add those listed in `docs/en/sources.md` as left out without a decision of the user.
+- The column `release` of `data/reference/rankings.csv` decides what is published. `separate` (V-Dem, CC BY-SA 4.0) never gets into the released database, only into a file of its own. `local` (non-commercial terms) stays on this computer: never commit `data/raw/local/`, never put its values into a release, a notebook or a fixture.
+- A place is not computed where `computes_place` is 0.
+- A new ranking needs terms that allow its use, checked at the publisher. Do not add those listed in `docs/en/sources.md` as left out without a decision of the user.
 - Personal data of private persons and contact details are not loaded into the database.
 
 ## Code and documentation

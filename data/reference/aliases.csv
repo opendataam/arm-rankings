@@ -16,6 +16,26 @@ lpi,RS,Serbia,SRB,
 lpi,TL,Timor-Leste,TLS,
 lpi,TW,"Taiwan, China",TWN,
 lpi,YE,"Yemen, Rep.",YEM,
+rsf,XCD,OECS,X_OECS,
+rsf,CSS,OECS,X_OECS,
+rsf,XKO,Kosovo,XKX,
+rsf,CTU,Cyprus North,X_NORTHERN_CYPRUS,
+rsf,CTU,Northern Cyprus,X_NORTHERN_CYPRUS,
+rsf,CTU,Northern Cyprus (Occupied),X_NORTHERN_CYPRUS,
+sdg,_Africa,Sub-Saharan Africa,,aggregate
+sdg,_BRICS,BRICS members,,aggregate
+sdg,_BRICSplus,BRICSplus members,,aggregate
+sdg,_E_Euro_Asia,Eastern Europe and Central Asia,,aggregate
+sdg,_E_S_Asia,East and South Asia,,aggregate
+sdg,_HIC,High-income Countries,,aggregate
+sdg,_LAC,Latin America and the Caribbean,,aggregate
+sdg,_LIC,Low-income Countries,,aggregate
+sdg,_LMIC,Lower-middle-income Countries,,aggregate
+sdg,_MENA,Middle East and North Africa,,aggregate
+sdg,_OECD,OECD members,,aggregate
+sdg,_Oceania,Oceania,,aggregate
+sdg,_UMIC,Upper-middle-income Countries,,aggregate
+sdg,_World,World,,aggregate
 spi,XD,High income,,aggregate
 spi,XM,Low income,,aggregate
 spi,XN,Lower middle income,,aggregate

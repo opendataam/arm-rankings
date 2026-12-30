@@ -16,13 +16,19 @@ KNOWN = [
     ("bready_be", "ARM", 2025, 95.9541859567901, None, 100), ("bready_bi", "ARM", 2025, 39.1734529560617, None, 100),
     ("wgi_cc", "ARM", 2025, 50.3113586, 94, 215), ("wgi_va", "ARM", 2025, 59.9386779, 97, 208), ("vdem_libdem", "ARM", 2025, 0.371, 86, 179),
     ("vdem_libdem", "EST", 2025, 0.837, None, 179),
+    ("egdi", "ARM", 2022, 0.7364, 64, 193), ("egdi", "ARM", 2024, 0.84217, 48, 193), ("obs", "ARM", 2021, 61.301887, 33, 120), ("obs", "ARM", 2023, 60.084112, 41, 125),
+    ("fiw", "ARM", 2012, 42, None, None), ("fiw", "ARM", 2025, 54, None, None), ("rsf", "ARM", 2013, 71.96, 74, 179), ("rsf", "ARM", 2025, 73.96, 34, 180),
+    ("rsf", "ARM", 2026, 67.02, 50, 180), ("sdg", "ARM", 2015, None, 55, 169), ("sdg", "ARM", 2025, 75.10196609795433, 47, 169), ("epi", "ARM", 2026, 43.05, 75, 177),
+    ("epi_change", "ARM", 2026, 3.01, None, 177), ("ttdi", "ARM", 2024, 3.731957, 72, 119), ("ttdi", "EST", 2024, 4.275716, None, 119),
 ]
 
 
 @pytest.mark.parametrize("indicator, country, year, score, rank, n_countries", KNOWN)
 def test_known_values(database, indicator, country, year, score, rank, n_countries):
-    if indicator == "vdem_libdem" and database.execute("SELECT count(*) FROM meta_document WHERE ranking_code = 'vdem'").fetchone() == (0,):
-        pytest.skip("the database of a release has no V-Dem")
+    release, loaded = database.execute("""SELECT release, ranking_code IN (SELECT ranking_code FROM meta_document)
+        FROM dim_ranking JOIN dim_indicator USING (ranking_code) WHERE indicator_code = ?""", [indicator]).fetchone()
+    if release != "open" and not loaded:
+        pytest.skip("the ranking is not in a released database, or its files are not published with the code")
     found = database.execute("""SELECT score, rank, n_countries FROM v_observation_latest
         WHERE indicator_code = ? AND country_code = ? AND data_year = ?""", [indicator, country, year]).fetchone()
     assert found is not None
@@ -33,6 +39,11 @@ def test_margins_of_governance(database):
     assert database.execute("""SELECT data_year, round(score_lower, 1), round(score_upper, 1), margin_level FROM v_observation_latest
         WHERE indicator_code = 'wgi_cc' AND country_code = 'ARM' AND data_year IN (2012, 2025) ORDER BY 1""").fetchall() == [
         (2012, 29.7, 41.6, 90), (2025, 43.9, 56.7, 90)]
+
+
+def test_places_are_not_computed_against_the_terms(database):
+    assert database.execute("""SELECT DISTINCT indicator_code FROM v_observation JOIN dim_ranking USING (ranking_code)
+        WHERE NOT computes_place AND (rank IS DISTINCT FROM rank_published OR rank_source = 'computed')""").fetchall() == []
 
 
 def test_no_failed_checks(database):

@@ -26,12 +26,12 @@ CREATE TABLE meta_document (
     first_seen_at TIMESTAMPTZ NOT NULL,
     last_seen_at TIMESTAMPTZ NOT NULL
 );
-COMMENT ON TABLE meta_document IS 'Documents: one table or one request of an interface for each ranking and release.';
+COMMENT ON TABLE meta_document IS 'Documents: one table or one set of requests to an interface for each ranking and release.';
 COMMENT ON COLUMN meta_document.document_id IS 'Stable identifier derived from the address.';
 COMMENT ON COLUMN meta_document.ranking_code IS 'Ranking.';
-COMMENT ON COLUMN meta_document.url IS 'Address of the file, for the World Bank API the first of several requests.';
+COMMENT ON COLUMN meta_document.url IS 'Address of the file, for the APIs of the World Bank the first of several requests.';
 COMMENT ON COLUMN meta_document.page_url IS 'Page of the publisher about the data.';
-COMMENT ON COLUMN meta_document.original_filename IS 'File name in the address, a name of this project for the World Bank API.';
+COMMENT ON COLUMN meta_document.original_filename IS 'File name in the address, a name of this project for the APIs of the World Bank.';
 COMMENT ON COLUMN meta_document.released IS 'Day of the release, NULL when it is not established.';
 COMMENT ON COLUMN meta_document.title_source IS 'Title given by this project after the name of the publication.';
 COMMENT ON COLUMN meta_document.title_hy IS 'Title in Armenian.';
@@ -104,6 +104,8 @@ CREATE TABLE dim_ranking (
     series_kind VARCHAR NOT NULL,
     licence VARCHAR NOT NULL,
     licence_url VARCHAR NOT NULL,
+    release VARCHAR NOT NULL,
+    computes_place BOOLEAN NOT NULL,
     method_url VARCHAR NOT NULL,
     description_hy VARCHAR,
     description_en VARCHAR NOT NULL,
@@ -122,6 +124,8 @@ COMMENT ON COLUMN dim_ranking.basis IS 'What the index is made of: statistics, s
 COMMENT ON COLUMN dim_ranking.series_kind IS 'editions: each year is as printed in the edition of that year. revised: the publisher recalculates all years in every release, so old reports show other values.';
 COMMENT ON COLUMN dim_ranking.licence IS 'Licence of the publisher for the data.';
 COMMENT ON COLUMN dim_ranking.licence_url IS 'Page with the licence.';
+COMMENT ON COLUMN dim_ranking.release IS 'What this project publishes: open is in the released database, separate is a file of its own, local is only in a database built from files downloaded by the user, because the terms allow non-commercial use only.';
+COMMENT ON COLUMN dim_ranking.computes_place IS 'Whether a place missing in the source may be computed here. False when the publisher gives no places on purpose or its terms do not allow changes.';
 COMMENT ON COLUMN dim_ranking.method_url IS 'Page about the index and its method.';
 COMMENT ON COLUMN dim_ranking.description_hy IS 'What it measures and how to compare the years, in Armenian.';
 COMMENT ON COLUMN dim_ranking.description_en IS 'What it measures and how to compare the years, in English.';
@@ -136,7 +140,8 @@ CREATE TABLE dim_indicator (
     name_ru VARCHAR,
     scale_min DOUBLE NOT NULL,
     scale_max DOUBLE NOT NULL,
-    margin_level INTEGER
+    margin_level INTEGER,
+    break_year INTEGER
 );
 COMMENT ON TABLE dim_indicator IS 'Indicators: most rankings have one, governance has six, innovation three, B-READY ten.';
 COMMENT ON COLUMN dim_indicator.indicator_code IS 'Code given by this project.';
@@ -145,9 +150,10 @@ COMMENT ON COLUMN dim_indicator.position IS 'Order for display.';
 COMMENT ON COLUMN dim_indicator.name_hy IS 'Name in Armenian.';
 COMMENT ON COLUMN dim_indicator.name_en IS 'Name in English.';
 COMMENT ON COLUMN dim_indicator.name_ru IS 'Name in Russian.';
-COMMENT ON COLUMN dim_indicator.scale_min IS 'Lowest possible score.';
+COMMENT ON COLUMN dim_indicator.scale_min IS 'Lowest possible score. Freedom in the World takes away up to four points for a forced change of the ethnic composition, so it goes below zero.';
 COMMENT ON COLUMN dim_indicator.scale_max IS 'Highest possible score.';
 COMMENT ON COLUMN dim_indicator.margin_level IS 'Confidence level of the bounds of the score in percent, NULL when there are no bounds or the source does not state the level.';
+COMMENT ON COLUMN dim_indicator.break_year IS 'First year of the present method when the publisher warns that earlier years are not comparable, otherwise NULL.';
 
 CREATE TABLE dim_country (
     country_code VARCHAR PRIMARY KEY,
@@ -197,6 +203,7 @@ CREATE TABLE observation (
     rank_lower INTEGER,
     rank_upper INTEGER,
     rank_computed INTEGER,
+    category VARCHAR,
     source_name VARCHAR,
     source_ref VARCHAR NOT NULL,
     PRIMARY KEY (file_id, indicator_code, country_code, data_year)
@@ -213,7 +220,8 @@ COMMENT ON COLUMN observation.score_upper IS 'Upper bound of the score as publis
 COMMENT ON COLUMN observation.rank_published IS 'Place given by the publisher.';
 COMMENT ON COLUMN observation.rank_lower IS 'Best place within the margin of error as published.';
 COMMENT ON COLUMN observation.rank_upper IS 'Worst place within the margin of error as published.';
-COMMENT ON COLUMN observation.rank_computed IS 'Place computed by this project from the published scores of all countries and territories in the file. Equal scores share the best place.';
+COMMENT ON COLUMN observation.rank_computed IS 'Place computed by this project from the published scores of all countries and territories in the file, for checks also where computes_place is false. Equal scores share the best place. The place to show is v_observation.rank.';
+COMMENT ON COLUMN observation.category IS 'Group given by the publisher. Freedom in the World: F free, PF partly free, NF not free. NULL for the other rankings.';
 COMMENT ON COLUMN observation.source_name IS 'Name of the country in the source.';
 COMMENT ON COLUMN observation.source_ref IS 'Cell, line or record of the file with the score.';
 
