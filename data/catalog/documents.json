@@ -1,0 +1,203 @@
+[
+  {
+    "document_id": "doc_10a017acc1fc",
+    "ranking": "hdi",
+    "ext": "csv",
+    "released": "2026-12-04",
+    "url": "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv",
+    "page_url": "https://hdr.undp.org/data-center/documentation-and-downloads",
+    "title": "Human Development Report 2026: composite indices, complete time series",
+    "collector": null,
+    "lang": "en",
+    "original_filename": "HDR26_Composite_indices_complete_time_series.csv",
+    "is_listed": true,
+    "first_seen_at": "2026-12-30T19:22:49+00:00",
+    "last_seen_at": "2026-12-30T19:46:19+00:00",
+    "file_ids": [
+      "87a62b603feb8646"
+    ],
+    "etag": "\"6b098a80-211f6a\"",
+    "last_modified": "Fri, 27 Nov 2026 13:49:52 GMT"
+  },
+  {
+    "document_id": "doc_186af6a45062",
+    "ranking": "whr",
+    "ext": "xlsx",
+    "released": null,
+    "url": "https://files.worldhappiness.report/WHR26_Data_Figure_2.1.xlsx",
+    "page_url": "https://www.worldhappiness.report/data-sharing/",
+    "title": "World Happiness Report 2026: data for figure 2.1",
+    "collector": null,
+    "lang": "en",
+    "original_filename": "WHR26_Data_Figure_2.1.xlsx",
+    "is_listed": true,
+    "first_seen_at": "2026-12-30T19:22:49+00:00",
+    "last_seen_at": "2026-12-30T19:46:19+00:00",
+    "file_ids": [
+      "576e382655cec3ae"
+    ],
+    "etag": "\"2234718b202b7d6a847c003f13240bce\"",
+    "last_modified": "Wed, 18 Mar 2026 22:58:26 GMT"
+  },
+  {
+    "document_id": "doc_2cb91f658dcf",
+    "ranking": "spi",
+    "released": null,
+    "ext": "json",
+    "collector": "world_bank",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/IQ.SPI.OVRL?format=json&source=2&per_page=30000&date=2000:2035",
+    "requests": [
+      "https://api.worldbank.org/v2/country/all/indicator/IQ.SPI.OVRL?format=json&source=2&per_page=30000&date=2000:2035"
+    ],
+    "page_url": "https://www.worldbank.org/en/programs/statistical-performance-indicators",
+    "title": "Statistical Performance Indicators: overall scores",
+    "lang": "en",
+    "original_filename": "spi.json",
+    "is_listed": true,
+    "first_seen_at": "2026-12-30T19:22:49+00:00",
+    "last_seen_at": "2026-12-30T19:46:19+00:00",
+    "file_ids": [
+      "008653a794df3043"
+    ],
+    "etag": null,
+    "last_modified": null
+  },
+  {
+    "document_id": "doc_381bb15e9e4b",
+    "ranking": "cpi",
+    "ext": "xlsx",
+    "released": "2026-02-10",
+    "url": "https://images.transparencycdn.org/images/CPI2025_Results.xlsx",
+    "page_url": "https://www.transparency.org/en/cpi/2025",
+    "title": "Corruption Perceptions Index 2025: full data set",
+    "collector": null,
+    "lang": "en",
+    "original_filename": "CPI2025_Results.xlsx",
+    "is_listed": true,
+    "first_seen_at": "2026-12-30T19:22:49+00:00",
+    "last_seen_at": "2026-12-30T19:46:19+00:00",
+    "file_ids": [
+      "543a2ad438c4ba9a"
+    ],
+    "etag": "\"24ddb47b492e26fb4abc2520e9dcbf03\"",
+    "last_modified": "Wed, 04 Feb 2026 10:21:12 GMT"
+  },
+  {
+    "document_id": "doc_45cdcdbc9b29",
+    "ranking": "lpi",
+    "released": null,
+    "ext": "json",
+    "collector": "world_bank",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/LP.LPI.OVRL.XQ;LP.LPI.OVRL.XQ.LB;LP.LPI.OVRL.XQ.UB?format=json&source=66&per_page=30000",
+    "requests": [
+      "https://api.worldbank.org/v2/country/all/indicator/LP.LPI.OVRL.XQ;LP.LPI.OVRL.XQ.LB;LP.LPI.OVRL.XQ.UB?format=json&source=66&per_page=30000",
+      "https://api.worldbank.org/v2/country/all/indicator/LP.LPI.OVRL.RK;LP.LPI.OVRL.RK.LB;LP.LPI.OVRL.RK.UB?format=json&source=66&per_page=30000"
+    ],
+    "page_url": "https://datacatalog.worldbank.org/search/dataset/0038649",
+    "title": "Logistics Performance Index: overall scores and ranks",
+    "lang": "en",
+    "original_filename": "lpi.json",
+    "is_listed": true,
+    "first_seen_at": "2026-12-30T19:25:01+00:00",
+    "last_seen_at": "2026-12-30T19:46:19+00:00",
+    "file_ids": [
+      "24827fd10b44eb9e"
+    ],
+    "etag": null,
+    "last_modified": null
+  },
+  {
+    "document_id": "doc_8610fb3dfe8a",
+    "ranking": "vdem",
+    "ext": "csv",
+    "released": null,
+    "url": "https://ourworldindata.org/grapher/liberal-democracy-index.csv?csvType=full&useColumnShortNames=true",
+    "page_url": "https://ourworldindata.org/grapher/liberal-democracy-index",
+    "title": "V-Dem dataset, version 16: liberal democracy index, prepared by Our World in Data",
+    "collector": null,
+    "lang": "en",
+    "original_filename": "liberal-democracy-index.csv",
+    "is_listed": true,
+    "first_seen_at": "2026-12-30T19:22:49+00:00",
+    "last_seen_at": "2026-12-30T19:46:19+00:00",
+    "file_ids": [
+      "b9c23fc8e55f132b"
+    ],
+    "etag": null,
+    "last_modified": "Wed, 30 Dec 2026 19:19:09 GMT"
+  },
+  {
+    "document_id": "doc_8fe39f140396",
+    "ranking": "bready",
+    "released": null,
+    "ext": "json",
+    "collector": "world_bank",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/IC.BRE.BE.OS;IC.BRE.BI.OS;IC.BRE.BL.OS?format=json&source=2&per_page=30000&date=2000:2035",
+    "requests": [
+      "https://api.worldbank.org/v2/country/all/indicator/IC.BRE.BE.OS;IC.BRE.BI.OS;IC.BRE.BL.OS?format=json&source=2&per_page=30000&date=2000:2035",
+      "https://api.worldbank.org/v2/country/all/indicator/IC.BRE.DR.OS;IC.BRE.FS.OS;IC.BRE.IT.OS?format=json&source=2&per_page=30000&date=2000:2035",
+      "https://api.worldbank.org/v2/country/all/indicator/IC.BRE.LB.OS;IC.BRE.MC.OS;IC.BRE.TX.OS?format=json&source=2&per_page=30000&date=2000:2035",
+      "https://api.worldbank.org/v2/country/all/indicator/IC.BRE.US.OS?format=json&source=2&per_page=30000&date=2000:2035"
+    ],
+    "page_url": "https://www.worldbank.org/en/businessready",
+    "title": "Business Ready 2025: scores of the ten topics",
+    "lang": "en",
+    "original_filename": "bready.json",
+    "is_listed": true,
+    "first_seen_at": "2026-12-30T19:25:01+00:00",
+    "last_seen_at": "2026-12-30T19:46:19+00:00",
+    "file_ids": [
+      "a8bdeba28700a92b"
+    ],
+    "etag": null,
+    "last_modified": null
+  },
+  {
+    "document_id": "doc_9fca6b79bd76",
+    "ranking": "gii",
+    "ext": "csv",
+    "released": "2026-09-29",
+    "url": "https://www.wipo.int/gii-ranking/data/model_pageone_2026.csv",
+    "page_url": "https://www.wipo.int/gii-ranking/en/",
+    "title": "Global Innovation Index 2026: ranks and scores of the economies since 2020",
+    "collector": null,
+    "lang": "en",
+    "original_filename": "model_pageone_2026.csv",
+    "is_listed": true,
+    "first_seen_at": "2026-12-30T19:22:49+00:00",
+    "last_seen_at": "2026-12-30T19:46:19+00:00",
+    "file_ids": [
+      "263b96c582e1bfb6"
+    ],
+    "etag": "W/\"2e62b8da55d489bf53c72d1bcb4e38ec\"",
+    "last_modified": "Fri, 20 Nov 2026 09:25:51 GMT"
+  },
+  {
+    "document_id": "doc_f95b53c02158",
+    "ranking": "wgi",
+    "released": "2026-09-25",
+    "ext": "json",
+    "collector": "world_bank",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_CC.SC;GOV_WGI_CC.SC_LB;GOV_WGI_CC.SC_UB?format=json&source=3&per_page=30000",
+    "requests": [
+      "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_CC.SC;GOV_WGI_CC.SC_LB;GOV_WGI_CC.SC_UB?format=json&source=3&per_page=30000",
+      "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_GE.SC;GOV_WGI_GE.SC_LB;GOV_WGI_GE.SC_UB?format=json&source=3&per_page=30000",
+      "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_PV.SC;GOV_WGI_PV.SC_LB;GOV_WGI_PV.SC_UB?format=json&source=3&per_page=30000",
+      "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_RL.SC;GOV_WGI_RL.SC_LB;GOV_WGI_RL.SC_UB?format=json&source=3&per_page=30000",
+      "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_RQ.SC;GOV_WGI_RQ.SC_LB;GOV_WGI_RQ.SC_UB?format=json&source=3&per_page=30000",
+      "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_VA.SC;GOV_WGI_VA.SC_LB;GOV_WGI_VA.SC_UB?format=json&source=3&per_page=30000"
+    ],
+    "page_url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+    "title": "Worldwide Governance Indicators 2026: governance scores with their margins",
+    "lang": "en",
+    "original_filename": "wgi.json",
+    "is_listed": true,
+    "first_seen_at": "2026-12-30T19:25:01+00:00",
+    "last_seen_at": "2026-12-30T19:46:19+00:00",
+    "file_ids": [
+      "b5c4f538a648aac8"
+    ],
+    "etag": null,
+    "last_modified": null
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "file_id": "008653a794df3043",
+    "sha256": "008653a794df3043ff307de946579a55447d53fa1df636f98fb1ae7e2605269a",
+    "ext": "json",
+    "size_bytes": 102353,
+    "downloaded_at": "2026-12-30T19:24:10+00:00",
+    "local_path": "data/raw/files/008653a794df3043.json"
+  },
+  {
+    "file_id": "24827fd10b44eb9e",
+    "sha256": "24827fd10b44eb9ea484ffcaab3a24c44868c0d81ad985efa01005aad8d8d8a8",
+    "ext": "json",
+    "size_bytes": 178221,
+    "downloaded_at": "2026-12-30T19:25:11+00:00",
+    "local_path": "data/raw/files/24827fd10b44eb9e.json"
+  },
+  {
+    "file_id": "263b96c582e1bfb6",
+    "sha256": "263b96c582e1bfb669e80ea4b898c4402c04a8f072d382c5e0ac788449e0cd84",
+    "ext": "csv",
+    "size_bytes": 130698,
+    "downloaded_at": "2026-12-30T19:25:03+00:00",
+    "local_path": "data/raw/files/263b96c582e1bfb6.csv"
+  },
+  {
+    "file_id": "543a2ad438c4ba9a",
+    "sha256": "543a2ad438c4ba9a70367ee10a44a2565de7fae6bcd8a8db0c23d0b993e46e31",
+    "ext": "xlsx",
+    "size_bytes": 3071002,
+    "downloaded_at": "2026-12-30T19:24:12+00:00",
+    "local_path": "data/raw/files/543a2ad438c4ba9a.xlsx"
+  },
+  {
+    "file_id": "576e382655cec3ae",
+    "sha256": "576e382655cec3ae704a0b41cd2c04465b87cd84b7f131a0c4fa26d41f6d8028",
+    "ext": "xlsx",
+    "size_bytes": 133553,
+    "downloaded_at": "2026-12-30T19:22:52+00:00",
+    "local_path": "data/raw/files/576e382655cec3ae.xlsx"
+  },
+  {
+    "file_id": "87a62b603feb8646",
+    "sha256": "87a62b603feb86467f393eacb87dbc3d5049d3ed676dd0786713a0d48c97ff67",
+    "ext": "csv",
+    "size_bytes": 2170730,
+    "downloaded_at": "2026-12-30T19:22:52+00:00",
+    "local_path": "data/raw/files/87a62b603feb8646.csv"
+  },
+  {
+    "file_id": "a8bdeba28700a92b",
+    "sha256": "a8bdeba28700a92b7b4b8c8bee0966f14604b49449a25612dba4a1146f860761",
+    "ext": "json",
+    "size_bytes": 37698,
+    "downloaded_at": "2026-12-30T19:25:16+00:00",
+    "local_path": "data/raw/files/a8bdeba28700a92b.json"
+  },
+  {
+    "file_id": "b5c4f538a648aac8",
+    "sha256": "b5c4f538a648aac873d70f51d3c32eab5b5f5bd725653641478058de4ca46a23",
+    "ext": "json",
+    "size_bytes": 3302688,
+    "downloaded_at": "2026-12-30T19:25:23+00:00",
+    "local_path": "data/raw/files/b5c4f538a648aac8.json"
+  },
+  {
+    "file_id": "b9c23fc8e55f132b",
+    "sha256": "b9c23fc8e55f132bafb0288628ebf83252cef97c6cd243fbcf2b5e1c0e82569d",
+    "ext": "csv",
+    "size_bytes": 1070534,
+    "downloaded_at": "2026-12-30T19:25:02+00:00",
+    "local_path": "data/raw/files/b9c23fc8e55f132b.csv"
+  }
+]
