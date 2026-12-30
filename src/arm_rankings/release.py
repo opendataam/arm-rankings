@@ -22,10 +22,10 @@ PARQUET_ZIP = f"{config.NAME}-parquet.zip"
 RAW_ZIP = f"{config.NAME}-raw.zip"
 SUMS = "SHA256SUMS"
 TITLE = "Armenia in international rankings"
-CONTENTS = {config.ZSTD_PATH.name: "The DuckDB database compressed with ZStandard, without V-Dem, CC BY 4.0",
-            PARQUET_ZIP: "Every table and view as Parquet, with `manifest.json`, without V-Dem, CC BY 4.0",
+CONTENTS = {config.ZSTD_PATH.name: "The DuckDB database compressed with ZStandard, without V-Dem",
+            PARQUET_ZIP: "Every table and view as Parquet, with `manifest.json`, without V-Dem",
             config.SHARE_ALIKE_PATH.name: "Liberal democracy index of V-Dem, CC BY-SA 4.0",
-            RAW_ZIP: "The source files as downloaded, with their catalogue, under the licences of the publishers"}
+            RAW_ZIP: "The source files as downloaded, with their catalogue"}
 STORED = {".xlsx", ".docx", ".zip", ".parquet", ".rar", ".7z"}
 
 
@@ -51,7 +51,7 @@ def git(*arguments: str) -> str:
 
 def notes(tag: str, commit: str, figures: dict, files: list[Path]) -> str:
     url = f"https://github.com/{config.REPOSITORY}"
-    rows = "\n".join(f"| `{path.name}` | {CONTENTS[path.name]} | {path.stat().st_size / 1024 ** 2:.1f} MiB |" for path in files)
+    rows = "\n".join(f"| `{path.name}` | {CONTENTS[path.name]} | {path.stat().st_size / 1024:,.0f} KiB |" for path in files)
     checks = ", ".join(f"{count} {status}" for status, count in figures["checks"].items())
     return f"""# {TITLE}: {tag}
 
@@ -64,6 +64,8 @@ Snapshot of the sources collected on {figures['collected']}, built from commit `
 | File | Contents | Size |
 |---|---|---|
 {rows}
+
+The scores keep the licence of their publisher, named in `dim_ranking.licence`: CC BY 4.0, CC BY 3.0 IGO for the Human Development Index, CC BY-SA 4.0 for V-Dem. Names, computed places and structure are CC BY 4.0.
 
 Check the downloads with `sha256sum -c {SUMS}`. In a clone of the repository `make download` restores the database without V-Dem, and `make build` builds the whole one from the source files.
 """
