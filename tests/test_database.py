@@ -1,0 +1,76 @@
+"""Checks of the built database; skipped until `make build`."""
+
+import re
+
+import pytest
+
+from arm_rankings import config
+
+# Read by eye in the files and on the pages of the publishers: score, place, number of countries.
+KNOWN = [
+    ("hdi", "ARM", 1990, 0.676, 57, 145), ("hdi", "ARM", 2025, 0.811, 76, 193), ("hdi", "GEO", 2025, 0.854, None, 193),
+    ("cpi", "ARM", 2012, 34, 105, None), ("cpi", "ARM", 2025, 46, 65, 182), ("cpi", "DNK", 2025, 89, 1, 182),
+    ("gii", "ARM", 2020, 32.639415720815, 61, 131), ("gii", "ARM", 2026, 31.6112333732277, 59, 139), ("gii_outputs", "ARM", 2022, None, 73, 132),
+    ("whr", "ARM", 2011, 4.474, 122, None), ("whr", "ARM", 2025, 5.584, 89, 147), ("whr", "FIN", 2025, 7.764, 1, 147),
+    ("lpi", "ARM", 2007, None, 131, 150), ("lpi", "ARM", 2023, 2.5, 97, 139), ("spi", "ARM", 2024, 82.1804166666667, 55, 188),
+    ("bready_be", "ARM", 2025, 95.9541859567901, None, 100), ("bready_bi", "ARM", 2025, 39.1734529560617, None, 100),
+    ("wgi_cc", "ARM", 2025, 50.3113586, 94, 215), ("wgi_va", "ARM", 2025, 59.9386779, 97, 208), ("vdem_libdem", "ARM", 2025, 0.371, 86, 179),
+    ("vdem_libdem", "EST", 2025, 0.837, None, 179),
+]
+
+
+@pytest.mark.parametrize("indicator, country, year, score, rank, n_countries", KNOWN)
+def test_known_values(database, indicator, country, year, score, rank, n_countries):
+    if indicator == "vdem_libdem" and database.execute("SELECT count(*) FROM meta_document WHERE ranking_code = 'vdem'").fetchone() == (0,):
+        pytest.skip("the database of a release has no V-Dem")
+    found = database.execute("""SELECT score, rank, n_countries FROM v_observation_latest
+        WHERE indicator_code = ? AND country_code = ? AND data_year = ?""", [indicator, country, year]).fetchone()
+    assert found is not None
+    assert all(expected is None or value == expected for value, expected in zip(found, (score, rank, n_countries))), found
+
+
+def test_margins_of_governance(database):
+    assert database.execute("""SELECT data_year, round(score_lower, 1), round(score_upper, 1), margin_level FROM v_observation_latest
+        WHERE indicator_code = 'wgi_cc' AND country_code = 'ARM' AND data_year IN (2012, 2025) ORDER BY 1""").fetchall() == [
+        (2012, 29.7, 41.6, 90), (2025, 43.9, 56.7, 90)]
+
+
+def test_no_failed_checks(database):
+    assert database.execute("SELECT check_name, details FROM qc_summary WHERE status = 'ERROR'").fetchall() == []
+
+
+def test_every_warning_is_explained(database):
+    warnings = [name for name, in database.execute("SELECT check_name FROM qc_summary WHERE status = 'WARN'").fetchall()]
+    for lang in config.LANGS:
+        text = (config.DOCS_DIR / lang / "data_quality.md").read_text(encoding="utf-8")
+        assert [name for name in warnings if text.count(f"`{name}`") < 2] == [], lang
+
+
+def test_everything_is_documented(database):
+    assert database.execute("SELECT table_name FROM duckdb_tables() WHERE comment IS NULL").fetchall() == []
+    assert database.execute("SELECT view_name FROM duckdb_views() WHERE NOT internal AND comment IS NULL").fetchall() == []
+    assert database.execute("""SELECT table_name, column_name FROM duckdb_columns() JOIN duckdb_tables() USING (table_name)
+        WHERE duckdb_columns.comment IS NULL""").fetchall() == []
+
+
+def test_names_exist_in_three_languages(database):
+    for table in ("dim_ranking", "dim_indicator", "dim_country"):
+        assert database.execute(f"SELECT name_en FROM {table} WHERE name_hy IS NULL OR name_ru IS NULL").fetchall() == [], table
+
+
+def test_latest_view_has_one_file_for_each_year(database):
+    assert database.execute("""SELECT count(*) FROM (SELECT 1 FROM v_observation_latest
+        GROUP BY indicator_code, data_year HAVING count(DISTINCT file_id) > 1 OR count(*) > count(DISTINCT country_code))""").fetchone() == (0,)
+
+
+def test_latin_and_cyrillic_do_not_get_into_armenian_names(database):
+    assert database.execute("SELECT name_hy FROM dim_country WHERE NOT regexp_full_match(name_hy, '[\u0531-\u0587 ’՚()-]+')").fetchall() == []
+
+
+def test_examples_of_the_guides_work(database):
+    guides = [config.ROOT / name for name in ("README.md", "README.hy.md", "README.ru.md")] + [config.DOCS_DIR / lang / "database.md" for lang in config.LANGS]
+    for path in guides:
+        examples = re.findall(r"```sql\n(.*?)```", path.read_text(encoding="utf-8"), re.DOTALL)
+        assert examples, path
+        for sql in examples:
+            assert database.execute(sql).fetchall(), f"{path}: no rows\n{sql}"
