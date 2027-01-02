@@ -6,12 +6,13 @@ import pytest
 from conftest import GII, VDEM, WHR, api_answer, workbook
 from openpyxl import Workbook
 
-from arm_rankings.collectors import collect_data360, collect_world_bank
+from arm_rankings.collectors import collect_data360, collect_odin, collect_world_bank
 from arm_rankings.parsers import PARSERS, LayoutError
 from arm_rankings.parsers.common import STRICT, number, open_workbook, whole
 from arm_rankings.parsers.cpi import HEADER, SHEET
 
-HDI = "iso3,country,hdi_rank_2025,hdi_2024,hdi_2025,le_2025\nARM,Armenia,76,0.807,0.811,77.5\nCIV,Côte d'Ivoire,157,,0.6,62\nZZK.WORLD,World,,0.75,0.756,73\n"
+HDI = ("iso3,country,hdi_rank_2025,hdi_2024,hdi_2025,le_2025,gii_rank_2025,gii_2025\nARM,Armenia,76,0.807,0.811,77.5,46,0.147\n"
+       "CIV,Côte d'Ivoire,157,,0.6,62,,\nZZK.WORLD,World,,0.75,0.756,73,,0.45\n")
 
 
 def cpi(*rows):
@@ -20,9 +21,11 @@ def cpi(*rows):
 
 def test_hdi_has_the_place_of_the_last_year_only():
     parsed = PARSERS["hdi"](HDI.encode("cp1252"))
-    assert [(value["source_code"], value["data_year"], value["score"], value["rank_published"]) for value in parsed.values] == [
+    assert [(value["source_code"], value["data_year"], value["score"], value["rank_published"]) for value in parsed.values if value["indicator_code"] == "hdi"] == [
         ("ARM", 2024, 0.807, None), ("ARM", 2025, 0.811, 76), ("CIV", 2025, 0.6, 157), ("ZZK.WORLD", 2024, 0.75, None), ("ZZK.WORLD", 2025, 0.756, None)]
-    assert parsed.n_source == 5 and parsed.values[2]["source_name"] == "Côte d'Ivoire"
+    assert [(value["source_code"], value["indicator_code"], value["score"], value["rank_published"]) for value in parsed.values if value["indicator_code"] != "hdi"] == [
+        ("ARM", "gender", 0.147, 46), ("ZZK.WORLD", "gender", 0.45, None), ("ARM", "life", 77.5, None), ("CIV", "life", 62.0, None), ("ZZK.WORLD", "life", 73.0, None)]
+    assert parsed.n_source == 10 and parsed.values[2]["source_name"] == "Côte d'Ivoire"
 
 
 def test_hdi_with_a_place_of_another_year_is_an_error():
@@ -88,6 +91,42 @@ def test_world_bank_answer_keeps_values_and_drops_empty_ones():
     assert b"lastupdated" not in raw
     assert [(value["source_code"], value["source_name"], value["score"]) for value in PARSERS["spi"](raw).values] == [
         ("", "Jersey", 50.0), ("ARM", "Armenia", 82.1804166666667)]
+
+
+GDP = {code: code for code in ("NY.GDP.PCAP.CD", "NY.GDP.PCAP.PP.CD", "NY.GDP.MKTP.KD.ZG", "SH.XPD.OOPC.CH.ZS", "EN.ATM.PM25.MC.M3")}
+
+
+def test_a_last_year_that_few_countries_have_reported_is_left_out():
+    payments = {"SH.XPD.OOPC.CH.ZS": 20.0}
+    rows = [[code, code, "2023", payments] for code in ("ARM", "GEO", "EST")] + [["EST", "EST", "2024", payments]]
+    parsed = PARSERS["gdp"](json.dumps({"indicators": GDP, "rows": rows}).encode())
+    assert [(value["indicator_code"], value["data_year"]) for value in parsed.values] == [("oop", 2023)] * 3
+    assert parsed.n_source == 4 and sum(parsed.skipped.values()) == 1
+
+
+def test_open_data_inventory_asks_for_every_open_edition():
+    class Client:
+        def get(self, url):
+            return type("Answer", (), {"json": lambda self: [{"useId": 11, "year": 2026, "isLive": True}, {"useId": 12, "year": 2028, "isLive": False}]})()
+
+        def post(self, url, body):
+            assert (url, body) == ("base/GetRanking/11", {})
+            return type("Answer", (), {"json": lambda self: [{"countryCode": "ARM", "countryName": "Armenia", "rowTotalSubscore": 65.0, "rank": 77}]})()
+
+    values = PARSERS["odin"](collect_odin(Client(), {"requests": ("base",)})).values
+    assert [(value["source_code"], value["data_year"], value["score"], value["rank_published"]) for value in values] == [("ARM", 2026, 65.0, 77)]
+
+
+def test_human_capital_takes_both_sexes_together():
+    raw = b"wbcountryname,iso3c,year,hcip_mf,hcip_m\nArmenia,ARM,2025,223.6,228.5\nArmenia,ARM,2010,,\n"
+    assert [(value["source_code"], value["data_year"], value["score"]) for value in PARSERS["hcip"](raw).values] == [("ARM", 2025, 223.6)]
+
+
+def test_gdp_has_two_indicators():
+    answer = {"indicators": GDP, "rows": [["ARM", "Armenia", "2025", {"NY.GDP.PCAP.CD": 9495.4, "NY.GDP.PCAP.PP.CD": 24731.9}],
+                                          ["XD", "High income", "2025", {"NY.GDP.PCAP.CD": 50000}]]}
+    assert [(value["indicator_code"], value["source_code"], value["data_year"], value["score"]) for value in PARSERS["gdp"](json.dumps(answer).encode()).values] == [
+        ("gdp_nominal", "ARM", 2025, 9495.4), ("gdp_ppp", "ARM", 2025, 24731.9), ("gdp_nominal", "XD", 2025, 50000.0)]
 
 
 def test_world_bank_errors_are_not_data():

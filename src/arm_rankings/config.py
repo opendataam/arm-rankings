@@ -42,9 +42,13 @@ def data360(database: str, *indicators: str) -> dict:
 
 
 WGI = tuple(f"GOV_WGI_{code}.SC{bound}" for code in ("CC", "GE", "PV", "RL", "RQ", "VA") for bound in ("", "_LB", "_UB"))
+# the document of GDP per capita holds three more rankings of the World Development Indicators
+WDI = ("NY.GDP.PCAP.CD", "NY.GDP.PCAP.PP.CD", "NY.GDP.MKTP.KD.ZG", "SH.XPD.OOPC.CH.ZS", "EN.ATM.PM25.MC.M3")
+ODIN = "https://odin-aim.akroninc.net/api/api/client"  # the interface behind the tables of odin.opendatawatch.com
 LPI = tuple(f"LP.LPI.OVRL.{code}" for code in ("XQ", "XQ.LB", "XQ.UB", "RK", "RK.LB", "RK.UB"))
 B_READY = tuple(f"IC.BRE.{code}.OS" for code in ("BE", "BI", "BL", "DR", "FS", "IT", "LB", "MC", "TX", "US"))
-# One document for each ranking. `ranking` is the code in data/reference/rankings.csv and the name of the parser, `released` is the day
+# One document for each ranking, or for several of them (hdi, gdp): an indicator knows its ranking. `ranking` is the code in
+# data/reference/rankings.csv and the name of the parser, `released` is the day
 # on which the publisher released it (None when the publisher does not say). A new year usually has a new address: add a line, keep the
 # old one, and the previous edition stays in the database (docs/en/maintenance.md).
 DOCUMENTS = (
@@ -93,6 +97,17 @@ DOCUMENTS = (
      "title": "Environmental Performance Index 2026: results"},
     {"ranking": "ttdi", "released": None, **data360("WEF_TTDI", "WEF_TTDI_TTDI"),
      "title": "Travel and Tourism Development Index 2024: scores and ranks"},
+    {"ranking": "gdp", "released": None, **world_bank(2, WDI, "1990:2035"),
+     "page_url": "https://datacatalog.worldbank.org/search/dataset/0037712",
+     "title": "World Development Indicators: GDP per capita and its growth, payments for health, air pollution"},
+    # the World Development Indicators (HD_HCIP_OVRL_TO) have an older version with other scores
+    {"ranking": "hcip", "ext": "csv", "released": "2026-10-30",
+     "url": "https://datacatalogfiles.worldbank.org/ddh-published/0067030/DR0096251/hci_plus_index_panel.csv",
+     "page_url": "https://datacatalog.worldbank.org/search/dataset/0067030", "title": "Human Capital Index Plus: scores and their components"},
+    {"ranking": "inform", "released": None, **data360("DRMKC_INFORM", "INFORM_OVRL"),
+     "title": "INFORM Risk Index: overall scores"},
+    {"ranking": "odin", "ext": "json", "collector": "odin", "released": "2026-12-09", "url": f"{ODIN}/GetRanking", "requests": (ODIN,),
+     "page_url": "https://odin.opendatawatch.com/rankings", "title": "Open Data Inventory: overall scores and ranks of all editions"},
 )
 
 USER_AGENT = "arm-rankings-collector/0.1 (open data research; python-requests)"

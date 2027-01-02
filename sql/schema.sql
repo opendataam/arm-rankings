@@ -26,12 +26,12 @@ CREATE TABLE meta_document (
     first_seen_at TIMESTAMPTZ NOT NULL,
     last_seen_at TIMESTAMPTZ NOT NULL
 );
-COMMENT ON TABLE meta_document IS 'Documents: one table or one set of requests to an interface for each ranking and release.';
+COMMENT ON TABLE meta_document IS 'Documents: one table or one set of requests to an interface for a ranking and a release. The files of the Human Development Index and of GDP per capita hold other rankings as well.';
 COMMENT ON COLUMN meta_document.document_id IS 'Stable identifier derived from the address.';
-COMMENT ON COLUMN meta_document.ranking_code IS 'Ranking.';
-COMMENT ON COLUMN meta_document.url IS 'Address of the file, for the APIs of the World Bank the first of several requests.';
+COMMENT ON COLUMN meta_document.ranking_code IS 'Ranking, the main one when the file holds several.';
+COMMENT ON COLUMN meta_document.url IS 'Address of the file, for an API the first of several requests.';
 COMMENT ON COLUMN meta_document.page_url IS 'Page of the publisher about the data.';
-COMMENT ON COLUMN meta_document.original_filename IS 'File name in the address, a name of this project for the APIs of the World Bank.';
+COMMENT ON COLUMN meta_document.original_filename IS 'File name in the address, a name of this project for an API.';
 COMMENT ON COLUMN meta_document.released IS 'Day of the release, NULL when it is not established.';
 COMMENT ON COLUMN meta_document.title_source IS 'Title given by this project after the name of the publication.';
 COMMENT ON COLUMN meta_document.title_hy IS 'Title in Armenian.';
@@ -111,7 +111,7 @@ CREATE TABLE dim_ranking (
     description_en VARCHAR NOT NULL,
     description_ru VARCHAR
 );
-COMMENT ON TABLE dim_ranking IS 'International rankings and indexes. In all of them a higher score is a better place.';
+COMMENT ON TABLE dim_ranking IS 'International rankings and indexes, and indicators by which countries are ranked. dim_indicator.lower_is_better says which end of the list is the first place.';
 COMMENT ON COLUMN dim_ranking.ranking_code IS 'Code given by this project.';
 COMMENT ON COLUMN dim_ranking.position IS 'Order for display.';
 COMMENT ON COLUMN dim_ranking.name_hy IS 'Name in Armenian.';
@@ -138,22 +138,26 @@ CREATE TABLE dim_indicator (
     name_hy VARCHAR,
     name_en VARCHAR NOT NULL,
     name_ru VARCHAR,
-    scale_min DOUBLE NOT NULL,
-    scale_max DOUBLE NOT NULL,
+    scale_min DOUBLE,
+    scale_max DOUBLE,
     margin_level INTEGER,
-    break_year INTEGER
+    break_year INTEGER,
+    unit VARCHAR,
+    lower_is_better BOOLEAN NOT NULL
 );
-COMMENT ON TABLE dim_indicator IS 'Indicators: most rankings have one, governance has six, innovation three, B-READY ten.';
+COMMENT ON TABLE dim_indicator IS 'Indicators: most rankings have one, governance has six, innovation three, GDP per capita two, B-READY ten.';
 COMMENT ON COLUMN dim_indicator.indicator_code IS 'Code given by this project.';
 COMMENT ON COLUMN dim_indicator.ranking_code IS 'Ranking.';
 COMMENT ON COLUMN dim_indicator.position IS 'Order for display.';
 COMMENT ON COLUMN dim_indicator.name_hy IS 'Name in Armenian.';
 COMMENT ON COLUMN dim_indicator.name_en IS 'Name in English.';
 COMMENT ON COLUMN dim_indicator.name_ru IS 'Name in Russian.';
-COMMENT ON COLUMN dim_indicator.scale_min IS 'Lowest possible score. Freedom in the World takes away up to four points for a forced change of the ethnic composition, so it goes below zero.';
-COMMENT ON COLUMN dim_indicator.scale_max IS 'Highest possible score.';
+COMMENT ON COLUMN dim_indicator.scale_min IS 'Lowest possible score. Freedom in the World takes away up to four points for a forced change of the ethnic composition, so it goes below zero. NULL for growth, which has no lower limit.';
+COMMENT ON COLUMN dim_indicator.scale_max IS 'Highest possible score, NULL for an amount without an upper limit.';
 COMMENT ON COLUMN dim_indicator.margin_level IS 'Confidence level of the bounds of the score in percent, NULL when there are no bounds or the source does not state the level.';
 COMMENT ON COLUMN dim_indicator.break_year IS 'First year of the present method when the publisher warns that earlier years are not comparable, otherwise NULL.';
+COMMENT ON COLUMN dim_indicator.unit IS 'Unit of an indicator that is not a score: usd (US dollars at the exchange rate of the year), intl_usd (international dollars, at purchasing power parity), years, percent or ug_m3 (micrograms per cubic metre). NULL for a score.';
+COMMENT ON COLUMN dim_indicator.lower_is_better IS 'TRUE when the lowest value has the first place: inequality, risk, pollution, payments for health.';
 
 CREATE TABLE dim_country (
     country_code VARCHAR PRIMARY KEY,

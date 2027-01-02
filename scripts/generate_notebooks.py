@@ -103,7 +103,7 @@ today = query('''
 today"""
 POSITION = """\
 part = today.dropna(subset="rank_percent").sort_values("rank_percent", ascending=False)
-fig, ax = plt.subplots(figsize=(9, 8))
+fig, ax = plt.subplots(figsize=(9, 10))
 bars = ax.barh(part["indicator"], 100 - part["rank_percent"], height=0.6, color=BLUE)
 ax.bar_label(bars, [f"{rank:.0f} <<of>> {n}, {year}" for rank, n, year in zip(part["rank"], part["n_countries"], part["data_year"])], padding=4, fontsize=8, color=MUTED)
 ax.set(xlabel="<<below>>", xlim=(0, 115), xticks=range(0, 101, 25))

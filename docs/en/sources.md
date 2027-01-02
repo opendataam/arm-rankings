@@ -8,7 +8,7 @@ Each ranking is taken from its publisher where the publisher gives a file, other
 
 | Ranking | Taken from | Format | What is read |
 |---|---|---|---|
-| [Human Development Index](https://hdr.undp.org/data-center/documentation-and-downloads) | UNDP, complete time series of the 2026 report | CSV, Windows-1252 | `hdi_1990`–`hdi_2025` and the place of the last year |
+| [Human Development Index](https://hdr.undp.org/data-center/documentation-and-downloads) | UNDP, complete time series of the 2026 report | CSV, Windows-1252 | `hdi_1990`–`hdi_2025` and the place of the last year; `gii_…` with its place, the Gender Inequality Index; `le_…`, life expectancy |
 | [Corruption Perceptions Index](https://www.transparency.org/en/cpi/2025) | Transparency International, results of 2025 | XLSX | sheet `CPI Historical`: score, place, bounds |
 | [Global Innovation Index](https://www.wipo.int/gii-ranking/en/) | WIPO, data of the ranking pages | CSV | overall index, inputs, outputs: score, place, bounds of the place |
 | [Worldwide Governance Indicators](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | World Bank API, source 3 | JSON | six scores from 0 to 100 and their bounds |
@@ -24,6 +24,10 @@ Each ranking is taken from its publisher where the publisher gives a file, other
 | [SDG Index](https://dashboards.sdgindex.org/downloads) | SDSN, database of the 2026 report | XLSX | sheets `Backdated SDG Index` and `Backdated - Ranks over time`: score, place |
 | [Environmental Performance Index](https://epi.yale.edu/2026/downloads) | Yale University, results of 2026 | XLSX | sheet `data`: score, place, change of the score over ten years |
 | [Travel and Tourism Development Index](https://data360.worldbank.org/en/dataset/WEF_TTDI) | Data360, from the World Economic Forum | JSON | score and place |
+| [GDP per capita](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD) | World Bank API, source 2 | JSON | nominal and PPP values in current dollars; in the same file GDP growth, out-of-pocket payments for health and PM2.5 |
+| [Human Capital Index Plus](https://datacatalog.worldbank.org/search/dataset/0067030) | World Bank, data catalogue | CSV | `hcip_mf`, the total for both sexes |
+| [INFORM Risk Index](https://data360.worldbank.org/en/dataset/DRMKC_INFORM) | Data360, from the European Commission | JSON | score |
+| [Open Data Inventory](https://odin.opendatawatch.com/rankings) | Open Data Watch, the interface behind the tables of its site | JSON | overall score and place of every edition |
 
 ## Rankings for non-commercial use
 

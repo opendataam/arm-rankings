@@ -19,6 +19,11 @@ KNOWN = [
     ("egdi", "ARM", 2022, 0.7364, 64, 193), ("egdi", "ARM", 2024, 0.84217, 48, 193), ("obs", "ARM", 2021, 61.301887, 33, 120), ("obs", "ARM", 2023, 60.084112, 41, 125),
     ("fiw", "ARM", 2012, 42, None, None), ("fiw", "ARM", 2025, 54, None, None), ("rsf", "ARM", 2013, 71.96, 74, 179), ("rsf", "ARM", 2025, 73.96, 34, 180),
     ("rsf", "ARM", 2026, 67.02, 50, 180), ("sdg", "ARM", 2015, None, 55, 169), ("sdg", "ARM", 2025, 75.10196609795433, 47, 169), ("epi", "ARM", 2026, 43.05, 75, 177),
+    ("gdp_nominal", "ARM", 2020, None, 126, 210), ("gdp_nominal", "ARM", 2025, None, 97, 198), ("gdp_ppp", "ARM", 2025, None, 89, 194),
+    ("gender", "ARM", 2010, 0.339, 63, 157), ("gender", "ARM", 2025, 0.147, 46, 181), ("gender", "DNK", 2025, None, 1, 181), ("life", "ARM", 2020, 68.89, 129, 195),
+    ("life", "ARM", 2025, 76.012, 79, 195), ("growth", "ARM", 2022, None, 11, 209), ("growth", "ARM", 2025, None, 16, 198), ("hcip", "ARM", 2015, None, 62, 139),
+    ("hcip", "ARM", 2025, None, 51, 161), ("oop", "ARM", 2023, 80.47196198, 192, 192), ("pm25", "ARM", 2023, 28.5532304553511, 149, 200),
+    ("inform", "ARM", 2025, 3.4, 83, 191), ("odin", "ARM", 2015, 53, 9, 125), ("odin", "ARM", 2024, 61, 78, 197), ("odin", "ARM", 2026, 65, 77, 197),
     ("epi_change", "ARM", 2026, 3.01, None, 177), ("ttdi", "ARM", 2024, 3.731957, 72, 119), ("ttdi", "EST", 2024, 4.275716, None, 119),
 ]
 
@@ -39,6 +44,26 @@ def test_margins_of_governance(database):
     assert database.execute("""SELECT data_year, round(score_lower, 1), round(score_upper, 1), margin_level FROM v_observation_latest
         WHERE indicator_code = 'wgi_cc' AND country_code = 'ARM' AND data_year IN (2012, 2025) ORDER BY 1""").fetchall() == [
         (2012, 29.7, 41.6, 90), (2025, 43.9, 56.7, 90)]
+
+
+def test_only_a_value_with_a_unit_has_no_limit(database):
+    assert database.execute("SELECT indicator_code FROM dim_indicator WHERE unit IS NULL AND (scale_min IS NULL OR scale_max IS NULL)").fetchall() == []
+    assert database.execute("SELECT indicator_code, unit, scale_max FROM dim_indicator WHERE unit IS NOT NULL ORDER BY 1").fetchall() == [
+        ("gdp_nominal", "usd", None), ("gdp_ppp", "intl_usd", None), ("growth", "percent", None), ("life", "years", None),
+        ("oop", "percent", 100), ("pm25", "ug_m3", None)]
+
+
+def test_the_first_place_has_the_lowest_value_where_lower_is_better(database):
+    assert [code for code, in database.execute("SELECT indicator_code FROM dim_indicator WHERE lower_is_better ORDER BY 1").fetchall()] == ["gender", "inform", "oop", "pm25"]
+    assert database.execute("""SELECT DISTINCT indicator_code FROM v_observation_latest GROUP BY indicator_code, data_year, lower_is_better
+        HAVING NOT lower_is_better AND min(score) FILTER (rank_computed = 1) < max(score) OR lower_is_better AND max(score) FILTER (rank_computed = 1) > min(score)""").fetchall() == []
+
+
+def test_groups_of_countries_are_not_in_the_list(database):
+    """The groups by income come without an ISO code, like some territories, and would take places of their own."""
+    assert database.execute("""SELECT DISTINCT v_observation_latest.country_code FROM v_observation_latest JOIN country_alias a
+        ON a.ranking_code = 'gdp' AND a.source_code = v_observation_latest.country_code
+        WHERE v_observation_latest.ranking_code IN ('gdp', 'growth', 'oop', 'pm25', 'hcip')""").fetchall() == []
 
 
 def test_places_are_not_computed_against_the_terms(database):

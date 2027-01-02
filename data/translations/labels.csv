@@ -40,6 +40,7 @@ en,Business Ready 2025: scores of the ten topics,Business Ready 2025․ տասը
 en,Business entry,Բիզնեսի գրանցում,Business entry,Регистрация бизнеса,assistant,false
 en,Business insolvency,Բիզնեսի անվճարունակություն,Business insolvency,Несостоятельность бизнеса,assistant,false
 en,Business location,Բիզնեսի տեղակայում,Business location,Размещение бизнеса,assistant,false
+en,"By how many percent the output of a country has grown in a year, without the rise in prices. The place changes a lot from year to year: after a fall even a strong growth may only return what was lost. The World Bank recalculates the series with every revision, the places are computed here.","Քանի տոկոսով է մեկ տարում աճել երկրի արտադրանքը՝ առանց գների աճի։ Տեղը տարեցտարի խիստ փոխվում է․ անկումից հետո նույնիսկ մեծ աճը կարող է միայն վերականգնել կորցրածը։ Համաշխարհային բանկը շարքը վերահաշվարկում է յուրաքանչյուր վերանայման ժամանակ, տեղերը հաշվարկված են այստեղ։","By how many percent the output of a country has grown in a year, without the rise in prices. The place changes a lot from year to year: after a fall even a strong growth may only return what was lost. The World Bank recalculates the series with every revision, the places are computed here.","На сколько процентов за год выросло производство страны без учёта роста цен. Место сильно меняется от года к году: после спада даже большой рост может лишь вернуть потерянное. При каждом пересмотре Всемирный банк пересчитывает ряд, места посчитаны здесь.",assistant,false
 en,Cambodia,Կամբոջա,Cambodia,Камбоджа,cldr-47,false
 en,Cameroon,Կամերուն,Cameroon,Камерун,cldr-47,false
 en,Canada,Կանադա,Canada,Канада,cldr-47,false
@@ -48,6 +49,7 @@ en,Cayman Islands,Կայմանյան կղզիներ,Cayman Islands,Кайман�
 en,Central African Republic,Կենտրոնական Աֆրիկյան Հանրապետություն,Central African Republic,Центрально-Африканская Республика,cldr-47,false
 en,Chad,Չադ,Chad,Чад,cldr-47,false
 en,Change of the environmental score over ten years,Բնապահպանական միավորի փոփոխությունը տասը տարում,Change of the environmental score over ten years,Изменение экологического балла за десять лет,assistant,false
+en,Channel Islands,Նորմանդական կղզիներ,Channel Islands,Нормандские острова,assistant,false
 en,Chile,Չիլի,Chile,Чили,cldr-47,false
 en,China,Չինաստան,China,Китай,cldr-47,false
 en,Colombia,Կոլումբիա,Colombia,Колумбия,cldr-47,false
@@ -61,6 +63,7 @@ en,Corruption Perceptions Index 2025: full data set,Կոռուպցիայի ըն�
 en,Costa Rica,Կոստա Ռիկա,Costa Rica,Коста-Рика,cldr-47,false
 en,Croatia,Խորվաթիա,Croatia,Хорватия,cldr-47,false
 en,Cuba,Կուբա,Cuba,Куба,cldr-47,false
+en,Curaçao,Կյուրասաո,Curaçao,Кюрасао,cldr-47,false
 en,Cyprus,Կիպրոս,Cyprus,Кипр,cldr-47,false
 en,Czechia,Չեխիա,Czechia,Чехия,cldr-47,false
 en,Côte d’Ivoire,Կոտ դ’Իվուար,Côte d’Ivoire,Кот-д’Ивуар,assistant,false
@@ -83,8 +86,10 @@ en,Eritrea,Էրիթրեա,Eritrea,Эритрея,cldr-47,false
 en,Estonia,Էստոնիա,Estonia,Эстония,cldr-47,false
 en,Eswatini,Էսվատինի,Eswatini,Эсватини,cldr-47,false
 en,Ethiopia,Եթովպիա,Ethiopia,Эфиопия,cldr-47,false
+en,Faroe Islands,Ֆարերյան կղզիներ,Faroe Islands,Фарерские острова,assistant,false
 en,Fiji,Ֆիջի,Fiji,Фиджи,cldr-47,false
 en,Financial services,Ֆինանսական ծառայություններ,Financial services,Финансовые услуги,assistant,false
+en,Fine particles PM2.5 in the air,Մանր փոշի PM2.5 օդում,Fine particles PM2.5 in the air,Мелкая пыль PM2.5 в воздухе,assistant,false
 en,Finland,Ֆինլանդիա,Finland,Финляндия,cldr-47,false
 en,France,Ֆրանսիա,France,Франция,cldr-47,false
 en,Freedom House,Freedom House,Freedom House,Freedom House,assistant,false
@@ -92,9 +97,14 @@ en,Freedom in the World,Ազատությունն աշխարհում,Freedom in t
 en,Freedom in the World: total scores and status,Ազատությունն աշխարհում․ ընդհանուր միավորներ և կարգավիճակ,Freedom in the World: total scores and status,Свобода в мире: общие баллы и статус,assistant,false
 en,French Guiana,Ֆրանսիական Գվիանա,French Guiana,Французская Гвиана,cldr-47,false
 en,French Polynesia,Ֆրանսիական Պոլինեզիա,French Polynesia,Французская Полинезия,cldr-47,false
+en,GDP growth,ՀՆԱ-ի աճ,GDP growth,Рост ВВП,assistant,false
+en,GDP per capita,ՀՆԱ մեկ շնչի հաշվով,GDP per capita,ВВП на душу населения,assistant,false
+en,"GDP per capita, PPP","ՀՆԱ մեկ շնչի հաշվով, ըստ գնողունակության","GDP per capita, PPP","ВВП на душу населения, по ППС",assistant,false
+en,"GDP per capita, nominal","ՀՆԱ մեկ շնչի հաշվով, անվանական","GDP per capita, nominal","ВВП на душу населения, номинальный",assistant,false
 en,Gabon,Գաբոն,Gabon,Габон,cldr-47,false
 en,Gambia,Գամբիա,Gambia,Гамбия,cldr-47,false
 en,Gaza,Գազա,Gaza,Газа,assistant,false
+en,Gender Inequality Index,Գենդերային անհավասարության ինդեքս,Gender Inequality Index,Индекс гендерного неравенства,assistant,false
 en,Georgia,Վրաստան,Georgia,Грузия,cldr-47,false
 en,Germany,Գերմանիա,Germany,Германия,cldr-47,false
 en,Ghana,Գանա,Ghana,Гана,cldr-47,false
@@ -114,11 +124,19 @@ en,"Health, education and income in one number, built on official statistics and
 en,Honduras,Հոնդուրաս,Honduras,Гондурас,cldr-47,false
 en,Hong Kong,Հոնկոնգ,Hong Kong,Гонконг,assistant,false
 en,How close a country is to the 17 Sustainable Development Goals: 100 means that all of them are achieved. The authors recalculate all years with the present method in every report and give places since 2015.,"Որքան մոտ է երկիրը Կայուն զարգացման 17 նպատակներին. 100-ը նշանակում է, որ բոլորն իրագործված են։ Հեղինակներն ամեն զեկույցում բոլոր տարիները վերահաշվարկում են գործող մեթոդաբանությամբ, իսկ տեղերը տալիս են 2015 թվականից։",How close a country is to the 17 Sustainable Development Goals: 100 means that all of them are achieved. The authors recalculate all years with the present method in every report and give places since 2015.,"Насколько страна близка к 17 целям устойчивого развития: 100 значит, что все они достигнуты. Авторы в каждом докладе пересчитывают все годы по нынешней методике, а места приводят с 2015 года.",assistant,false
+en,"How complete the official statistics on the site of a country are and how easy they are to download and reuse. Assessors go through the same list of topics for every country. The edition comes out every two years since 2018. The list has grown from 125 countries to 197, so look at the score first.","Որքան ամբողջական է պաշտոնական վիճակագրությունը երկրի կայքում և որքան հեշտ է այն ներբեռնել և օգտագործել։ Գնահատողները բոլոր երկրների համար անցնում են թեմաների նույն ցանկով։ 2018 թվականից թողարկվում է երկու տարին մեկ։ Ցանկը 125 երկրից հասել է 197-ի, ուստի նախ նայեք միավորին։","How complete the official statistics on the site of a country are and how easy they are to download and reuse. Assessors go through the same list of topics for every country. The edition comes out every two years since 2018. The list has grown from 125 countries to 197, so look at the score first.","Насколько полна официальная статистика на сайте страны и насколько легко её скачать и использовать. Оценщики проходят для всех стран один и тот же список тем. С 2018 года выпуск выходит раз в два года. Список вырос со 125 стран до 197, поэтому сначала смотрите на балл.",assistant,false
 en,"How complete, open and used the official statistics of a country are. The places are computed here.","Որքան ամբողջական, բաց և օգտագործվող է երկրի պաշտոնական վիճակագրությունը։ Տեղերը հաշվարկված են այստեղ։","How complete, open and used the official statistics of a country are. The places are computed here.","Насколько полна, открыта и востребована официальная статистика страны. Места посчитаны здесь.",assistant,false
 en,"How corrupt the public sector seems to experts and business people: an average of external assessments, at least three for each country. It measures perceptions, not the number of offences. The scale is comparable since 2012, and a higher score means less corruption.","Որքան կոռումպացված է թվում հանրային հատվածը փորձագետներին և գործարարներին՝ արտաքին գնահատականների միջինը, առնվազն երեքը յուրաքանչյուր երկրի համար։ Չափում է ընկալումը, ոչ թե հանցագործությունների թիվը։ Սանդղակը համադրելի է 2012 թվականից, և ավելի բարձր միավորը նշանակում է ավելի քիչ կոռուպցիա։","How corrupt the public sector seems to experts and business people: an average of external assessments, at least three for each country. It measures perceptions, not the number of offences. The scale is comparable since 2012, and a higher score means less corruption.","Насколько коррумпированным кажется государственный сектор экспертам и предпринимателям: среднее внешних оценок, не меньше трёх на страну. Измеряет восприятие, а не число преступлений. Шкала сопоставима с 2012 года, более высокий балл означает меньше коррупции.",assistant,false
+en,"How many years a child born in this year would live if the death rates of the year did not change. It is one of the parts of the Human Development Index, UNDP takes it from the UN estimates of population. The whole series is recalculated in every report, the places are computed here.","Քանի տարի կապրի տվյալ տարում ծնված երեխան, եթե այդ տարվա մահացության մակարդակը չփոխվի։ Դա Մարդկային զարգացման ինդեքսի մասերից է, ՄԱԶԾ-ն այն վերցնում է ՄԱԿ-ի՝ բնակչության գնահատականներից։ Ամբողջ շարքը վերահաշվարկվում է յուրաքանչյուր զեկույցում, տեղերը հաշվարկված են այստեղ։","How many years a child born in this year would live if the death rates of the year did not change. It is one of the parts of the Human Development Index, UNDP takes it from the UN estimates of population. The whole series is recalculated in every report, the places are computed here.","Сколько лет проживёт ребёнок, родившийся в этом году, если смертность останется такой же. Это одна из частей индекса человеческого развития, ПРООН берёт её из оценок населения ООН. Весь ряд пересчитывается в каждом докладе, места посчитаны здесь.",assistant,false
+en,"How much a country loses because of the unequal position of women: maternal mortality, births among teenagers, seats in parliament, schooling and work. 0 means equality, so the first place has the lowest value. UNDP recalculates the whole series in every report and prints the place of the last year only, the places of past years are computed here.","Որքան է կորցնում երկիրը կանանց անհավասար դիրքի պատճառով․ մայրական մահացություն, դեռահասների ծննդաբերություններ, տեղեր խորհրդարանում, կրթություն և աշխատանք։ 0-ն նշանակում է հավասարություն, ուստի առաջին տեղում ամենացածր արժեքն է։ ՄԱԶԾ-ն ամեն զեկույցում վերահաշվարկում է ամբողջ շարքը և տպում միայն վերջին տարվա տեղը, անցած տարիների տեղերը հաշվարկված են այստեղ։","How much a country loses because of the unequal position of women: maternal mortality, births among teenagers, seats in parliament, schooling and work. 0 means equality, so the first place has the lowest value. UNDP recalculates the whole series in every report and prints the place of the last year only, the places of past years are computed here.","Сколько теряет страна из-за неравного положения женщин: материнская смертность, роды у подростков, места в парламенте, образование и работа. 0 означает равенство, поэтому на первом месте самое низкое значение. ПРООН пересчитывает весь ряд в каждом докладе и печатает место только за последний год, места прошлых лет посчитаны здесь.",assistant,false
+en,"How much fine dust people breathe on average over a year: particles smaller than 2.5 micrometres, in micrograms per cubic metre of air. It is an estimate made from satellites, models and ground stations, so it may differ from measurements in a city. The World Health Organization advises no more than 5. The first place has the cleanest air, the places are computed here.","Որքան մանր փոշի են մարդիկ միջինը շնչում մեկ տարվա ընթացքում․ 2,5 միկրոմետրից փոքր մասնիկներ՝ միկրոգրամ մեկ խորանարդ մետր օդում։ Դա գնահատական է՝ արբանյակների, մոդելների և կայանների տվյալներով, ուստի կարող է տարբերվել քաղաքի չափումներից։ ԱՀԿ-ն խորհուրդ է տալիս ոչ ավելի, քան 5։ Առաջին տեղում ամենամաքուր օդն է, տեղերը հաշվարկված են այստեղ։","How much fine dust people breathe on average over a year: particles smaller than 2.5 micrometres, in micrograms per cubic metre of air. It is an estimate made from satellites, models and ground stations, so it may differ from measurements in a city. The World Health Organization advises no more than 5. The first place has the cleanest air, the places are computed here.","Сколько мелкой пыли в среднем за год вдыхают люди: частицы меньше 2,5 микрометра, в микрограммах на кубический метр воздуха. Это оценка по спутникам, моделям и наземным станциям, поэтому она может отличаться от измерений в городе. ВОЗ советует не больше 5. На первом месте самый чистый воздух, места посчитаны здесь.",assistant,false
+en,Human Capital Index Plus (HCI+),Մարդկային կապիտալի ինդեքս (HCI+),Human Capital Index Plus (HCI+),Индекс человеческого капитала (HCI+),assistant,false
+en,Human Capital Index Plus: scores and their components,Մարդկային կապիտալի ինդեքս․ միավորներն ու դրանց բաղադրիչները,Human Capital Index Plus: scores and their components,Индекс человеческого капитала: баллы и их составные части,assistant,false
 en,Human Development Index,Մարդկային զարգացման ինդեքս,Human Development Index,Индекс человеческого развития,assistant,false
 en,"Human Development Report 2026: composite indices, complete time series","Մարդկային զարգացման զեկույց 2026․ բաղադրյալ ինդեքսներ, ամբողջական ժամանակային շարքեր","Human Development Report 2026: composite indices, complete time series","Доклад о человеческом развитии 2026: составные индексы, полные ряды",assistant,false
 en,Hungary,Հունգարիա,Hungary,Венгрия,cldr-47,false
+en,INFORM Risk Index,INFORM ռիսկի ինդեքս,INFORM Risk Index,Индекс риска INFORM,assistant,false
+en,INFORM Risk Index: overall scores,INFORM ռիսկի ինդեքս․ ընդհանուր միավորներ,INFORM Risk Index: overall scores,Индекс риска INFORM: общие баллы,assistant,false
 en,Iceland,Իսլանդիա,Iceland,Исландия,cldr-47,false
 en,India,Հնդկաստան,India,Индия,cldr-47,false
 en,Indonesia,Ինդոնեզիա,Indonesia,Индонезия,cldr-47,false
@@ -129,11 +147,13 @@ en,International trade,Միջազգային առևտուր,International trade,�
 en,Iran,Իրան,Iran,Иран,cldr-47,false
 en,Iraq,Իրաք,Iraq,Ирак,cldr-47,false
 en,Ireland,Իռլանդիա,Ireland,Ирландия,cldr-47,false
+en,Isle of Man,Մեն կղզի,Isle of Man,Остров Мэн,assistant,false
 en,Israel,Իսրայել,Israel,Израиль,cldr-47,false
 en,Italy,Իտալիա,Italy,Италия,cldr-47,false
 en,Jamaica,Ճամայկա,Jamaica,Ямайка,cldr-47,false
 en,Japan,Ճապոնիա,Japan,Япония,cldr-47,false
 en,Jersey,Ջերսի,Jersey,Джерси,cldr-47,false
+en,Joint Research Centre of the European Commission and the INFORM partnership,Եվրոպական հանձնաժողովի Համատեղ հետազոտական կենտրոն և INFORM գործընկերություն,Joint Research Centre of the European Commission and the INFORM partnership,Объединённый исследовательский центр Европейской комиссии и партнёрство INFORM,assistant,false
 en,Jordan,Հորդանան,Jordan,Иордания,cldr-47,false
 en,Kazakhstan,Ղազախստան,Kazakhstan,Казахстан,cldr-47,false
 en,Kenya,Քենիա,Kenya,Кения,cldr-47,false
@@ -152,6 +172,7 @@ en,Liberia,Լիբերիա,Liberia,Либерия,cldr-47,false
 en,Libya,Լիբիա,Libya,Ливия,cldr-47,false
 en,Liechtenstein,Լիխտենշտեյն,Liechtenstein,Лихтенштейн,cldr-47,false
 en,Life evaluation,Կյանքի գնահատական,Life evaluation,Оценка собственной жизни,assistant,false
+en,Life expectancy at birth,Կյանքի սպասվող տևողությունը ծնվելիս,Life expectancy at birth,Ожидаемая продолжительность жизни,assistant,false
 en,Lithuania,Լիտվա,Lithuania,Литва,cldr-47,false
 en,Logistics Performance Index,Լոգիստիկայի արդյունավետության ինդեքս,Logistics Performance Index,Индекс эффективности логистики,assistant,false
 en,Logistics Performance Index: overall scores and ranks,Լոգիստիկայի արդյունավետության ինդեքս․ ընդհանուր միավորներ և տեղեր,Logistics Performance Index: overall scores and ranks,Индекс эффективности логистики: общие баллы и места,assistant,false
@@ -191,11 +212,16 @@ en,Niue,Նիուե,Niue,Ниуэ,cldr-47,false
 en,North Korea,Հյուսիսային Կորեա,North Korea,КНДР,cldr-47,false
 en,North Macedonia,Հյուսիսային Մակեդոնիա,North Macedonia,Северная Македония,cldr-47,false
 en,Northern Cyprus,Հյուսիսային Կիպրոս,Northern Cyprus,Северный Кипр,assistant,false
+en,Northern Mariana Islands,Հյուսիսային Մարիանյան կղզիներ,Northern Mariana Islands,Северные Марианские острова,assistant,false
 en,Norway,Նորվեգիա,Norway,Норвегия,cldr-47,false
 en,Oman,Օման,Oman,Оман,cldr-47,false
 en,"Online public services, telecommunications and human capital in one number from 0 to 1. The survey comes out every two years. The source gives the scores only, so the places are computed here.","Առցանց պետական ծառայությունները, հեռահաղորդակցությունը և մարդկային կապիտալը՝ 0-ից 1 մեկ թվով։ Հետազոտությունը հրապարակվում է երկու տարին մեկ։ Աղբյուրը տալիս է միայն միավորները, ուստի տեղերը հաշվարկված են այստեղ։","Online public services, telecommunications and human capital in one number from 0 to 1. The survey comes out every two years. The source gives the scores only, so the places are computed here.","Государственные услуги онлайн, связь и человеческий капитал в одном числе от 0 до 1. Обзор выходит раз в два года. Источник даёт только баллы, поэтому места посчитаны здесь.",assistant,false
 en,Open Budget Index,Բաց բյուջեի ինդեքս,Open Budget Index,Индекс открытости бюджета,assistant,false
 en,Open Budget Survey: budget transparency scores and ranks,Բաց բյուջեի հետազոտություն․ բյուջեի թափանցիկության միավորներ և տեղեր,Open Budget Survey: budget transparency scores and ranks,Обзор открытости бюджетов: баллы и места по прозрачности бюджета,assistant,false
+en,Open Data Inventory (ODIN),Բաց տվյալների ինդեքս (ODIN),Open Data Inventory (ODIN),Индекс открытых данных (ODIN),assistant,false
+en,Open Data Inventory: overall scores and ranks of all editions,Բաց տվյալների ինդեքս․ բոլոր թողարկումների ընդհանուր միավորներն ու տեղերը,Open Data Inventory: overall scores and ranks of all editions,Индекс открытых данных: общие баллы и места всех выпусков,assistant,false
+en,Open Data Watch,Open Data Watch,Open Data Watch,Open Data Watch,assistant,false
+en,Out-of-pocket payments for health,Առողջության համար վճարումներ սեփական գրպանից,Out-of-pocket payments for health,Платежи за здоровье из своего кармана,assistant,false
 en,Pakistan,Պակիստան,Pakistan,Пакистан,cldr-47,false
 en,Palau,Պալաու,Palau,Палау,cldr-47,false
 en,Palestine,Պաղեստին,Palestine,Палестина,assistant,false
@@ -221,6 +247,7 @@ en,Réunion,Ռեյունիոն,Réunion,Реюньон,assistant,false
 en,SDG Index,Կայուն զարգացման նպատակների ինդեքս,SDG Index,Индекс целей устойчивого развития,assistant,false
 en,Saint Kitts and Nevis,Սենթ Քիտս և Նևիս,Saint Kitts and Nevis,Сент-Китс и Невис,cldr-47,false
 en,Saint Lucia,Սենթ Լյուսիա,Saint Lucia,Сент-Люсия,cldr-47,false
+en,Saint Martin (French part),Սեն Մարտեն (ֆրանսիական մաս),Saint Martin (French part),Сен-Мартен (французская часть),assistant,false
 en,Saint Vincent and the Grenadines,Սենթ Վինսենթ և Գրենադիններ,Saint Vincent and the Grenadines,Сент-Винсент и Гренадины,cldr-47,false
 en,Samoa,Սամոա,Samoa,Самоа,cldr-47,false
 en,San Marino,Սան Մարինո,San Marino,Сан-Марино,cldr-47,false
@@ -230,6 +257,7 @@ en,Serbia,Սերբիա,Serbia,Сербия,cldr-47,false
 en,Seychelles,Սեյշելներ,Seychelles,Сейшельские Острова,assistant,false
 en,Sierra Leone,Սիեռա Լեոնե,Sierra Leone,Сьерра-Леоне,cldr-47,false
 en,Singapore,Սինգապուր,Singapore,Сингапур,cldr-47,false
+en,Sint Maarten (Dutch part),Սինտ Մարտեն (նիդերլանդական մաս),Sint Maarten (Dutch part),Синт-Мартен (нидерландская часть),assistant,false
 en,Six indicators that combine the assessments of other organisations. Every value has a margin of error: two years or two countries whose margins overlap are not reliably different. The places are computed here.,"Վեց ցուցանիշ, որոնք միավորում են այլ կազմակերպությունների գնահատականները։ Յուրաքանչյուր արժեք ունի սխալի սահմաններ․ երկու տարի կամ երկու երկիր, որոնց սահմանները հատվում են, հավաստիորեն չեն տարբերվում։ Տեղերը հաշվարկված են այստեղ։",Six indicators that combine the assessments of other organisations. Every value has a margin of error: two years or two countries whose margins overlap are not reliably different. The places are computed here.,"Шесть показателей, которые объединяют оценки других организаций. У каждого значения есть границы погрешности: два года или две страны с пересекающимися границами достоверно не различаются. Места посчитаны здесь.",assistant,false
 en,Slovakia,Սլովակիա,Slovakia,Словакия,cldr-47,false
 en,Slovenia,Սլովենիա,Slovenia,Словения,cldr-47,false
@@ -255,6 +283,9 @@ en,Tajikistan,Տաջիկստան,Tajikistan,Таджикистан,cldr-47,false
 en,Tanzania,Տանզանիա,Tanzania,Танзания,cldr-47,false
 en,Taxation,Հարկում,Taxation,Налогообложение,assistant,false
 en,Thailand,Թաիլանդ,Thailand,Таиланд,cldr-47,false
+en,"The risk of a humanitarian crisis or a disaster that a country could not cope with alone, from 0 to 10: natural hazards and conflicts, the vulnerability of people and the strength of institutions. The first place has the lowest risk. The scores have one decimal, so many countries share a place. The places are computed here.","Մարդասիրական ճգնաժամի կամ աղետի ռիսկը, որին երկիրը միայնակ չէր դիմանա՝ 0-ից 10․ բնական վտանգներ և հակամարտություններ, մարդկանց խոցելիությունը և հաստատությունների ուժը։ Առաջին տեղում ամենացածր ռիսկն է։ Միավորներն ունեն մեկ տասնորդական նիշ, ուստի շատ երկրներ կիսում են նույն տեղը։ Տեղերը հաշվարկված են այստեղ։","The risk of a humanitarian crisis or a disaster that a country could not cope with alone, from 0 to 10: natural hazards and conflicts, the vulnerability of people and the strength of institutions. The first place has the lowest risk. The scores have one decimal, so many countries share a place. The places are computed here.","Риск гуманитарного кризиса или бедствия, с которым страна не справилась бы сама, от 0 до 10: природные угрозы и конфликты, уязвимость людей и сила институтов. На первом месте самый низкий риск. Баллы даны с одним знаком после запятой, поэтому многие страны делят место. Места посчитаны здесь.",assistant,false
+en,"The share of all spending on health that people pay themselves at the doctor, in a hospital and in a pharmacy, and not through the state or an insurance. The first place has the lowest share. The places are computed here, a last year reported by few countries is left out.","Առողջապահական բոլոր ծախսերի այն մասը, որը մարդիկ իրենք են վճարում բժշկին, հիվանդանոցում և դեղատանը, ոչ թե պետության կամ ապահովագրության միջոցով։ Առաջին տեղում ամենացածր մասնաբաժինն է։ Տեղերը հաշվարկված են այստեղ, վերջին տարին, որի համար քիչ երկրներ ունեն տվյալներ, բաց է թողնված։","The share of all spending on health that people pay themselves at the doctor, in a hospital and in a pharmacy, and not through the state or an insurance. The first place has the lowest share. The places are computed here, a last year reported by few countries is left out.","Доля всех расходов на здоровье, которую люди платят сами врачу, в больнице и в аптеке, а не через государство или страховку. На первом месте самая низкая доля. Места посчитаны здесь, последний год, за который данные дали немногие страны, пропущен.",assistant,false
+en,"The value of everything produced in a country in a year, divided by its population. The nominal value is converted at the exchange rate of the year, the other one at purchasing power parity, which takes the difference in prices between countries into account. The World Bank recalculates the whole series with every revision. The places are computed here.","Երկրում մեկ տարում արտադրված ամեն ինչի արժեքը՝ բաժանված բնակչության թվի վրա։ Անվանական արժեքը հաշվարկվում է տարվա փոխարժեքով, մյուսը՝ ըստ գնողունակության համարժեքության, որը հաշվի է առնում երկրների գների տարբերությունը։ Համաշխարհային բանկը յուրաքանչյուր վերանայման ժամանակ վերահաշվարկում է ամբողջ շարքը։ Տեղերը հաշվարկված են այստեղ։","The value of everything produced in a country in a year, divided by its population. The nominal value is converted at the exchange rate of the year, the other one at purchasing power parity, which takes the difference in prices between countries into account. The World Bank recalculates the whole series with every revision. The places are computed here.","Стоимость всего, что произведено в стране за год, делённая на число жителей. Номинальное значение пересчитано по курсу года, второе по паритету покупательной способности, который учитывает разницу цен между странами. При каждом пересмотре Всемирный банк пересчитывает весь ряд. Места посчитаны здесь.",assistant,false
 en,Timor-Leste,Թիմոր Լեշտի,Timor-Leste,Восточный Тимор,cldr-47,false
 en,Togo,Տոգո,Togo,Того,cldr-47,false
 en,Tonga,Տոնգա,Tonga,Тонга,cldr-47,false
@@ -264,6 +295,7 @@ en,Travel and Tourism Development Index 2024: scores and ranks,Ճամփորդո�
 en,Trinidad and Tobago,Տրինիդադ և Տոբագո,Trinidad and Tobago,Тринидад и Тобаго,cldr-47,false
 en,Tunisia,Թունիս,Tunisia,Тунис,cldr-47,false
 en,Turkmenistan,Թուրքմենստան,Turkmenistan,Туркменистан,cldr-47,false
+en,Turks and Caicos Islands,Թըրքս և Կայկոս կղզիներ,Turks and Caicos Islands,Тёркс и Кайкос,assistant,false
 en,Tuvalu,Տուվալու,Tuvalu,Тувалу,cldr-47,false
 en,Türkiye,Թուրքիա,Türkiye,Турция,cldr-47,false
 en,U.S. Virgin Islands,ԱՄՆ Վիրջինյան կղզիներ,U.S. Virgin Islands,Виргинские Острова (США),assistant,false
@@ -287,8 +319,12 @@ en,Vietnam,Վիետնամ,Vietnam,Вьетнам,cldr-47,false
 en,Voice and accountability,Ձայնի իրավունք և հաշվետվողականություն,Voice and accountability,Право голоса и подотчётность,assistant,false
 en,"Wellbeing Research Centre at the University of Oxford, Gallup and the UN Sustainable Development Solutions Network","Օքսֆորդի համալսարանի բարեկեցության հետազոտությունների կենտրոն, Gallup և ՄԱԿ-ի կայուն զարգացման լուծումների ցանց","Wellbeing Research Centre at the University of Oxford, Gallup and the UN Sustainable Development Solutions Network","Центр исследований благополучия Оксфордского университета, Gallup и Сеть ООН по решениям для устойчивого развития",assistant,false
 en,West Bank,Հորդանան գետի արևմտյան ափ,West Bank,Западный берег реки Иордан,assistant,false
+en,"What a child born today can expect to gain for future work from health, education and a job, compared with a full measure of all three, which is 325 points. Ten points more mean about ten percent higher earnings over a working life. There are values for four years only: 2010, 2015, 2020 and 2025. The places are computed here.","Ինչ կարող են տալ այսօր ծնված երեխային ապագա աշխատանքի համար առողջությունը, կրթությունը և զբաղվածությունը՝ համեմատած երեքի լրիվ չափի հետ, որը 325 միավոր է։ Տասը միավորի տարբերությունը նշանակում է աշխատանքային կյանքի մոտ տասը տոկոս ավելի բարձր վաստակ։ Արժեքներ կան միայն չորս տարվա համար՝ 2010, 2015, 2020 և 2025։ Տեղերը հաշվարկված են այստեղ։","What a child born today can expect to gain for future work from health, education and a job, compared with a full measure of all three, which is 325 points. Ten points more mean about ten percent higher earnings over a working life. There are values for four years only: 2010, 2015, 2020 and 2025. The places are computed here.","Что могут дать родившемуся сегодня ребёнку для будущей работы здоровье, образование и занятость по сравнению с полной мерой всех трёх, это 325 баллов. Десять баллов разницы означают примерно на десять процентов больший заработок за трудовую жизнь. Значения есть только за четыре года: 2010, 2015, 2020 и 2025. Места посчитаны здесь.",assistant,false
 en,"Whether a government publishes the eight key budget documents online, on time and in enough detail. A score of 61 or more means that the public has enough material for an informed debate on the budget. The first value of Armenia is for 2021.","Արդյոք կառավարությունը բյուջեի ութ հիմնական փաստաթղթերը հրապարակում է առցանց, ժամանակին և բավարար մանրամասնությամբ։ 61 և ավելի միավորը նշանակում է, որ հանրությունը բավարար նյութ ունի բյուջեի շուրջ հիմնավոր քննարկման համար։ Հայաստանի առաջին արժեքը 2021 թվականինն է։","Whether a government publishes the eight key budget documents online, on time and in enough detail. A score of 61 or more means that the public has enough material for an informed debate on the budget. The first value of Armenia is for 2021.","Публикует ли правительство восемь главных бюджетных документов онлайн, вовремя и достаточно подробно. Балл 61 и выше значит, что у общества достаточно материала для обоснованного обсуждения бюджета. Первое значение Армении относится к 2021 году.",assistant,false
 en,World Bank,Համաշխարհային բանկ,World Bank,Всемирный банк,assistant,false
+en,"World Bank, data of the World Health Organization","Համաշխարհային բանկ, Առողջապահության համաշխարհային կազմակերպության տվյալներ","World Bank, data of the World Health Organization","Всемирный банк, данные Всемирной организации здравоохранения",assistant,false
+en,"World Bank, estimates of the Global Burden of Disease study","Համաշխարհային բանկ, Հիվանդությունների համաշխարհային բեռի հետազոտության գնահատականներ","World Bank, estimates of the Global Burden of Disease study","Всемирный банк, оценки исследования глобального бремени болезней",assistant,false
+en,"World Development Indicators: GDP per capita and its growth, payments for health, air pollution","Համաշխարհային զարգացման ցուցանիշներ․ մեկ շնչի հաշվով ՀՆԱ և ՀՆԱ-ի աճ, առողջության համար վճարումներ, օդի աղտոտվածություն","World Development Indicators: GDP per capita and its growth, payments for health, air pollution","Показатели мирового развития: ВВП на душу населения и его рост, платежи за здоровье, загрязнение воздуха",assistant,false
 en,World Economic Forum,Համաշխարհային տնտեսական ֆորում,World Economic Forum,Всемирный экономический форум,assistant,false
 en,World Happiness Report,Երջանկության համաշխարհային զեկույց,World Happiness Report,Всемирный доклад о счастье,assistant,false
 en,World Happiness Report 2026: data for figure 2.1,Երջանկության համաշխարհային զեկույց 2026․ 2.1 գծապատկերի տվյալները,World Happiness Report 2026: data for figure 2.1,Всемирный доклад о счастье 2026: данные к рисунку 2.1,assistant,false

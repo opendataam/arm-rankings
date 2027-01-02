@@ -94,17 +94,18 @@ def load_file(connection, document: dict, file: dict, context: dict) -> int:
         observations, skipped = match_countries(parsed, ranking, context["countries"], context["aliases"])
     except LayoutError as error:
         raise LayoutError(f"{file['local_path']} ({ranking}): {error}") from error
-    kind = context["series_kind"][ranking]
     insert(connection, "meta_parse", [{"file_id": file["file_id"], "ranking_code": ranking, "n_source_values": parsed.n_source}])
     insert(connection, "skipped_value", [{"file_id": file["file_id"], "reason": reason, "n_values": count} for reason, count in skipped.items()])
     insert(connection, "observation", ({**record, "file_id": file["file_id"], "source_name": record["source_name"] or None,
-                                        "edition_year": edition_year(ranking, kind, record["data_year"])} for record in observations))
+                                        "edition_year": edition_year(*context["rankings"][record["indicator_code"]], record["data_year"])}
+                                       for record in observations))
     return len(observations)
 
 
 RANKS = """UPDATE observation SET rank_computed = ranked.place FROM (
     SELECT file_id, indicator_code, country_code, data_year,
-           rank() OVER (PARTITION BY file_id, indicator_code, data_year ORDER BY score DESC) AS place FROM observation) ranked
+           rank() OVER (PARTITION BY file_id, indicator_code, data_year ORDER BY if(lower_is_better, -score, score) DESC) AS place
+    FROM observation JOIN dim_indicator USING (indicator_code)) ranked
     WHERE observation.file_id = ranked.file_id AND observation.indicator_code = ranked.indicator_code
       AND observation.country_code = ranked.country_code AND observation.data_year = ranked.data_year"""
 
@@ -127,8 +128,10 @@ def build(destination: Path | None = None, without: tuple = ()) -> None:
     temporary = destination.with_name(f"{destination.stem}.building.duckdb")
     temporary.unlink(missing_ok=True)
     translations = translation_map()
+    kinds = {row["ranking_code"]: row["series_kind"] for row in reference("rankings")}
     context = {"countries": {row["country_code"] for row in reference("countries")},
-               "series_kind": {row["ranking_code"]: row["series_kind"] for row in reference("rankings")},
+               # a file may hold indicators of several rankings: indicator -> its ranking and the kind of its series
+               "rankings": {row["indicator_code"]: (row["ranking_code"], kinds[row["ranking_code"]]) for row in reference("indicators")},
                "aliases": {(row["ranking_code"], row["source_code"] or "", row["source_name"]): row["country_code"] for row in reference("aliases")}}
     connection = duckdb.connect(str(temporary))
     try:

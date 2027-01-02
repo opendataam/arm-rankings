@@ -236,3 +236,51 @@ whr,,Viet Nam,VNM,
 whr,,Yemen,YEM,
 whr,,Zambia,ZMB,
 whr,,Zimbabwe,ZWE,
+gdp,AFE,Africa Eastern and Southern,,aggregate
+gdp,AFW,Africa Western and Central,,aggregate
+gdp,ARB,Arab World,,aggregate
+gdp,CEB,Central Europe and the Baltics,,aggregate
+gdp,CSS,Caribbean small states,,aggregate
+gdp,EAP,East Asia & Pacific (excluding high income),,aggregate
+gdp,EAR,Early-demographic dividend,,aggregate
+gdp,EAS,East Asia & Pacific,,aggregate
+gdp,ECA,Europe & Central Asia (excluding high income),,aggregate
+gdp,ECS,Europe & Central Asia,,aggregate
+gdp,EMU,Euro area,,aggregate
+gdp,EUU,European Union,,aggregate
+gdp,FCV,"Fragility, Conflict, and Violence (FCV) situations",,aggregate
+gdp,HPC,Heavily indebted poor countries (HIPC),,aggregate
+gdp,IBD,IBRD only,,aggregate
+gdp,IBT,IDA & IBRD total,,aggregate
+gdp,IDA,IDA total,,aggregate
+gdp,IDB,IDA blend,,aggregate
+gdp,IDX,IDA only,,aggregate
+gdp,LAC,Latin America & Caribbean (excluding high income),,aggregate
+gdp,LCN,Latin America & Caribbean,,aggregate
+gdp,LDC,Least developed countries: UN classification,,aggregate
+gdp,LMY,Low & middle income,,aggregate
+gdp,LTE,Late-demographic dividend,,aggregate
+gdp,MEA,"Middle East, North Africa, Afghanistan & Pakistan",,aggregate
+gdp,MIC,Middle income,,aggregate
+gdp,MNA,"Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",,aggregate
+gdp,NAC,North America,,aggregate
+gdp,OED,OECD members,,aggregate
+gdp,OSS,Other small states,,aggregate
+gdp,PRE,Pre-demographic dividend,,aggregate
+gdp,PSS,Pacific island small states,,aggregate
+gdp,PST,Post-demographic dividend,,aggregate
+gdp,SAS,South Asia,,aggregate
+gdp,SSA,Sub-Saharan Africa (excluding high income),,aggregate
+gdp,SSF,Sub-Saharan Africa,,aggregate
+gdp,SST,Small states,,aggregate
+gdp,TEA,East Asia & Pacific (IDA & IBRD countries),,aggregate
+gdp,TEC,Europe & Central Asia (IDA & IBRD countries),,aggregate
+gdp,TLA,Latin America & the Caribbean (IDA & IBRD countries),,aggregate
+gdp,TMN,"Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",,aggregate
+gdp,TSA,South Asia (IDA & IBRD),,aggregate
+gdp,TSS,Sub-Saharan Africa (IDA & IBRD countries),,aggregate
+gdp,WLD,World,,aggregate
+gdp,XD,High income,,aggregate
+gdp,XM,Low income,,aggregate
+gdp,XN,Lower middle income,,aggregate
+gdp,XT,Upper middle income,,aggregate
