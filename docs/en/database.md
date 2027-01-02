@@ -37,7 +37,7 @@ A higher value is usually better. Where `lower_is_better` is true the first plac
 
 `rank_published` is the place given by the publisher. `rank_computed` is counted here from the published scores over all countries and territories of the file; equal scores share the best place. `rank` in the views is the first one when it exists, otherwise the second, and `rank_source` tells which. Where `dim_ranking.computes_place` is false the second one is not used, and `rank` may be empty; Freedom in the World has a group in `category` instead. `rank_lower` and `rank_upper` are the bounds of the place, `score_lower` and `score_upper` those of the score, both as published; `dim_indicator.margin_level` is their confidence level when the source states it.
 
-`v_armenia.is_rank_comparable` is false when the list of that year was more than 10 % shorter than the last one: the score is still comparable, the place is not.
+`v_armenia.is_rank_comparable` is false when the list of that year was more than 10 % shorter than the last one or more than 25 % longer: the score is still comparable, the place is not.
 
 ## Languages
 
