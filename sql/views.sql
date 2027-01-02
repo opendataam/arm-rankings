@@ -38,8 +38,8 @@ SELECT ranking_code, ranking_hy, ranking_en, ranking_ru, indicator_code, indicat
        score, unit, lower_is_better, score_lower, score_upper, rank, n_countries, rank_source, rank_lower, rank_upper, category, break_year,
        round(100.0 * rank / n_countries, 1) AS rank_percent,
        data_year = max(data_year) OVER (PARTITION BY indicator_code) AS is_last_year,
-       -- the list was much shorter then: places are not comparable with those of the last year
-       n_countries >= 0.9 * arg_max(n_countries, data_year) OVER (PARTITION BY indicator_code) AS is_rank_comparable,
+       -- the list was much shorter or longer then: places are not comparable with those of the last year
+       n_countries / arg_max(n_countries, data_year) OVER (PARTITION BY indicator_code) BETWEEN 0.9 AND 1.25 AS is_rank_comparable,
        source_url
 FROM v_observation_latest WHERE country_code = 'ARM';
 COMMENT ON VIEW v_armenia IS 'Armenia in all rankings. Read the place together with n_countries: a place also moves when the list grows or other countries change.';

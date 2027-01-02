@@ -25,7 +25,7 @@ A reproducible collector, source archive and trilingual [DuckDB](https://duckdb.
 | Life expectancy at birth | UNDP | statistics | 1990–2025 | CC BY 3.0 IGO |
 | INFORM Risk Index | European Commission, INFORM | mixed | 2016–2025 | CC BY 4.0 |
 | Open Data Inventory (ODIN) | Open Data Watch | assessors | 2015–2026 | CC BY 4.0 |
-| Open Budget Index | International Budget Partnership | experts | 2006–2023, nine editions | non-commercial, educational* |
+| Open Budget Index | International Budget Partnership | experts | 2006–2025, ten editions | non-commercial, educational* |
 | Freedom in the World, score and status | Freedom House | experts | 2012–2025 | non-commercial* |
 | World Press Freedom Index | Reporters Without Borders | count of abuses, survey of specialists | 2013–2026 | non-commercial, no changes* |
 | SDG Index | UN SDSN | statistics | 2000–2025 | CC BY-NC-ND 4.0* |

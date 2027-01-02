@@ -15,11 +15,12 @@
 | [Business Ready 2025: баллы по десяти темам](https://api.worldbank.org/v2/country/all/indicator/IC.BRE.BE.OS;IC.BRE.BI.OS;IC.BRE.BL.OS?format=json&source=2&per_page=30000&date=2000:2035) | a8bdeba28700a92b | json | 37 | 1000 |  | 1 | да |
 | [Обзор ООН по электронному правительству: индекс развития электронного правительства](https://data360api.worldbank.org/data360/data?DATABASE_ID=UN_EGDI&INDICATOR=UN_EGDI_EGDI) | 6f5af9b5969b86b7 | json | 118 | 2316 |  | 1 | да |
 | [Обзор открытости бюджетов: баллы и места по прозрачности бюджета](https://data360api.worldbank.org/data360/data?DATABASE_ID=IBP_OBS&INDICATOR=IBP_OBS_OBI) | 83d3b5f3c85b3c68 | json | 74 | 917 |  | 1 | да |
+| [Обзор открытости бюджетов 2025: баллы по прозрачности бюджета, таблица Factbase (GINC)](https://www.factbase.org/charts/ibp_obs_open_budget_index/) | 3bbd2aa9ad24126e | json | 33 | 81 |  | 1 | да |
 | [Свобода в мире: общие баллы и статус](https://data360api.worldbank.org/data360/data?DATABASE_ID=FH_FIW&INDICATOR=FH_FIW_TOTAL) | 77a4ea547ab68342 | json | 205 | 2748 |  | 1 | да |
-| [Всемирный индекс свободы прессы 2024](https://rsf.org/sites/default/files/import_classement/2024.csv) | 17d20eb94199b2bc | csv | 33 | 180 |  | 1 | да |
-| [Всемирный индекс свободы прессы 2014](https://rsf.org/sites/default/files/import_classement/2014.csv) | 5d00d4fbb09e99f2 | csv | 19 | 180 |  | 1 | да |
-| [Всемирный индекс свободы прессы 2017](https://rsf.org/sites/default/files/import_classement/2017.csv) | 261f789103358189 | csv | 21 | 180 |  | 1 | да |
 | [Всемирный индекс свободы прессы 2021](https://rsf.org/sites/default/files/import_classement/2021.csv) | 6fd895cf7520f28d | csv | 21 | 180 |  | 1 | да |
+| [Всемирный индекс свободы прессы 2014](https://rsf.org/sites/default/files/import_classement/2014.csv) | 5d00d4fbb09e99f2 | csv | 19 | 180 |  | 1 | да |
+| [Всемирный индекс свободы прессы 2024](https://rsf.org/sites/default/files/import_classement/2024.csv) | 17d20eb94199b2bc | csv | 33 | 180 |  | 1 | да |
+| [Всемирный индекс свободы прессы 2017](https://rsf.org/sites/default/files/import_classement/2017.csv) | 261f789103358189 | csv | 21 | 180 |  | 1 | да |
 | [Всемирный индекс свободы прессы 2023](https://rsf.org/sites/default/files/import_classement/2023.csv) | 674a51778641a92d | csv | 29 | 180 |  | 1 | да |
 | [Всемирный индекс свободы прессы 2026](https://rsf.org/sites/default/files/import_classement/2026.csv) | 65ec7bd9b9740e0f | csv | 26 | 180 |  | 1 | да |
 | [Всемирный индекс свободы прессы 2016](https://rsf.org/sites/default/files/import_classement/2016.csv) | 126158f7315a0eb0 | csv | 20 | 180 |  | 1 | да |

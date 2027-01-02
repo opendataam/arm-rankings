@@ -28,7 +28,7 @@ make snapshot
 | Every two years | E-Government Development Index (even years), Open Data Inventory (December of even years), Open Budget Index (odd years), Environmental Performance Index (even years) |
 | Irregularly | Logistics Performance Index, Business Ready, Travel and Tourism Development Index |
 
-The files of V-Dem and of the World Bank, Data360 included, keep their address: `make catalog fetch` finds the new version. Correct the version in `title` and the date in `released` then. The others get a new address with every edition:
+The files of V-Dem and of the World Bank, Data360 included, keep their address: `make catalog fetch` finds the new version. Correct the version in `title` and the date in `released` then. When Data360 has the Open Budget Index for 2025, take the line of Factbase out of `DOCUMENTS`, its file out of the catalogue and the rule for it out of `parsers/obs.py`: otherwise the later download wins, and the places of the publisher are lost. The others get a new address with every edition:
 
 1. Add a line to `DOCUMENTS` in `src/arm_rankings/config.py` with the new address and the date of release. Keep the old line: the previous edition stays in the database, and `v_observation_latest` takes every year from the newest one.
 2. Run `make catalog fetch build qc`. The header of the Human Development Index names the year of the place, and the sheets of the workbooks may be renamed; the parser stops if so.

@@ -6,7 +6,7 @@ Generated from the database by `make docs`; do not edit.
 
 ### `meta_document`
 
-Table, 33 rows. Documents: one table or one set of requests to an interface for a ranking and a release. The files of the Human Development Index and of GDP per capita hold other rankings as well.
+Table, 34 rows. Documents: one table or one set of requests to an interface for a ranking and a release. The files of the Human Development Index and of GDP per capita hold other rankings as well.
 
 | column | type | description |
 |---|---|---|
@@ -26,7 +26,7 @@ Table, 33 rows. Documents: one table or one set of requests to an interface for 
 
 ### `meta_document_file`
 
-Table, 33 rows. Editions: the files found under the address of a document over time.
+Table, 34 rows. Editions: the files found under the address of a document over time.
 
 | column | type | description |
 |---|---|---|
@@ -37,7 +37,7 @@ Table, 33 rows. Editions: the files found under the address of a document over t
 
 ### `meta_file`
 
-Table, 33 rows. Distinct downloaded files. One row is one content.
+Table, 34 rows. Distinct downloaded files. One row is one content.
 
 | column | type | description |
 |---|---|---|
@@ -60,7 +60,7 @@ Table, 3 rows. Languages of the database.
 
 ### `meta_parse`
 
-Table, 33 rows. How many values of the loaded indicators each file has, before anything is left out.
+Table, 34 rows. How many values of the loaded indicators each file has, before anything is left out.
 
 | column | type | description |
 |---|---|---|
@@ -70,7 +70,7 @@ Table, 33 rows. How many values of the loaded indicators each file has, before a
 
 ### `skipped_value`
 
-Table, 7 rows. Values deliberately not loaded.
+Table, 8 rows. Values deliberately not loaded.
 
 | column | type | description |
 |---|---|---|
@@ -155,7 +155,7 @@ Table, 25 rows. International rankings and indexes, and indicators by which coun
 
 ### `observation`
 
-Table, 119,980 rows. Scores and places of all countries. One row is one country in one year of one indicator in one file.
+Table, 120,061 rows. Scores and places of all countries. One row is one country in one year of one indicator in one file.
 
 | column | type | description |
 |---|---|---|
@@ -179,7 +179,7 @@ Table, 119,980 rows. Scores and places of all countries. One row is one country 
 
 ### `translation`
 
-Table, 352 rows. Translation memory used by the dimensions and titles.
+Table, 353 rows. Translation memory used by the dimensions and titles.
 
 | column | type | description |
 |---|---|---|
@@ -207,7 +207,7 @@ Table, 18 rows. Results of the quality checks of the build.
 
 ### `v_armenia`
 
-View, 634 rows. Armenia in all rankings. Read the place together with n_countries: a place also moves when the list grows or other countries change.
+View, 635 rows. Armenia in all rankings. Read the place together with n_countries: a place also moves when the list grows or other countries change.
 
 | column | type | description |
 |---|---|---|
@@ -240,7 +240,7 @@ View, 634 rows. Armenia in all rankings. Read the place together with n_countrie
 
 ### `v_observation`
 
-View, 119,980 rows. All scores and places with names in three languages. Values of replaced files are included: use v_observation_latest.
+View, 120,061 rows. All scores and places with names in three languages. Values of replaced files are included: use v_observation_latest.
 
 | column | type | description |
 |---|---|---|
@@ -287,7 +287,7 @@ View, 119,980 rows. All scores and places with names in three languages. Values 
 
 ### `v_observation_latest`
 
-View, 119,980 rows. One current value for each indicator, country and year, all of a year from one release: the starting point for analysis.
+View, 120,061 rows. One current value for each indicator, country and year, all of a year from one release: the starting point for analysis.
 
 | column | type | description |
 |---|---|---|
@@ -334,7 +334,7 @@ View, 119,980 rows. One current value for each indicator, country and year, all 
 
 ### `v_sources`
 
-View, 33 rows. Inventory of the sources: every edition of every document with its address, size and checksum.
+View, 34 rows. Inventory of the sources: every edition of every document with its address, size and checksum.
 
 | column | type | description |
 |---|---|---|
@@ -361,7 +361,7 @@ View, 33 rows. Inventory of the sources: every edition of every document with it
 
 ### `v_translation_required`
 
-View, 352 rows. Texts that must exist in three languages.
+View, 353 rows. Texts that must exist in three languages.
 
 | column | type | description |
 |---|---|---|

@@ -44,6 +44,7 @@ def data360(database: str, *indicators: str) -> dict:
 WGI = tuple(f"GOV_WGI_{code}.SC{bound}" for code in ("CC", "GE", "PV", "RL", "RQ", "VA") for bound in ("", "_LB", "_UB"))
 # the document of GDP per capita holds three more rankings of the World Development Indicators
 WDI = ("NY.GDP.PCAP.CD", "NY.GDP.PCAP.PP.CD", "NY.GDP.MKTP.KD.ZG", "SH.XPD.OOPC.CH.ZS", "EN.ATM.PM25.MC.M3")
+FACTBASE = "https://www.factbase.org/charts/ibp_obs_open_budget_index/"
 ODIN = "https://odin-aim.akroninc.net/api/api/client"  # the interface behind the tables of odin.opendatawatch.com
 LPI = tuple(f"LP.LPI.OVRL.{code}" for code in ("XQ", "XQ.LB", "XQ.UB", "RK", "RK.LB", "RK.UB"))
 B_READY = tuple(f"IC.BRE.{code}.OS" for code in ("BE", "BI", "BL", "DR", "FS", "IT", "LB", "MC", "TX", "US"))
@@ -85,6 +86,10 @@ DOCUMENTS = (
      "title": "UN E-Government Survey: E-Government Development Index"},
     {"ranking": "obs", "released": None, **data360("IBP_OBS", "IBP_OBS_OBI", "IBP_OBS_RANK"),
      "title": "Open Budget Survey: budget transparency scores and ranks"},
+    # The edition of 2025 is not in Data360 yet, and the site of the publisher refuses automated requests. Take this line off when
+    # Data360 has it: a later download of this page would replace the places of the publisher.
+    {"ranking": "obs", "ext": "json", "collector": "factbase", "released": None, "url": FACTBASE, "requests": (FACTBASE,), "page_url": FACTBASE,
+     "title": "Open Budget Survey 2025: budget transparency scores, table of Factbase (GINC)"},
     {"ranking": "fiw", "released": None, **data360("FH_FIW", "FH_FIW_TOTAL", "FH_FIW_STATUS"),
      "title": "Freedom in the World: total scores and status"},
     *({"ranking": "rsf", "ext": "csv", "released": None, "url": f"{RSF}/{year}.csv", "page_url": f"https://rsf.org/en/index?year={year}",

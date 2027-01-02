@@ -1,10 +1,11 @@
-"""Sources that are not one file: the two APIs of the World Bank and the one of the Open Data Inventory.
+"""Sources that are not one file: the two APIs of the World Bank, the one of the Open Data Inventory and the charts of Factbase.
 
 A collector returns the bytes of one JSON file with the published values as they are. What changes without a change of the data (the date
 of the last update of a database with thousands of other indicators) is left out, so an unchanged source gives an identical file.
 """
 
 import json
+import re
 
 from .http import Client
 
@@ -74,4 +75,19 @@ def collect_odin(client: Client, document: dict) -> bytes:
     return ('{"rows": [\n' + ",\n".join(lines) + "\n]}\n").encode("utf-8")
 
 
-COLLECTORS = {"world_bank": collect_world_bank, "data360": collect_data360, "odin": collect_odin}
+def collect_factbase(client: Client, document: dict) -> bytes:
+    """A chart of Factbase keeps its whole table in the page. One line for each country and year with a value: code, name, year, value."""
+    found = re.findall(r'<script type="application/json" id="metricData">(.+?)</script>', client.get(document["requests"][0]).text, re.DOTALL)
+    if len(found) != 1:
+        raise ValueError(f"The page of Factbase has {len(found)} tables instead of one")
+    table = json.loads(found[0])
+    rows = [[country["code"], country["name"], year, value] for country in table["countries"]
+            for year, value in zip(table["years"], country["values"], strict=True) if value is not None]
+    if not rows:
+        raise ValueError("The table of Factbase has no values")
+    lines = [json.dumps(row, ensure_ascii=False) for row in sorted(rows)]
+    head = json.dumps({"metric": table["slug"], "name": table["name"], "source": table["source"]}, ensure_ascii=False)
+    return (head[:-1] + ', "rows": [\n' + ",\n".join(lines) + "\n]}\n").encode("utf-8")
+
+
+COLLECTORS = {"world_bank": collect_world_bank, "data360": collect_data360, "odin": collect_odin, "factbase": collect_factbase}

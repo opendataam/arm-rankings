@@ -18,8 +18,10 @@ the schema; data snapshots are published separately under the tags `data-YYYY-MM
 - Column `dim_indicator.unit` for indicators that are not a score, also in the views; `scale_min` and `scale_max` are `NULL` where there is no limit.
 - Column `dim_indicator.lower_is_better`, also in the views: the computed places follow it.
 - A last year that most countries have not reported yet is left out of the World Bank indicators and counted in `skipped_value`.
+- Open Budget Index of 2025: the scores of 81 countries from Factbase (GINC), which republishes the table of the survey. Its places are computed here.
 - Columns `dim_ranking.release`, `dim_ranking.computes_place`, `dim_indicator.break_year` and `observation.category`, the last two and `release` also in the views.
 
 ### Changed
 
+- `v_armenia.is_rank_comparable` is false also for a list more than 25 % longer than the last one.
 - `rank` of `v_observation`, `v_observation_latest` and `v_armenia` is empty where the publisher gives no place and none may be computed.

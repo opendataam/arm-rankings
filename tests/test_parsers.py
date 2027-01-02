@@ -6,7 +6,7 @@ import pytest
 from conftest import GII, VDEM, WHR, api_answer, workbook
 from openpyxl import Workbook
 
-from arm_rankings.collectors import collect_data360, collect_odin, collect_world_bank
+from arm_rankings.collectors import collect_data360, collect_factbase, collect_odin, collect_world_bank
 from arm_rankings.parsers import PARSERS, LayoutError
 from arm_rankings.parsers.common import STRICT, number, open_workbook, whole
 from arm_rankings.parsers.cpi import HEADER, SHEET
@@ -207,6 +207,21 @@ def test_a_breakdown_or_a_second_value_of_data360_is_an_error():
         collect_data360(Pages([record("ARM", "2024", "0.8", SEX="F")]), document)
     with pytest.raises(ValueError, match="two values"):
         collect_data360(Pages([record("ARM", "2024", "0.8"), record("ARM", "2024", "0.9")]), document)
+
+
+FACTBASE = """<p>Budget</p><script type="application/json" id="metricData">{"slug": "obi", "name": "Open Budget Index", "source": "IBP",
+"years": [2023, 2024, 2025], "countries": [{"code": "JOR", "name": "Jordan", "values": [59.8, null, 62.37]}, {"code": "ARM", "name": "Armenia", "values": [60.08, null, 62.84]}]}</script>"""
+
+
+def test_factbase_gives_only_the_edition_that_data360_does_not_have():
+    page = lambda text: type("Site", (), {"get": lambda _, url: type("Answer", (), {"text": text})()})()
+    document = {"requests": ("https://example.test/charts/obi/",)}
+    parsed = PARSERS["obs"](collect_factbase(page(FACTBASE), document))
+    assert [(value["source_code"], value["data_year"], value["score"], value.get("rank_published")) for value in parsed.values] == [
+        ("ARM", 2025, 62.84, None), ("JOR", 2025, 62.37, None)]
+    assert parsed.n_source == 4 and sum(parsed.skipped.values()) == 2
+    with pytest.raises(ValueError, match="0 tables"):
+        collect_factbase(page("<p>Budget</p>"), document)
 
 
 RSF_OLD = "\ufeffYear (N);ISO;Rank N;Score N;Rank N-1;FR_country;EN_country\r\n2021;ARM;63;71,17;61;Arménie;Armenia\r\n"
