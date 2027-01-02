@@ -2,7 +2,7 @@
 
 **English** | [Հայերեն](README.hy.md) | [Русский](README.ru.md)
 
-A reproducible collector, source archive and trilingual [DuckDB](https://duckdb.org/) database of sixteen international rankings. Ten of them have an open licence and are in the releases; six allow non-commercial use only, and the collector gets them for a database of your own. It keeps the scores and places of all countries, not of Armenia alone, so that a place can be checked and compared.
+A reproducible collector, source archive and trilingual [DuckDB](https://duckdb.org/) database of twenty-five international rankings. Nineteen of them have an open licence and are in the releases; six allow non-commercial use only, and the collector gets them for a database of your own. It keeps the scores and places of all countries, not of Armenia alone, so that a place can be checked and compared.
 
 | Ranking | Publisher | Based on | Years of the data | Licence of the publisher |
 |---|---|---|---|---|
@@ -16,6 +16,15 @@ A reproducible collector, source archive and trilingual [DuckDB](https://duckdb.
 | Statistical Performance Indicators | World Bank | statistics | 2016–2024 | CC BY 4.0 |
 | Business Ready (B-READY), ten topics | World Bank | laws, services, survey of firms | 2025 | CC BY 4.0 |
 | E-Government Development Index | United Nations | statistics and assessment of sites | 2003–2024, twelve editions | CC BY 4.0 |
+| GDP per capita, nominal and PPP | World Bank | statistics | 1990–2025 | CC BY 4.0 |
+| GDP growth | World Bank | statistics | 1990–2025 | CC BY 4.0 |
+| Human Capital Index Plus (HCI+) | World Bank | statistics | 2010, 2015, 2020, 2025 | CC BY 4.0 |
+| Out-of-pocket payments for health | World Bank, WHO data | statistics | 2000–2023 | CC BY 4.0 |
+| Fine particles PM2.5 in the air | World Bank, Global Burden of Disease | estimates | 1990–2023 | CC BY 4.0 |
+| Gender Inequality Index | UNDP | statistics | 1990–2025 | CC BY 3.0 IGO |
+| Life expectancy at birth | UNDP | statistics | 1990–2025 | CC BY 3.0 IGO |
+| INFORM Risk Index | European Commission, INFORM | mixed | 2016–2025 | CC BY 4.0 |
+| Open Data Inventory (ODIN) | Open Data Watch | assessors | 2015–2026 | CC BY 4.0 |
 | Open Budget Index | International Budget Partnership | experts | 2006–2023, nine editions | non-commercial, educational* |
 | Freedom in the World, score and status | Freedom House | experts | 2012–2025 | non-commercial* |
 | World Press Freedom Index | Reporters Without Borders | count of abuses, survey of specialists | 2013–2026 | non-commercial, no changes* |
@@ -23,17 +32,17 @@ A reproducible collector, source archive and trilingual [DuckDB](https://duckdb.
 | Environmental Performance Index | Yale and Columbia universities | statistics | 2026 | CC BY-NC-SA 4.0* |
 | Travel and Tourism Development Index | World Economic Forum | statistics and survey | 2019, 2021, 2024 | CC BY-NC-ND 4.0* |
 
-\* Neither in git nor in a release: `make catalog fetch build` downloads them from the publishers. The figures below are for the ten open rankings.
+\* Neither in git nor in a release: `make catalog fetch build` downloads them from the publishers. The figures below are for the nineteen open rankings.
 
 <!-- stats:start -->
 | Figure | Value |
 |---|---|
-| Collected on | 2026-12-31 |
-| Source files | 10 |
-| Rankings | 10 |
-| Indicators | 26 |
-| Countries and territories | 221 |
-| Scores with places | 59,694 |
+| Collected on | 2027-01-02 |
+| Source files | 14 |
+| Rankings | 19 |
+| Indicators | 36 |
+| Countries and territories | 229 |
+| Scores with places | 108,691 |
 | Years of the data | 1990–2026 |
 | Quality checks | 13 OK, 5 WARN |
 <!-- stats:end -->
@@ -46,8 +55,8 @@ The database, the Parquet files and the source archive are attached to every [re
 git clone https://github.com/opendataam/arm-rankings.git
 cd arm-rankings
 make install     # Python 3.12 environment, needs uv
-make build       # the ten open rankings from the files in data/raw, without the network
-make catalog fetch build    # all sixteen, the files are downloaded from the publishers
+make build       # the nineteen open rankings from the files in data/raw, without the network
+make catalog fetch build    # all twenty-five, the files are downloaded from the publishers
 make download    # or the database of the latest release, without V-Dem
 ```
 

@@ -12,7 +12,7 @@
     "original_filename": "2020.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "e89ebb3d577af2c3"
     ],
@@ -32,7 +32,7 @@
     "original_filename": "2019.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "66743dc69f9695e7"
     ],
@@ -52,7 +52,7 @@
     "original_filename": "2017.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "261f789103358189"
     ],
@@ -76,7 +76,7 @@
     "original_filename": "obs.json",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "83d3b5f3c85b3c68"
     ],
@@ -96,7 +96,7 @@
     "original_filename": "HDR26_Composite_indices_complete_time_series.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T19:22:49+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "87a62b603feb8646"
     ],
@@ -116,7 +116,7 @@
     "original_filename": "WHR26_Data_Figure_2.1.xlsx",
     "is_listed": true,
     "first_seen_at": "2026-12-30T19:22:49+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "576e382655cec3ae"
     ],
@@ -139,12 +139,32 @@
     "original_filename": "ttdi.json",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "edca84d7b8627282"
     ],
     "etag": null,
     "last_modified": null
+  },
+  {
+    "document_id": "doc_1cd6be6ceba8",
+    "ranking": "hcip",
+    "ext": "csv",
+    "released": "2026-10-30",
+    "url": "https://datacatalogfiles.worldbank.org/ddh-published/0067030/DR0096251/hci_plus_index_panel.csv",
+    "page_url": "https://datacatalog.worldbank.org/search/dataset/0067030",
+    "title": "Human Capital Index Plus: scores and their components",
+    "collector": null,
+    "lang": "en",
+    "original_filename": "hci_plus_index_panel.csv",
+    "is_listed": true,
+    "first_seen_at": "2027-01-02T10:53:37+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
+    "file_ids": [
+      "73a99a57c86b47ae"
+    ],
+    "etag": "\"0x8DF368E13724F43\"",
+    "last_modified": "Fri, 30 Oct 2026 13:59:54 GMT"
   },
   {
     "document_id": "doc_27e5684aa1c0",
@@ -162,9 +182,33 @@
     "original_filename": "egdi.json",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "6f5af9b5969b86b7"
+    ],
+    "etag": null,
+    "last_modified": null
+  },
+  {
+    "document_id": "doc_296376f3e130",
+    "ranking": "gdp",
+    "released": null,
+    "ext": "json",
+    "collector": "world_bank",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD;NY.GDP.PCAP.PP.CD;NY.GDP.MKTP.KD.ZG?format=json&source=2&per_page=30000&date=1990:2035",
+    "requests": [
+      "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD;NY.GDP.PCAP.PP.CD;NY.GDP.MKTP.KD.ZG?format=json&source=2&per_page=30000&date=1990:2035",
+      "https://api.worldbank.org/v2/country/all/indicator/SH.XPD.OOPC.CH.ZS;EN.ATM.PM25.MC.M3?format=json&source=2&per_page=30000&date=1990:2035"
+    ],
+    "page_url": "https://datacatalog.worldbank.org/search/dataset/0037712",
+    "title": "World Development Indicators: GDP per capita and its growth, payments for health, air pollution",
+    "lang": "en",
+    "original_filename": "gdp.json",
+    "is_listed": true,
+    "first_seen_at": "2027-01-02T10:50:41+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
+    "file_ids": [
+      "8ed841a9cc283644"
     ],
     "etag": null,
     "last_modified": null
@@ -182,7 +226,7 @@
     "original_filename": "database_2026.xlsx",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "ac34ef41945cf3cb"
     ],
@@ -205,7 +249,7 @@
     "original_filename": "spi.json",
     "is_listed": true,
     "first_seen_at": "2026-12-30T19:22:49+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "008653a794df3043"
     ],
@@ -225,7 +269,7 @@
     "original_filename": "CPI2025_Results.xlsx",
     "is_listed": true,
     "first_seen_at": "2026-12-30T19:22:49+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "543a2ad438c4ba9a"
     ],
@@ -245,7 +289,7 @@
     "original_filename": "2014.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "5d00d4fbb09e99f2"
     ],
@@ -269,9 +313,32 @@
     "original_filename": "lpi.json",
     "is_listed": true,
     "first_seen_at": "2026-12-30T19:25:01+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "24827fd10b44eb9e"
+    ],
+    "etag": null,
+    "last_modified": null
+  },
+  {
+    "document_id": "doc_4c3351db425d",
+    "ranking": "odin",
+    "ext": "json",
+    "collector": "odin",
+    "released": "2026-12-09",
+    "url": "https://odin-aim.akroninc.net/api/api/client/GetRanking",
+    "requests": [
+      "https://odin-aim.akroninc.net/api/api/client"
+    ],
+    "page_url": "https://odin.opendatawatch.com/rankings",
+    "title": "Open Data Inventory: overall scores and ranks of all editions",
+    "lang": "en",
+    "original_filename": "odin.json",
+    "is_listed": true,
+    "first_seen_at": "2027-01-02T10:50:41+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
+    "file_ids": [
+      "4b14d34abad8bbe2"
     ],
     "etag": null,
     "last_modified": null
@@ -289,7 +356,7 @@
     "original_filename": "2024.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "17d20eb94199b2bc"
     ],
@@ -309,7 +376,7 @@
     "original_filename": "2021.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "6fd895cf7520f28d"
     ],
@@ -329,7 +396,7 @@
     "original_filename": "liberal-democracy-index.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T19:22:49+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "b9c23fc8e55f132b"
     ],
@@ -355,7 +422,7 @@
     "original_filename": "bready.json",
     "is_listed": true,
     "first_seen_at": "2026-12-30T19:25:01+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "a8bdeba28700a92b"
     ],
@@ -375,7 +442,7 @@
     "original_filename": "2023.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "674a51778641a92d"
     ],
@@ -395,7 +462,7 @@
     "original_filename": "2026.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "65ec7bd9b9740e0f"
     ],
@@ -415,7 +482,7 @@
     "original_filename": "model_pageone_2026.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T19:22:49+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "263b96c582e1bfb6"
     ],
@@ -435,7 +502,7 @@
     "original_filename": "epi2026results2026-07-07.xlsx",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "1f8dcceb4f7dc381"
     ],
@@ -455,7 +522,7 @@
     "original_filename": "2016.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "126158f7315a0eb0"
     ],
@@ -475,7 +542,7 @@
     "original_filename": "2025.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "22c147218f321dff"
     ],
@@ -495,12 +562,35 @@
     "original_filename": "2013.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "044c0ba0bc21f28b"
     ],
     "etag": "\"488f-5ded05117ba52\"",
     "last_modified": "Thu, 12 May 2022 13:12:58 GMT"
+  },
+  {
+    "document_id": "doc_d39fc0ce7966",
+    "ranking": "inform",
+    "released": null,
+    "ext": "json",
+    "collector": "data360",
+    "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=DRMKC_INFORM&INDICATOR=INFORM_OVRL",
+    "requests": [
+      "https://data360api.worldbank.org/data360/data?DATABASE_ID=DRMKC_INFORM&INDICATOR=INFORM_OVRL"
+    ],
+    "page_url": "https://data360.worldbank.org/en/dataset/DRMKC_INFORM",
+    "title": "INFORM Risk Index: overall scores",
+    "lang": "en",
+    "original_filename": "inform.json",
+    "is_listed": true,
+    "first_seen_at": "2027-01-02T10:50:41+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
+    "file_ids": [
+      "080961f2697a8ad6"
+    ],
+    "etag": null,
+    "last_modified": null
   },
   {
     "document_id": "doc_d6d483476810",
@@ -519,7 +609,7 @@
     "original_filename": "fiw.json",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "77a4ea547ab68342"
     ],
@@ -539,7 +629,7 @@
     "original_filename": "2022.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "9c8200ea1027e67f"
     ],
@@ -559,7 +649,7 @@
     "original_filename": "2018.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "6cb7f30d4eb56d59"
     ],
@@ -579,7 +669,7 @@
     "original_filename": "2015.csv",
     "is_listed": true,
     "first_seen_at": "2026-12-30T22:23:00+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "cddf973cc7a04ce9"
     ],
@@ -607,7 +697,7 @@
     "original_filename": "wgi.json",
     "is_listed": true,
     "first_seen_at": "2026-12-30T19:25:01+00:00",
-    "last_seen_at": "2026-12-30T22:23:00+00:00",
+    "last_seen_at": "2027-01-02T10:53:37+00:00",
     "file_ids": [
       "b5c4f538a648aac8"
     ],

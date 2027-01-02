@@ -1,34 +1,44 @@
-indicator_code,ranking_code,position,name_en,scale_min,scale_max,margin_level,break_year
-hdi,hdi,1,Human Development Index,0,1,,
-cpi,cpi,2,Corruption Perceptions Index,0,100,90,
-gii,gii,3,Global Innovation Index,0,100,,
-gii_inputs,gii,4,Innovation inputs,0,100,,
-gii_outputs,gii,5,Innovation outputs,0,100,,
-wgi_cc,wgi,6,Control of corruption,0,100,90,
-wgi_ge,wgi,7,Government effectiveness,0,100,90,
-wgi_pv,wgi,8,Political stability and absence of violence,0,100,90,
-wgi_rl,wgi,9,Rule of law,0,100,90,
-wgi_rq,wgi,10,Regulatory quality,0,100,90,
-wgi_va,wgi,11,Voice and accountability,0,100,90,
-whr,whr,12,Life evaluation,0,10,95,
-vdem_libdem,vdem,13,Liberal Democracy Index,0,1,,
-lpi,lpi,14,Logistics Performance Index,1,5,,
-spi,spi,15,Statistical Performance Indicators,0,100,,
-bready_be,bready,16,Business entry,0,100,,
-bready_bl,bready,17,Business location,0,100,,
-bready_us,bready,18,Utility services,0,100,,
-bready_lb,bready,19,Labor,0,100,,
-bready_fs,bready,20,Financial services,0,100,,
-bready_it,bready,21,International trade,0,100,,
-bready_tx,bready,22,Taxation,0,100,,
-bready_dr,bready,23,Dispute resolution,0,100,,
-bready_mc,bready,24,Market competition,0,100,,
-bready_bi,bready,25,Business insolvency,0,100,,
-egdi,egdi,26,E-Government Development Index,0,1,,
-obs,obs,27,Open Budget Index,0,100,,
-fiw,fiw,28,Freedom in the World,-4,100,,
-rsf,rsf,29,World Press Freedom Index,0,100,,2022
-sdg,sdg,30,SDG Index,0,100,,
-epi,epi,31,Environmental Performance Index,0,100,,
-epi_change,epi,32,Change of the environmental score over ten years,-100,100,,
-ttdi,ttdi,33,Travel and Tourism Development Index,1,7,,
+indicator_code,ranking_code,position,name_en,scale_min,scale_max,margin_level,break_year,unit,lower_is_better
+hdi,hdi,1,Human Development Index,0,1,,,,0
+cpi,cpi,2,Corruption Perceptions Index,0,100,90,,,0
+gii,gii,3,Global Innovation Index,0,100,,,,0
+gii_inputs,gii,4,Innovation inputs,0,100,,,,0
+gii_outputs,gii,5,Innovation outputs,0,100,,,,0
+wgi_cc,wgi,6,Control of corruption,0,100,90,,,0
+wgi_ge,wgi,7,Government effectiveness,0,100,90,,,0
+wgi_pv,wgi,8,Political stability and absence of violence,0,100,90,,,0
+wgi_rl,wgi,9,Rule of law,0,100,90,,,0
+wgi_rq,wgi,10,Regulatory quality,0,100,90,,,0
+wgi_va,wgi,11,Voice and accountability,0,100,90,,,0
+whr,whr,12,Life evaluation,0,10,95,,,0
+vdem_libdem,vdem,13,Liberal Democracy Index,0,1,,,,0
+lpi,lpi,14,Logistics Performance Index,1,5,,,,0
+spi,spi,15,Statistical Performance Indicators,0,100,,,,0
+bready_be,bready,16,Business entry,0,100,,,,0
+bready_bl,bready,17,Business location,0,100,,,,0
+bready_us,bready,18,Utility services,0,100,,,,0
+bready_lb,bready,19,Labor,0,100,,,,0
+bready_fs,bready,20,Financial services,0,100,,,,0
+bready_it,bready,21,International trade,0,100,,,,0
+bready_tx,bready,22,Taxation,0,100,,,,0
+bready_dr,bready,23,Dispute resolution,0,100,,,,0
+bready_mc,bready,24,Market competition,0,100,,,,0
+bready_bi,bready,25,Business insolvency,0,100,,,,0
+egdi,egdi,26,E-Government Development Index,0,1,,,,0
+obs,obs,27,Open Budget Index,0,100,,,,0
+fiw,fiw,28,Freedom in the World,-4,100,,,,0
+rsf,rsf,29,World Press Freedom Index,0,100,,2022,,0
+sdg,sdg,30,SDG Index,0,100,,,,0
+epi,epi,31,Environmental Performance Index,0,100,,,,0
+epi_change,epi,32,Change of the environmental score over ten years,-100,100,,,,0
+ttdi,ttdi,33,Travel and Tourism Development Index,1,7,,,,0
+gdp_nominal,gdp,34,"GDP per capita, nominal",0,,,,usd,0
+gdp_ppp,gdp,35,"GDP per capita, PPP",0,,,,intl_usd,0
+gender,gender,36,Gender Inequality Index,0,1,,,,1
+life,life,37,Life expectancy at birth,0,,,,years,0
+growth,growth,38,GDP growth,,,,,percent,0
+hcip,hcip,39,Human Capital Index Plus (HCI+),0,325,,,,0
+oop,oop,40,Out-of-pocket payments for health,0,100,,,percent,1
+pm25,pm25,41,Fine particles PM2.5 in the air,0,,,,ug_m3,1
+inform,inform,42,INFORM Risk Index,0,10,,,,1
+odin,odin,43,Open Data Inventory (ODIN),0,100,,,,0

@@ -18,14 +18,20 @@ Every column is described in the [data dictionary](../data_dictionary.md).
 
 One row of `observation` is one country in one year of one indicator in one file; `source_ref` names the cell, the line or the record it was read from. `v_observation_latest` takes each year of an indicator from one release as a whole, so places of two releases never stand side by side.
 
-Countries have ISO 3166-1 alpha-3 codes. Kosovo is `XKX`. Territories without a code, which some rankings list separately, have codes of this project: `X_NORTHERN_CYPRUS`, `X_SOMALILAND`, `X_ZANZIBAR`, `X_WEST_BANK`, `X_GAZA`. A name is not a statement on the status of a territory.
+Countries have ISO 3166-1 alpha-3 codes. Kosovo is `XKX`, and the Channel Islands, which the World Bank gives as one entry, are `CHI`. Territories without a code, which some rankings list separately, have codes of this project: `X_NORTHERN_CYPRUS`, `X_SOMALILAND`, `X_ZANZIBAR`, `X_WEST_BANK`, `X_GAZA`. A name is not a statement on the status of a territory.
 
 ## Year of the data and year of the edition
 
 `data_year` is the year the source gives to the value. `edition_year` is the year of the report that printed it: the World Happiness Report 2026 describes the three years that end with 2025, and Freedom in the World 2026 describes 2025. `dim_indicator.break_year` is the first year of the present method when the publisher warns that earlier years are not comparable. `dim_ranking.series_kind` says how the past years should be read:
 
 - `editions`: each year is as printed in its own edition (corruption, innovation, happiness, logistics, B-READY, e-government, open budget, freedom, press freedom, environment);
-- `revised`: the publisher recalculates the whole series in every release (human development, governance, democracy, statistics, sustainable development, tourism). `edition_year` is `NULL`, and the places of past years differ from those in old reports.
+- `revised`: the publisher recalculates the whole series in every release (human development, governance, democracy, statistics, sustainable development, tourism, GDP and the other indicators of the World Bank, human capital, gender inequality, life expectancy, risk). `edition_year` is `NULL`, and the places of past years differ from those in old reports.
+
+## Scores and amounts
+
+`score` is a point on the scale of the indicator, from `scale_min` to `scale_max`. An indicator that is not a score has a `unit`: `usd`, `intl_usd`, `years`, `percent` or `ug_m3`, and an empty end of the scale where there is no limit. For a score `unit` is `NULL`.
+
+A higher value is usually better. Where `lower_is_better` is true the first place has the lowest value: gender inequality, out-of-pocket payments for health, PM2.5 and risk.
 
 ## Places
 

@@ -8,7 +8,7 @@
 
 | Рейтинг | Откуда взят | Формат | Что читается |
 |---|---|---|---|
-| [Индекс человеческого развития](https://hdr.undp.org/data-center/documentation-and-downloads) | ПРООН, полный ряд из доклада 2026 года | CSV, Windows-1252 | `hdi_1990`–`hdi_2025` и место последнего года |
+| [Индекс человеческого развития](https://hdr.undp.org/data-center/documentation-and-downloads) | ПРООН, полный ряд из доклада 2026 года | CSV, Windows-1252 | `hdi_1990`–`hdi_2025` и место последнего года; `gii_…` с местом, индекс гендерного неравенства; `le_…`, продолжительность жизни |
 | [Индекс восприятия коррупции](https://www.transparency.org/en/cpi/2025) | Transparency International, результаты 2025 года | XLSX | лист `CPI Historical`: балл, место, границы |
 | [Глобальный инновационный индекс](https://www.wipo.int/gii-ranking/en/) | ВОИС, данные страниц рейтинга | CSV | общий индекс, условия, результаты: балл, место, границы места |
 | [Всемирные показатели качества управления](https://www.worldbank.org/en/publication/worldwide-governance-indicators) | API Всемирного банка, источник 3 | JSON | шесть баллов от 0 до 100 и их границы |
@@ -24,6 +24,10 @@
 | [Индекс целей устойчивого развития](https://dashboards.sdgindex.org/downloads) | SDSN, база доклада 2026 года | XLSX | листы `Backdated SDG Index` и `Backdated - Ranks over time`: балл, место |
 | [Индекс экологической эффективности](https://epi.yale.edu/2026/downloads) | Йельский университет, результаты 2026 года | XLSX | лист `data`: балл, место, изменение балла за десять лет |
 | [Индекс развития путешествий и туризма](https://data360.worldbank.org/en/dataset/WEF_TTDI) | Data360, данные Всемирного экономического форума | JSON | балл и место |
+| [ВВП на душу населения](https://data.worldbank.org/indicator/NY.GDP.PCAP.CD) | API Всемирного банка, источник 2 | JSON | номинальное значение и по ППС, в текущих долларах; в том же файле рост ВВП, платежи за здоровье и PM2.5 |
+| [Индекс человеческого капитала](https://datacatalog.worldbank.org/search/dataset/0067030) | Всемирный банк, каталог данных | CSV | `hcip_mf`, для обоих полов вместе |
+| [Индекс риска INFORM](https://data360.worldbank.org/en/dataset/DRMKC_INFORM) | Data360, данные Европейской комиссии | JSON | балл |
+| [Индекс открытых данных](https://odin.opendatawatch.com/rankings) | Open Data Watch, интерфейс таблиц его сайта | JSON | общий балл и место всех выпусков |
 
 ## Рейтинги для некоммерческого использования
 

@@ -9,6 +9,7 @@ FIELDS = {
     "egdi": {"UN_EGDI_EGDI 0_TO_1": ("egdi", "score")},
     "obs": {"IBP_OBS_OBI 0_TO_100": ("obs", "score"), "IBP_OBS_RANK RANK": ("obs", "rank_published")},
     "fiw": {"FH_FIW_TOTAL 0_TO_100": ("fiw", "score"), "FH_FIW_STATUS CAT": ("fiw", "category")},
+    "inform": {"INFORM_OVRL 0_TO_10": ("inform", "score")},
     "ttdi": {"WEF_TTDI_TTDI SCORE": ("ttdi", "score"), "WEF_TTDI_TTDI RANK": ("ttdi", "rank_published")},
 }
 REPEATED = {"WEF_TTDI_TTDI IX"}  # the score once more under another name of the unit

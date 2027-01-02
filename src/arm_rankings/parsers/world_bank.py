@@ -1,6 +1,7 @@
 """Answers of the World Bank API collected by collectors.collect_world_bank."""
 
 import json
+from collections import Counter
 
 from .common import LayoutError, Parsed, number, whole
 
@@ -10,8 +11,25 @@ FIELDS = {
     "lpi": {"LP.LPI.OVRL.XQ": ("lpi", "score"), "LP.LPI.OVRL.XQ.LB": ("lpi", "score_lower"), "LP.LPI.OVRL.XQ.UB": ("lpi", "score_upper"),
             "LP.LPI.OVRL.RK": ("lpi", "rank_published"), "LP.LPI.OVRL.RK.LB": ("lpi", "rank_lower"), "LP.LPI.OVRL.RK.UB": ("lpi", "rank_upper")},
     "spi": {"IQ.SPI.OVRL": ("spi", "score")},
+    "gdp": {"NY.GDP.PCAP.CD": ("gdp_nominal", "score"), "NY.GDP.PCAP.PP.CD": ("gdp_ppp", "score"), "NY.GDP.MKTP.KD.ZG": ("growth", "score"),
+            "SH.XPD.OOPC.CH.ZS": ("oop", "score"), "EN.ATM.PM25.MC.M3": ("pm25", "score")},
     "bready": {f"IC.BRE.{code}.OS": (f"bready_{code.lower()}", "score") for code in ("BE", "BI", "BL", "DR", "FS", "IT", "LB", "MC", "TX", "US")},
 }
+
+
+def without_unfinished_years(parsed: Parsed) -> Parsed:
+    """A last year with less than half of the lines of the year before it is still being filled in: no place can be counted from it."""
+    lines = Counter((value["indicator_code"], value["data_year"]) for value in parsed.values)
+    years = {}
+    for indicator, year in sorted(lines):
+        years.setdefault(indicator, []).append(year)
+    unfinished = {(indicator, known[-1]) for indicator, known in years.items()
+                  if len(known) > 1 and lines[indicator, known[-1]] * 2 < lines[indicator, known[-2]]}
+    kept = [value for value in parsed.values if (value["indicator_code"], value["data_year"]) not in unfinished]
+    if unfinished:
+        parsed.skipped["last year, which most countries have not reported yet"] += len(parsed.values) - len(kept)
+    parsed.values = kept
+    return parsed
 
 
 def parser(ranking: str):
@@ -31,6 +49,6 @@ def parser(ranking: str):
                 if "score" not in record:
                     raise LayoutError(f"{where}: {indicator} has {sorted(record)} without a score")
                 parsed.add(indicator, code, name, int(year), where, **record)
-        return parsed
+        return without_unfinished_years(parsed)
 
     return parse

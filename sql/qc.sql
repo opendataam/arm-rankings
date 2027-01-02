@@ -15,7 +15,9 @@ FROM meta_document WHERE NOT is_listed;
 INSERT INTO qc_summary
 SELECT 'indicators_present', if(count(*) = 0, 'OK', 'ERROR'),
        if(count(*) = 0, 'every indicator has values', 'no values: ' || string_agg(indicator_code, ', ' ORDER BY position))
-FROM dim_indicator i ANTI JOIN observation o USING (indicator_code) WHERE i.ranking_code IN (SELECT ranking_code FROM meta_document);
+FROM dim_indicator i ANTI JOIN observation o USING (indicator_code)
+-- the parser of a file with several rankings checks itself that none of them is missing
+WHERE i.ranking_code IN (SELECT ranking_code FROM meta_document);
 
 INSERT INTO qc_summary
 SELECT 'values_accounted', if(count(*) FILTER (WHERE n_source_values <> n_loaded + n_skipped) = 0, 'OK', 'ERROR'),

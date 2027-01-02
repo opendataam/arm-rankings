@@ -22,9 +22,10 @@ make snapshot
 | February | Corruption Perceptions Index |
 | March | World Happiness Report, a new version of V-Dem, Freedom in the World |
 | May, June | World Press Freedom Index, SDG Index |
+| July, revised during the year | GDP per capita and growth, out-of-pocket payments for health, PM2.5 |
 | September | Worldwide Governance Indicators, Global Innovation Index |
-| Once a year, no fixed month | Human Development Index (4 December in 2026), Statistical Performance Indicators |
-| Every two years | E-Government Development Index (even years), Open Budget Index (odd years), Environmental Performance Index (even years) |
+| Once a year, no fixed month | Human Development Index with gender inequality and life expectancy (4 December in 2026), INFORM Risk Index, Statistical Performance Indicators |
+| Every two years | E-Government Development Index (even years), Open Data Inventory (December of even years), Open Budget Index (odd years), Environmental Performance Index (even years) |
 | Irregularly | Logistics Performance Index, Business Ready, Travel and Tourism Development Index |
 
 The files of V-Dem and of the World Bank, Data360 included, keep their address: `make catalog fetch` finds the new version. Correct the version in `title` and the date in `released` then. The others get a new address with every edition:

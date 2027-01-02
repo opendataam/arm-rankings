@@ -6,15 +6,15 @@ Generated from the database by `make docs`; do not edit.
 
 ### `meta_document`
 
-Table, 29 rows. Documents: one table or one set of requests to an interface for each ranking and release.
+Table, 33 rows. Documents: one table or one set of requests to an interface for a ranking and a release. The files of the Human Development Index and of GDP per capita hold other rankings as well.
 
 | column | type | description |
 |---|---|---|
 | `document_id` | VARCHAR | Stable identifier derived from the address. |
-| `ranking_code` | VARCHAR | Ranking. |
-| `url` | VARCHAR | Address of the file, for the APIs of the World Bank the first of several requests. |
+| `ranking_code` | VARCHAR | Ranking, the main one when the file holds several. |
+| `url` | VARCHAR | Address of the file, for an API the first of several requests. |
 | `page_url` | VARCHAR | Page of the publisher about the data. |
-| `original_filename` | VARCHAR | File name in the address, a name of this project for the APIs of the World Bank. |
+| `original_filename` | VARCHAR | File name in the address, a name of this project for an API. |
 | `released` | DATE | Day of the release, NULL when it is not established. |
 | `title_source` | VARCHAR | Title given by this project after the name of the publication. |
 | `title_hy` | VARCHAR | Title in Armenian. |
@@ -26,7 +26,7 @@ Table, 29 rows. Documents: one table or one set of requests to an interface for 
 
 ### `meta_document_file`
 
-Table, 29 rows. Editions: the files found under the address of a document over time.
+Table, 33 rows. Editions: the files found under the address of a document over time.
 
 | column | type | description |
 |---|---|---|
@@ -37,7 +37,7 @@ Table, 29 rows. Editions: the files found under the address of a document over t
 
 ### `meta_file`
 
-Table, 29 rows. Distinct downloaded files. One row is one content.
+Table, 33 rows. Distinct downloaded files. One row is one content.
 
 | column | type | description |
 |---|---|---|
@@ -60,7 +60,7 @@ Table, 3 rows. Languages of the database.
 
 ### `meta_parse`
 
-Table, 29 rows. How many values of the loaded indicators each file has, before anything is left out.
+Table, 33 rows. How many values of the loaded indicators each file has, before anything is left out.
 
 | column | type | description |
 |---|---|---|
@@ -70,7 +70,7 @@ Table, 29 rows. How many values of the loaded indicators each file has, before a
 
 ### `skipped_value`
 
-Table, 5 rows. Values deliberately not loaded.
+Table, 7 rows. Values deliberately not loaded.
 
 | column | type | description |
 |---|---|---|
@@ -82,7 +82,7 @@ Table, 5 rows. Values deliberately not loaded.
 
 ### `country_alias`
 
-Table, 237 rows. Names and codes of the sources that are not codes of dim_country. A name that is neither here nor there stops the build.
+Table, 285 rows. Names and codes of the sources that are not codes of dim_country. A name that is neither here nor there stops the build.
 
 | column | type | description |
 |---|---|---|
@@ -94,7 +94,7 @@ Table, 237 rows. Names and codes of the sources that are not codes of dim_countr
 
 ### `dim_country`
 
-Table, 222 rows. Countries and territories that appear in the rankings. A name is not a statement on the status of a territory.
+Table, 230 rows. Countries and territories that appear in the rankings. A name is not a statement on the status of a territory.
 
 | column | type | description |
 |---|---|---|
@@ -109,7 +109,7 @@ Table, 222 rows. Countries and territories that appear in the rankings. A name i
 
 ### `dim_indicator`
 
-Table, 33 rows. Indicators: most rankings have one, governance has six, innovation three, B-READY ten.
+Table, 43 rows. Indicators: most rankings have one, governance has six, innovation three, GDP per capita two, B-READY ten.
 
 | column | type | description |
 |---|---|---|
@@ -119,14 +119,16 @@ Table, 33 rows. Indicators: most rankings have one, governance has six, innovati
 | `name_hy` | VARCHAR | Name in Armenian. |
 | `name_en` | VARCHAR | Name in English. |
 | `name_ru` | VARCHAR | Name in Russian. |
-| `scale_min` | DOUBLE | Lowest possible score. Freedom in the World takes away up to four points for a forced change of the ethnic composition, so it goes below zero. |
-| `scale_max` | DOUBLE | Highest possible score. |
+| `scale_min` | DOUBLE | Lowest possible score. Freedom in the World takes away up to four points for a forced change of the ethnic composition, so it goes below zero. NULL for growth, which has no lower limit. |
+| `scale_max` | DOUBLE | Highest possible score, NULL for an amount without an upper limit. |
 | `margin_level` | INTEGER | Confidence level of the bounds of the score in percent, NULL when there are no bounds or the source does not state the level. |
 | `break_year` | INTEGER | First year of the present method when the publisher warns that earlier years are not comparable, otherwise NULL. |
+| `unit` | VARCHAR | Unit of an indicator that is not a score: usd (US dollars at the exchange rate of the year), intl_usd (international dollars, at purchasing power parity), years, percent or ug_m3 (micrograms per cubic metre). NULL for a score. |
+| `lower_is_better` | BOOLEAN | TRUE when the lowest value has the first place: inequality, risk, pollution, payments for health. |
 
 ### `dim_ranking`
 
-Table, 16 rows. International rankings and indexes. In all of them a higher score is a better place.
+Table, 25 rows. International rankings and indexes, and indicators by which countries are ranked. dim_indicator.lower_is_better says which end of the list is the first place.
 
 | column | type | description |
 |---|---|---|
@@ -153,7 +155,7 @@ Table, 16 rows. International rankings and indexes. In all of them a higher scor
 
 ### `observation`
 
-Table, 70,983 rows. Scores and places of all countries. One row is one country in one year of one indicator in one file.
+Table, 119,980 rows. Scores and places of all countries. One row is one country in one year of one indicator in one file.
 
 | column | type | description |
 |---|---|---|
@@ -177,7 +179,7 @@ Table, 70,983 rows. Scores and places of all countries. One row is one country i
 
 ### `translation`
 
-Table, 316 rows. Translation memory used by the dimensions and titles.
+Table, 352 rows. Translation memory used by the dimensions and titles.
 
 | column | type | description |
 |---|---|---|
@@ -205,7 +207,7 @@ Table, 18 rows. Results of the quality checks of the build.
 
 ### `v_armenia`
 
-View, 381 rows. Armenia in all rankings. Read the place together with n_countries: a place also moves when the list grows or other countries change.
+View, 634 rows. Armenia in all rankings. Read the place together with n_countries: a place also moves when the list grows or other countries change.
 
 | column | type | description |
 |---|---|---|
@@ -220,6 +222,8 @@ View, 381 rows. Armenia in all rankings. Read the place together with n_countrie
 | `data_year` | INTEGER |  |
 | `edition_year` | INTEGER |  |
 | `score` | DOUBLE |  |
+| `unit` | VARCHAR |  |
+| `lower_is_better` | BOOLEAN |  |
 | `score_lower` | DOUBLE |  |
 | `score_upper` | DOUBLE |  |
 | `rank` | INTEGER |  |
@@ -236,7 +240,7 @@ View, 381 rows. Armenia in all rankings. Read the place together with n_countrie
 
 ### `v_observation`
 
-View, 70,983 rows. All scores and places with names in three languages. Values of replaced files are included: use v_observation_latest.
+View, 119,980 rows. All scores and places with names in three languages. Values of replaced files are included: use v_observation_latest.
 
 | column | type | description |
 |---|---|---|
@@ -260,6 +264,8 @@ View, 70,983 rows. All scores and places with names in three languages. Values o
 | `score_upper` | DOUBLE |  |
 | `scale_min` | DOUBLE |  |
 | `scale_max` | DOUBLE |  |
+| `unit` | VARCHAR |  |
+| `lower_is_better` | BOOLEAN |  |
 | `margin_level` | INTEGER |  |
 | `rank` | INTEGER |  |
 | `rank_source` | VARCHAR |  |
@@ -281,7 +287,7 @@ View, 70,983 rows. All scores and places with names in three languages. Values o
 
 ### `v_observation_latest`
 
-View, 70,983 rows. One current value for each indicator, country and year, all of a year from one release: the starting point for analysis.
+View, 119,980 rows. One current value for each indicator, country and year, all of a year from one release: the starting point for analysis.
 
 | column | type | description |
 |---|---|---|
@@ -305,6 +311,8 @@ View, 70,983 rows. One current value for each indicator, country and year, all o
 | `score_upper` | DOUBLE |  |
 | `scale_min` | DOUBLE |  |
 | `scale_max` | DOUBLE |  |
+| `unit` | VARCHAR |  |
+| `lower_is_better` | BOOLEAN |  |
 | `margin_level` | INTEGER |  |
 | `rank` | INTEGER |  |
 | `rank_source` | VARCHAR |  |
@@ -326,7 +334,7 @@ View, 70,983 rows. One current value for each indicator, country and year, all o
 
 ### `v_sources`
 
-View, 29 rows. Inventory of the sources: every edition of every document with its address, size and checksum.
+View, 33 rows. Inventory of the sources: every edition of every document with its address, size and checksum.
 
 | column | type | description |
 |---|---|---|
@@ -353,7 +361,7 @@ View, 29 rows. Inventory of the sources: every edition of every document with it
 
 ### `v_translation_required`
 
-View, 316 rows. Texts that must exist in three languages.
+View, 352 rows. Texts that must exist in three languages.
 
 | column | type | description |
 |---|---|---|

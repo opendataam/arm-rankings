@@ -65,7 +65,7 @@ Snapshot of the sources collected on {figures['collected']}, built from commit `
 |---|---|---|
 {rows}
 
-The scores keep the licence of their publisher, named in `dim_ranking.licence`: CC BY 4.0, CC BY 3.0 IGO for the Human Development Index, CC BY-SA 4.0 for V-Dem. Names, computed places and structure are CC BY 4.0.
+The scores keep the licence of their publisher, named in `dim_ranking.licence`: CC BY 4.0, CC BY 3.0 IGO for the three rankings of UNDP, CC BY-SA 4.0 for V-Dem. Names, computed places and structure are CC BY 4.0.
 
 Rankings whose terms allow only non-commercial use are not in these files. `make catalog fetch build` in a clone of the repository adds them to a database of your own.
 

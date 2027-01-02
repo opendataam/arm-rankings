@@ -1,4 +1,4 @@
-"""Sources that are not one file: the two APIs of the World Bank.
+"""Sources that are not one file: the two APIs of the World Bank and the one of the Open Data Inventory.
 
 A collector returns the bytes of one JSON file with the published values as they are. What changes without a change of the data (the date
 of the last update of a database with thousands of other indicators) is left out, so an unchanged source gives an identical file.
@@ -60,4 +60,18 @@ def collect_data360(client: Client, document: dict) -> bytes:
     return ('{"rows": [\n' + ",\n".join(lines) + "\n]}\n").encode("utf-8")
 
 
-COLLECTORS = {"world_bank": collect_world_bank, "data360": collect_data360}
+def collect_odin(client: Client, document: dict) -> bytes:
+    """All editions, one request for each, as the site of the publisher does. One line for each country and edition: code, name, year,
+    overall score, place. An empty object stands for the weights: the publisher's own."""
+    base, rows = document["requests"][0], []
+    for edition in client.get(f"{base}/GetLiveYears").json():
+        if edition["isLive"]:
+            rows += [[item["countryCode"], item["countryName"], edition["year"], item["rowTotalSubscore"], item["rank"]]
+                     for item in client.post(f"{base}/GetRanking/{edition['useId']}", {}).json()]
+    if not rows:
+        raise ValueError("The Open Data Inventory has no values")
+    lines = [json.dumps(row, ensure_ascii=False) for row in sorted(rows, key=lambda row: (row[0], row[2]))]
+    return ('{"rows": [\n' + ",\n".join(lines) + "\n]}\n").encode("utf-8")
+
+
+COLLECTORS = {"world_bank": collect_world_bank, "data360": collect_data360, "odin": collect_odin}
